@@ -1,0 +1,4 @@
+speed,segments,n_recordings,n_ref_words,substitutions,deletions,insertions,errors,wer,wer_abs_diff_points
+2.0,1,3,30369,869,1439,394,2702,0.088972,0.0000
+2.0,4,3,30369,823,1429,376,2628,0.086536,0.2437
+2.0,8,3,30369,806,1418,367,2591,0.085317,0.3655

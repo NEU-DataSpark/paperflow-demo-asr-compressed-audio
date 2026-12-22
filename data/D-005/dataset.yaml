@@ -1,0 +1,65 @@
+id: D-005
+schema_version: "1.0"
+title: Tempo-change timing, single process versus parallel segments (CPU)
+status: active
+derived_from: []
+method:
+  protocol: method.md
+  collect: "tools/hpc/tempo_split.sbatch running tools/tempo_split.py (one CPU job, Explorer short partition, 8 cores)"
+  params:
+    recordings: [23-1345, 23-146, 23-824]
+    speed_factors: [1.5, 2.0, 3.0]
+    segments: [1, 2, 4, 8]
+    repetitions: 5
+    order: "each repetition runs all 36 configurations in a new order shuffled with seed 20261221"
+    output: "16 kHz mono pcm_s16le WAV, as in D-001"
+    split: "input timeline cut into N equal parts (rounded to 1 ms); N ffmpeg processes started at once with accurate input seeking (-ss, -t before -i); joined with the concat demuxer (-c copy)"
+    work_files: "node-local /tmp (the MP3s are copied there first)"
+    device: "8 cores of an AMD EPYC 7702 (2 x 64 cores, 128 logical CPUs on the node, 527 GB RAM); Slurm partition short, node d0142"
+    slurm_job: 12781155
+  environment: "Python 3.13.5 (module python/3.13.5, standard library only); ffmpeg n7.1.1-54-g6400860b9d (Explorer FFmpeg/7.1.1). Per-job detail: raw/job/env-12781155.json"
+  cites: [{source: S-009}]
+runs: runs.csv
+collected_at: 2026-12-21
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+derive:
+  command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score_followup.py"
+tables:
+  - name: runs
+    file: raw/runs.csv
+    key: [rep, docket, speed, segments]
+    columns:
+      - {name: run_order, type: int, role: attribute}
+      - {name: rep, type: int, role: key, label: "repetition"}
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key, label: "speed factor"}
+      - {name: segments, type: int, role: key, label: "parallel segments (1 = one process)"}
+      - {name: wall_s, type: float, role: measure, unit: s, label: "wall time from the MP3 to the final WAV"}
+      - {name: out_samples, type: int, role: measure, label: "samples in the final WAV"}
+      - {name: out_duration_s, type: float, role: measure, unit: s}
+      - {name: started_utc, type: string, role: attribute}
+  - name: tempo_by_recording
+    file: derived/tempo_by_recording.csv
+    key: [docket, speed, segments]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: segments, type: int, role: key}
+      - {name: reps, type: int, role: measure}
+      - {name: wall_median_s, type: float, role: measure, unit: s}
+      - {name: wall_min_s, type: float, role: measure, unit: s}
+      - {name: wall_max_s, type: float, role: measure, unit: s}
+      - {name: out_samples, type: int, role: measure}
+  - name: tempo_by_config
+    file: derived/tempo_by_config.csv
+    key: [speed, segments]
+    columns:
+      - {name: speed, type: string, role: key}
+      - {name: segments, type: int, role: key}
+      - {name: n_recordings, type: int, role: measure}
+      - {name: prep_wall_s, type: float, role: measure, unit: s, label: "median wall time, summed over the recordings"}
+      - {name: prep_saved, type: float, role: measure, label: "1 - prep_wall_s / prep_wall_s with 1 segment"}
+      - {name: extra_out_ms, type: float, role: measure, unit: ms, label: "output length minus the 1-segment output, summed"}

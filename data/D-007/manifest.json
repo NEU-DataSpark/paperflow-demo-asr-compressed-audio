@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/time_by_recording.csv",
+      "sha256": "2e138c180653f83dd81db1f7693bb9d4e0aedfc4b36284d1fb3f0dced5edad18",
+      "bytes": 740
+    },
+    {
+      "path": "derived/time_by_speed.csv",
+      "sha256": "0ccd49c34ccff429e36177e87979263c561d05a0a6009c1b07b5fd61202e91a1",
+      "bytes": 316
+    },
+    {
+      "path": "derived/wer_by_recording.csv",
+      "sha256": "e2c4048e29c6fc4fbf989d369e3329bde01690ae3d4cd543733465417a5b7da8",
+      "bytes": 580
+    },
+    {
+      "path": "derived/wer_by_speed.csv",
+      "sha256": "6ab16f67c28d9b81095c354a8f6333b7a83c8fa62212629c77b6db6247143d7a",
+      "bytes": 290
+    },
+    {
+      "path": "raw/hyp/23-1345_1.0.txt",
+      "sha256": "153f4e681e9da9f4d0ae7c7d08e049a122bed2fceec4b0c7bfd0dcd5939e0913",
+      "bytes": 51041
+    },
+    {
+      "path": "raw/hyp/23-1345_1.25.txt",
+      "sha256": "e885d542ff6d914d989649ba8f05e5fd297403ca9f9fea274af3404ba188316b",
+      "bytes": 51151
+    },
+    {
+      "path": "raw/hyp/23-1345_1.5.txt",
+      "sha256": "084260d454b0cbad065a743cdac9575a57adb5d2f7e656c3571988b9b6ac2f26",
+      "bytes": 50401
+    },
+    {
+      "path": "raw/hyp/23-1345_2.0.txt",
+      "sha256": "619e54ac768fc6bc1c76539cec99ba573dc3de079f6c7dfd4c5b1b84dab32bd7",
+      "bytes": 49799
+    },
+    {
+      "path": "raw/hyp/23-146_1.0.txt",
+      "sha256": "35bf4d62ca8eedb72dfcdc771b7c047aea4afd7a657d2d12865932dad1d797f0",
+      "bytes": 57668
+    },
+    {
+      "path": "raw/hyp/23-146_1.25.txt",
+      "sha256": "8fdb262d11bd96e1ba056b8746c728786615c7fa4607164e134230af089db43b",
+      "bytes": 56213
+    },
+    {
+      "path": "raw/hyp/23-146_1.5.txt",
+      "sha256": "67f5a40eec75659d0b0e8198f9b7dca482f769c11539f2962b9f2c07b2474ab4",
+      "bytes": 56584
+    },
+    {
+      "path": "raw/hyp/23-146_2.0.txt",
+      "sha256": "7e1638b531237ec4af2eb275d284c3542cb1865c0375f97f55cde564e3265fc1",
+      "bytes": 55594
+    },
+    {
+      "path": "raw/hyp/23-824_1.0.txt",
+      "sha256": "6f8ee55f3dae8b60360455a2d2be56d0d12fe54b24480b270da460e9716a3b35",
+      "bytes": 55689
+    },
+    {
+      "path": "raw/hyp/23-824_1.25.txt",
+      "sha256": "a9a2b8bce29cef9f5a24f98353d810181c194212087bed62310b57a637593879",
+      "bytes": 55271
+    },
+    {
+      "path": "raw/hyp/23-824_1.5.txt",
+      "sha256": "188041f2949e78e1904492e5d64a4dd6e0998516e52e6ff1b18edf4a6f69667d",
+      "bytes": 54156
+    },
+    {
+      "path": "raw/hyp/23-824_2.0.txt",
+      "sha256": "f199a33c3d2a70e7d206c64e137982e79232337a1b2866054b4961c65f13b86a",
+      "bytes": 52380
+    },
+    {
+      "path": "raw/job/env-12781361.json",
+      "sha256": "aa5147388e50c391453c26dc72ca981f28b7b2ed310e414cf3a9df08814d2c06",
+      "bytes": 2907
+    },
+    {
+      "path": "raw/job/gpu-12781361.csv",
+      "sha256": "279895d0f00b45d9e68272da9e165ed4e591de2365d4fd2cfc983d2bfaf8d06c",
+      "bytes": 1081
+    },
+    {
+      "path": "raw/job/pip-freeze-12781361.txt",
+      "sha256": "8e9f7708660680c0956e3c895c83025ebe14ea4d3485f4b0febed8f82956fb43",
+      "bytes": 1258
+    },
+    {
+      "path": "raw/job/run-report-12781361.csv",
+      "sha256": "8ec22f45f227e1f23997b973ea4eff852c39d24f173be34d3126484cc659a258",
+      "bytes": 13263
+    },
+    {
+      "path": "raw/job/sacct-12781361.txt",
+      "sha256": "b47a5d4bafea12f0126fd8fafdd53b0b7b9df390e54578d980479e7527cd011f",
+      "bytes": 1542
+    },
+    {
+      "path": "raw/job/slurm-12781361.log",
+      "sha256": "ccf1e9b8eafd26e4e6371a660024d990260b38759018e6807f09efb7f20f9e98",
+      "bytes": 13321
+    },
+    {
+      "path": "raw/runs.csv",
+      "sha256": "158a21e2165b3307644fb2261df396515fd0ad818fce31375a34022df1f03a48",
+      "bytes": 1634
+    }
+  ],
+  "dir_sha256": "8f3e6d194ee93ca7eba91659c8516d27fe9cf1740fe87ea6cb62fb1461e7b489"
+}

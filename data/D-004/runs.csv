@@ -1,0 +1,2 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-21,2026-12-21,,aicr-asr-research@9a28c8f,local python3 (standard library),ok,Extracted three whisper-turbo rows with tools/extract_aicr_baseline.py; no recognition was run here

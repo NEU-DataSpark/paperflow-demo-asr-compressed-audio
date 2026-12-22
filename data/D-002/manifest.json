@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/wer_by_recording.csv",
+      "sha256": "b4cb4cb9000656294f7317427e5f7dfc65167515ebfc8f1e125f022077ca183c",
+      "bytes": 959
+    },
+    {
+      "path": "derived/wer_by_speed.csv",
+      "sha256": "2ff7cde1a1d683d31dbd88a34dbd13d1795d438c47d83b0531de43416f773cdf",
+      "bytes": 434
+    }
+  ],
+  "dir_sha256": "cf6f1a0e7f29204d7273073667e299078d13a65afde5243170508bfdfab36eb9"
+}

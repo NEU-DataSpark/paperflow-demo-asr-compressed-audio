@@ -1,0 +1,88 @@
+{
+  "started_utc": "2026-12-22T01:37:22Z",
+  "host": "d4051",
+  "os": "Linux-5.14.0-362.13.1.el9_3.x86_64-x86_64-with-glibc2.34",
+  "scheduler": {
+    "SLURM_JOB_ID": "12780341",
+    "SLURM_JOB_NAME": "asr-tc-run",
+    "SLURM_JOB_PARTITION": "sharing",
+    "SLURM_JOB_NODELIST": "d4051",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "32768",
+    "SLURM_JOB_GPUS": "2",
+    "SLURM_GPUS_ON_NODE": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_SUBMIT_HOST": "explorer-01"
+  },
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Gold 6442Y",
+    "logical_cpus_on_node": 96,
+    "cpus_usable_by_job": 8,
+    "node_mem_total_gb": 527.2
+  },
+  "gpu": {
+    "nvidia_smi": [
+      {
+        "name": "NVIDIA L40S",
+        "driver_version": "570.86.15",
+        "memory.total": "46068 MiB",
+        "pci.bus_id": "00000000:CA:00.0",
+        "power.limit": "350.00 W",
+        "clocks.max.sm": "2520 MHz"
+      }
+    ]
+  },
+  "software": {
+    "python": "3.13.5",
+    "executable": "$HPC_ROOT/asr-time-compression/venv/bin/python",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "numpy": "2.3.5",
+      "soundfile": "0.14.0",
+      "accelerate": "1.15.0",
+      "huggingface_hub": "2.8.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "torch_cuda": "12.8",
+    "cudnn": 91900,
+    "ffmpeg": "ffmpeg version n7.1.1-54-g6400860b9d-20250709 Copyright (c) 2000-2025 the FFmpeg developers",
+    "model": {
+      "id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "snapshot_dir": "$HPC_ROOT/asr-time-compression/hf-cache/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "model_safetensors_sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+    },
+    "script_sha256": "2f237eda33badc56d348f61ae7775365917ce64f6a39dc188fd9df082e0a3c0f",
+    "generate_kwargs": {
+      "language": "en",
+      "task": "transcribe",
+      "num_beams": 1,
+      "do_sample": false
+    },
+    "long_form": "sequential (return_timestamps=True)",
+    "dtype": "float16"
+  },
+  "audio": {
+    "23-1345": {
+      "file": "23-1345.mp3",
+      "sha256": "5917e3345230bb36a8f5529e4a7424ed7a5c577117aacac21a314a7e7d52cf8f",
+      "duration_s": 3104.872
+    },
+    "23-146": {
+      "file": "23-146.mp3",
+      "sha256": "5b15d13fbefb0e2a25028d0e290e6c67e500a29410e757998967fd4cde1e01b2",
+      "duration_s": 3222.928
+    },
+    "23-824": {
+      "file": "23-824.mp3",
+      "sha256": "71e4850a8bc00a3cf9e339bbef0accd30a140519e5c0db26e050b0da2a73ef09",
+      "duration_s": 3217.50475
+    }
+  },
+  "runs_already_done": 0,
+  "finished_utc": "2026-12-22T01:49:42Z",
+  "model_load_s": 1.225,
+  "warmup_s": 2.324
+}

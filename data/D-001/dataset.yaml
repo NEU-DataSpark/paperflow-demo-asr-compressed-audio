@@ -1,0 +1,47 @@
+id: D-001
+schema_version: "1.0"
+title: "Recognition runs: transcripts and timings per recording and speed factor"
+status: active
+derived_from: []
+method:
+  protocol: method.md
+  collect: "tools/hpc/prepare.sh (CPU job: MP3s and model snapshot), tools/hpc/setup_venv.sh (CPU job: Python environment), tools/hpc/run_asr.sbatch running tools/run_asr.py (one GPU job on one L40S of the Explorer cluster, all 21 runs)"
+  params:
+    model: openai/whisper-large-v3-turbo
+    model_revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+    corpus: scotus-oral-arguments
+    recordings: [23-1345, 23-146, 23-824]
+    speed_factors: [1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
+    precision: fp16
+    decoding: "greedy (num_beams 1, do_sample false, no temperature fallback), language en, task transcribe"
+    long_form: "sequential 30 s windows (Hugging Face pipeline, return_timestamps=True)"
+    sample_rate_hz: 16000
+    device: "1x NVIDIA L40S 46 GB (driver 570.86.15), 8 cores of an Intel Xeon Gold 6442Y, 32 GB RAM; Slurm partition sharing, node d4051"
+    slurm_job: 12780341
+  environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128 (CUDA 12.8, cuDNN 91900), transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0; ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Full list: raw/job/pip-freeze-12780341.txt; per-job detail: raw/job/env-12780341.json"
+  cites: [{source: S-001}, {source: S-002}, {source: S-009}, {source: S-010}, {source: S-011}, {source: S-012}]
+runs: runs.csv
+collected_at: 2026-12-21
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables:
+  - name: runs
+    file: raw/runs.csv
+    key: [docket, speed]
+    columns:
+      - {name: run_order, type: int, role: attribute, label: "order in which the run was made in the job"}
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key, label: "speed factor"}
+      - {name: orig_duration_s, type: float, role: measure, unit: s}
+      - {name: comp_duration_s, type: float, role: measure, unit: s, label: "duration of the time-compressed WAV"}
+      - {name: prep_s, type: float, role: measure, unit: s, label: "ffmpeg decode, atempo and resample to 16 kHz WAV"}
+      - {name: load_s, type: float, role: measure, unit: s, label: "reading the WAV into memory"}
+      - {name: asr_s, type: float, role: measure, unit: s, label: "recognition, CUDA-synchronized"}
+      - {name: total_s, type: float, role: measure, unit: s, label: "prep_s + load_s + asr_s"}
+      - {name: rtf_orig, type: float, role: measure, label: "total_s / orig_duration_s"}
+      - {name: n_hyp_words, type: int, role: measure, label: "whitespace-separated words in the raw hypothesis"}
+      - {name: gpu_peak_mem_gb, type: float, role: measure, unit: GB, label: "torch peak allocated memory during recognition"}
+      - {name: started_utc, type: string, role: attribute}
+      - {name: finished_utc, type: string, role: attribute}

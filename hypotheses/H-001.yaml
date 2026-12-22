@@ -1,0 +1,44 @@
+id: H-001
+schema_version: "1.0"
+drafted_by: llm
+title: ASR accuracy holds up to a knee speed factor, then drops sharply
+statement: >-
+  On long-form U.S. Supreme Court oral-argument audio transcribed by whisper-large-v3-turbo, when the input audio is time-compressed (played back faster, pitch preserved) before recognition, the word error rate (WER) pooled over the test recordings stays within a 10% relative increase over the 1.0x baseline at every tested speed factor from 1.25x up to 2.0x, and exceeds a 10% relative increase at every tested speed factor above 2.0x (2.5x and 3.0x); and at 2.0x the total wall-clock time (time compression plus recognition) is at least 30% lower than at 1.0x. The sample is three recordings, a demo-sized test.
+prediction: >-
+  Relative WER increase plotted against speed factor is flat (at most +10% relative) at 1.25x, 1.5x, 1.75x and 2.0x and rises above +10% relative at 2.5x and 3.0x, while the total processing time at 2.0x is at most 70% of the time at 1.0x.
+lifecycle: registered
+registered_at: 2026-12-21
+basis: [{source: S-004, role: motivates, locator: opening paragraph, claim: "A practitioner reports that speeding audio up 2x or 3x with ffmpeg before transcription saves time and API cost with almost no drop in transcription quality; an informal, unmeasured observation.", quote: Run your audio through ffmpeg at 2x or 3x before transcribing it.}, {source: S-005, role: counterexample, locator: "Results, English raw data, run 1", claim: "An informal benchmark on one English and one Dutch recording finds WER roughly flat up to about 2.8x and a sharp rise from about 2.9x to 3.0x, with isolated spikes (1.7x in run 1), which would place the knee nearer 3x than 2x; WER is measured against the 1.0x transcript, not a human reference.", quote: "Each run evaluates the WER across various speed factors, ranging from 1.1x to 4.0x the normal speed, using the 1.0x transcript as a baseline."}, {source: S-006, role: counterexample, locator: "Section Noise Robustness, Table 2", claim: "On accented, spontaneous research-discussion speech, accelerating audio to 1.5x already raises the Whisper API error rate sharply (about 18% to 26% on Australian samples, 10% to 15% on Indian samples), which would contradict a flat segment up to 2.0x.", quote: "When we accelerate the speech to 1.5 times faster or add a -10dB background white noise, recognition accuracy drops sharply for every model"}, {source: S-007, role: counterexample, locator: "Results, time stretch (Fig. 3)", claim: "Under pitch-preserving time stretch, Whisper models degrade even at a 1.1 stretch rate and are prone to hallucinated repetitions, which would contradict a flat segment from 1.25x.", quote: "Notably, even at stretch rates of 0.9 or 1.1, where humans find the audio completely intelligible [23], there is still a noticeable decline in recognition"}, {source: S-008, role: context, locator: abstract, claim: Naturally fast speech raises recognition errors in large-vocabulary ASR; time-compressed audio is an artificial version of fast speech.}, {source: S-001, role: defines_method, locator: whole paper, claim: Describes the Whisper model family and its English text normalizer used to compute WER.}, {source: S-002, role: defines_method, locator: Model details, claim: "whisper-large-v3-turbo is Whisper large-v3 with the decoder pruned from 32 to 4 layers and fine-tuned, the model this study uses.", quote: "it's the exact same model, except that the number of decoding layers have reduced from 32 to 4."}, {source: S-009, role: defines_method, locator: section 8.65 atempo, claim: "atempo changes tempo without changing pitch; above 2x a single instance skips samples, so factors above 2.0x are built by chaining two instances.", quote: Note that tempo greater than 2 will skip some samples rather than blend them in.}]
+expects: [P-001]
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-21
+  frozen_sha256: c3f65c7be4e32555811952b686c86b36b0224b366e2ccf62a12f25b57410fb95
+  frozen_by: llm
+  frozen_version: 1
+  questions: [Q-001, Q-002]
+  tests:
+    - {id: T1, question: Q-001, product: P-001, where: {speed: "1.25"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T2, question: Q-001, product: P-001, where: {speed: "1.5"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T3, question: Q-001, product: P-001, where: {speed: "1.75"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T4, question: Q-001, product: P-001, where: {speed: "2.0"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T5, question: Q-001, product: P-001, where: {speed: "2.5"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T6, question: Q-001, product: P-001, where: {speed: "3.0"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T7, question: Q-002, product: P-001, where: {speed: "2.0"}, field: time_saved, op: ">=", value: 0.30}
+    - {id: T8, question: Q-001, product: P-001, where: {speed: "1.25"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T9, question: Q-001, product: P-001, where: {speed: "1.5"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T10, question: Q-001, product: P-001, where: {speed: "1.75"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T11, question: Q-001, product: P-001, where: {speed: "2.0"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T12, question: Q-001, product: P-001, where: {speed: "2.5"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T13, question: Q-001, product: P-001, where: {speed: "3.0"}, field: wer_rel_increase, op: "<=", value: 0.10}
+    - {id: T14, question: Q-002, product: P-001, where: {speed: "2.0"}, field: time_saved, op: "<", value: 0.30}
+  support_if: {all: [T1, T2, T3, T4, T5, T6, T7]}
+  refute_if: {any: [T8, T9, T10, T11, T12, T13, T14]}
+changes:
+  - {date: 2026-12-21, version: 1, what: "Created: knee at 2.0x, 10% relative WER tolerance, at least 30% time saved at 2.0x; P-001 columns: speed (key, values 1.0 1.25 1.5 1.75 2.0 2.5 3.0), wer (pooled), wer_rel_increase (fraction of the 1.0x WER), time_saved (fraction of the 1.0x total time, time compression included)", why: "Approved by the person and frozen before any recording was transcribed"}
+verdict:
+  status: refuted
+  judged_by: llm
+  judged_at: 2026-12-21
+  evidence: [P-001]
+  reasons: "Refute tests T9, T10, T11 and T14 hold: the pooled relative WER increase is 19.4% at 1.5x, 32.0% at 1.75x and 70.0% at 2.0x (limit 10%), and at 2.0x the total time is only 6.0% lower than at 1.0x (needed 30%). T1 (9.2% at 1.25x), T5 and T6 hold, so accuracy has a knee near 1.25x rather than 2.0x. The time result applies to sequential long-form decoding on one L40S, one run per setting; the sample is three recordings with no confidence intervals. The person confirmed the verdict on 2026-12-21."

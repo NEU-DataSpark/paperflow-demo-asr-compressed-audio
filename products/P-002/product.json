@@ -1,0 +1,111 @@
+{
+  "id": "P-002",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "1.0x WER against another project's whisper-large-v3-turbo baseline",
+  "question": "Is this study's 1.0x WER on each recording close to the WER another project measured for the same model on the same recordings?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-002",
+      "sha256": "cf6f1a0e7f29204d7273073667e299078d13a65afde5243170508bfdfab36eb9"
+    },
+    {
+      "ref": "D-004",
+      "sha256": "741deb9112efdfd072444c05d9d84daa9d349d2e3f6d5482c5dbb89c06e11656"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/build_products.py",
+    "commit": null,
+    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+  },
+  "params": {
+    "speed": "1.0",
+    "plausibility_limit_points": 1
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "60fcc7f1f845b0ae2edd5e374807d018ef484ef4724044203e90517cc574558c"
+    }
+  ],
+  "key": [
+    "recording"
+  ],
+  "columns": [
+    {
+      "name": "recording",
+      "role": "key",
+      "type": "string",
+      "label": "Recording (docket)"
+    },
+    {
+      "name": "wer_this_study",
+      "role": "measure",
+      "type": "float",
+      "label": "WER, this study (1.0x)",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_baseline",
+      "role": "measure",
+      "type": "float",
+      "label": "WER, other project",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "diff_points",
+      "role": "measure",
+      "type": "float",
+      "label": "Difference",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "n_ref_words_this_study",
+      "role": "measure",
+      "type": "int",
+      "label": "Reference words, this study"
+    },
+    {
+      "name": "n_ref_words_baseline",
+      "role": "measure",
+      "type": "int",
+      "label": "Reference words, other project"
+    }
+  ],
+  "limits": [
+    {
+      "text": "A plausibility check only, not a test: the two runs used different normalizers (Whisper English vs whisper_english+aicr_v3), slightly different cleaned references (30,369 vs 30,150 words pooled) and different decoding settings (the other run had a temperature-fallback safety net).",
+      "severity": "warn"
+    },
+    {
+      "text": "The baseline comes from another project's file at a fixed commit; this study did not rerun it.",
+      "severity": "info"
+    },
+    {
+      "text": "Three recordings only.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-21T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-004#derived"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "P-001",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Pooled WER and total processing time by speed factor",
+  "question": "How do pooled WER and total wall-clock time (time compression plus recognition) change as the audio is time-compressed from 1.0x to 3.0x?",
+  "answers": [
+    "Q-001",
+    "Q-002"
+  ],
+  "tests": [
+    "H-001"
+  ],
+  "inputs": [
+    {
+      "ref": "D-002",
+      "sha256": "cf6f1a0e7f29204d7273073667e299078d13a65afde5243170508bfdfab36eb9"
+    },
+    {
+      "ref": "D-003",
+      "sha256": "1540161ba460c5e30929891f7a96f652fe2a1f10a4879c610a4feb0de908fe63"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/build_products.py",
+    "commit": null,
+    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+  },
+  "params": {
+    "speeds": [
+      "1.0",
+      "1.25",
+      "1.5",
+      "1.75",
+      "2.0",
+      "2.5",
+      "3.0"
+    ],
+    "wer_pooling": "total errors / total reference words over 3 recordings",
+    "time_saved": "1 - total_s(speed) / total_s(1.0)"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "20d121229bfc24c6f6eaff086011bb1a94ba4f8e5ec4588e3aa8b3bce0b2bb52"
+    }
+  ],
+  "key": [
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "time_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Total time saved vs 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "errors",
+      "role": "measure",
+      "type": "int",
+      "label": "Word errors (S+D+I)"
+    },
+    {
+      "name": "n_ref_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Reference words"
+    },
+    {
+      "name": "prep_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Time compression and decoding to WAV (ffmpeg)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition time",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "total_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Total time",
+      "unit": "s",
+      "format": "0.0"
+    }
+  ],
+  "limits": [
+    {
+      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from one domain (U.S. Supreme Court oral arguments); a demo-sized sample with no confidence intervals, so small differences such as the +9.2% at 1.25x are not shown to be stable.",
+      "severity": "warn"
+    },
+    {
+      "text": "Times come from one run of each recording and speed on one NVIDIA L40S (sharing partition, Slurm job 12780341), not repeated; another GPU, another load on the node or another decoding method can change them.",
+      "severity": "warn"
+    },
+    {
+      "text": "Recognition used the Hugging Face pipeline with sequential long-form decoding (return_timestamps=True, greedy, fp16). Its time is dominated by token generation, which does not shrink when the audio is shorter, so time_saved here applies to this decoding method only; chunked batched decoding was not measured.",
+      "severity": "warn"
+    },
+    {
+      "text": "time_saved includes the ffmpeg step (MP3 decode, atempo, resample) run single-threaded on the job's CPU; model loading and warm-up are excluded and are the same for every speed.",
+      "severity": "info"
+    },
+    {
+      "text": "Factors above 2.0x chain two atempo filters (atempo=sqrt(f) twice), so 2.5x and 3.0x use a different filter chain than the lower factors.",
+      "severity": "info"
+    },
+    {
+      "text": "WER uses the Whisper English text normalizer on both reference and hypothesis; the references are cleaned official transcripts, which are not verbatim (fillers and false starts are often missing), so part of the deletions counted at 1.0x may be words the reference leaves out.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-21T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-003#derived"
+    }
+  ]
+}

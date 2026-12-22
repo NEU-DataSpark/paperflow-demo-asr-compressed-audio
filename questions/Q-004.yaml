@@ -1,0 +1,9 @@
+id: Q-004
+schema_version: "1.0"
+drafted_by: llm
+title: WER of split-and-joined audio versus single-process audio
+question: Does recognizing 2.0x audio made from 4 or 8 parallel segments change the pooled WER of whisper-large-v3-turbo, compared with 2.0x audio made by one process?
+hypothesis: H-002
+approach: In one Slurm job on one L40S GPU, transcribe the 2.0x WAVs made with 1, 4 and 8 segments with exactly the decoding of H-001 (Hugging Face pipeline, sequential long-form, greedy, fp16), score them as in D-002 and report the absolute difference in pooled WER against the single-process audio, in percentage points.
+status: active
+data_needs: [D-006]

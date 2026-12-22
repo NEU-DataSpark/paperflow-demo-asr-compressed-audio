@@ -1,0 +1,8 @@
+# Top-level pins for the study's own environment on Explorer (same versions as the aicr-asr-research cu128 run
+# that produced the D-004 baseline). The full resolved list is saved by each job as pip-freeze-<job id>.txt.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+transformers==5.19.0
+accelerate==1.15.0
+soundfile==0.14.0
+numpy==2.3.5

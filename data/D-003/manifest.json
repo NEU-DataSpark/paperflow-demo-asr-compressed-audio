@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/time_by_recording.csv",
+      "sha256": "4db9c469bae112c4ebbb5670b6ef9b50fd20f1e345158b50a69eece542597144",
+      "bytes": 1418
+    },
+    {
+      "path": "derived/time_by_speed.csv",
+      "sha256": "69653b39ceb5bcc8516adf3492155d7196e1fbc4041c3ccd0e6bda428538cbd4",
+      "bytes": 498
+    }
+  ],
+  "dir_sha256": "1540161ba460c5e30929891f7a96f652fe2a1f10a4879c610a4feb0de908fe63"
+}

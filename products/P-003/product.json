@@ -1,0 +1,143 @@
+{
+  "id": "P-003",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Time compression time and WER when the audio is split into segments processed in parallel",
+  "question": "How much wall-clock time does splitting each recording into 2, 4 or 8 segments, time-compressing them in parallel and joining them save over one ffmpeg process, and does the joined 2.0x audio change WER?",
+  "answers": [
+    "Q-003",
+    "Q-004"
+  ],
+  "tests": [
+    "H-002"
+  ],
+  "inputs": [
+    {
+      "ref": "D-005",
+      "sha256": "9a719f40433065da5ad0139c225b0d5e09b2ef8e62d6e9536149960832a1c74e"
+    },
+    {
+      "ref": "D-006",
+      "sha256": "638b6a0ba77ae160a379edc9d6657ed12610c13d8c9ad052c35b7d4706cba4a6"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/build_products.py",
+    "commit": null,
+    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+  },
+  "params": {
+    "speeds": [
+      "1.5",
+      "2.0",
+      "3.0"
+    ],
+    "segments": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "prep_wall_s": "median over 5 repetitions per recording, summed over 3 recordings (D-005 tempo_by_config)",
+    "prep_saved": "1 - prep_wall_s(segments) / prep_wall_s(1 segment) at the same speed",
+    "wer": "measured only at 2.0x with 1, 4 and 8 segments (D-006); blank elsewhere",
+    "wer_abs_diff_points": "|WER - WER with 1 segment| x 100"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "fb3ae535aea3645bb29c9b33957a4d9a51c8573a6fd27f5772b2081170dfab03"
+    }
+  ],
+  "key": [
+    "speed",
+    "segments"
+  ],
+  "columns": [
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "segments",
+      "role": "key",
+      "type": "string",
+      "label": "Segments processed in parallel"
+    },
+    {
+      "name": "prep_wall_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Wall-clock time of split, time compression and join (3 recordings)",
+      "unit": "s",
+      "format": "0.00"
+    },
+    {
+      "name": "prep_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Time saved vs one ffmpeg process",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "extra_out_ms",
+      "role": "measure",
+      "type": "float",
+      "label": "Output length minus the 1-segment output length (3 recordings)",
+      "unit": "ms",
+      "format": "0.0"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER of the joined audio",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_abs_diff_points",
+      "role": "measure",
+      "type": "float",
+      "label": "WER difference from 1 segment",
+      "unit": "percentage points",
+      "format": "0.00"
+    }
+  ],
+  "limits": [
+    {
+      "text": "WER was measured only at 2.0x with 1, 4 and 8 segments, the setting H-002 tests; the other rows have time only and the WER cells are blank.",
+      "severity": "info"
+    },
+    {
+      "text": "Times come from 8 cores of an AMD EPYC 7702 on a shared short-partition node (Slurm job 12781155), not the Ryzen 9 7945HX of the exploratory probe that suggested the 40% threshold; per-core speed, core count and other jobs on the node all change how much parallel processing saves.",
+      "severity": "warn"
+    },
+    {
+      "text": "Each segment is cut and re-timed on its own, so every join adds or drops a few milliseconds of audio; over three recordings the joined output is up to about 276 ms longer than the 1-segment output (3.0x, 8 segments). The WER at 2.0x did not get worse, but words at a join can still be cut.",
+      "severity": "info"
+    },
+    {
+      "text": "Three recordings, 5 repetitions each, medians; WER from one recognition run per file on one L40S (job 12781416), no confidence intervals.",
+      "severity": "warn"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-21T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-005#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-006#derived"
+    }
+  ]
+}

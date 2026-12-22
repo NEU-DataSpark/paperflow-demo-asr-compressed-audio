@@ -1,0 +1,2 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-22T03:09:43Z,2026-12-22T03:14:55Z,12781416,tools/asr_followup.py sha256 07f72051; tools/hpc/asr_followup.sbatch sha256 5092cb03,"sharing, 1x L40S, node d4050",ok,"9 runs (3 recordings x 1, 4, 8 segments at 2.0x)"

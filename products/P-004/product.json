@@ -1,0 +1,151 @@
+{
+  "id": "P-004",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Pooled WER and total time by speed factor under chunked batched decoding",
+  "question": "With chunked batched decoding (30 s chunks, batch size 16), how do pooled WER and total time change from 1.0x to 2.0x, and how do they compare with sequential decoding?",
+  "answers": [
+    "Q-005"
+  ],
+  "tests": [
+    "H-003"
+  ],
+  "inputs": [
+    {
+      "ref": "D-007",
+      "sha256": "8f3e6d194ee93ca7eba91659c8516d27fe9cf1740fe87ea6cb62fb1461e7b489"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/build_products.py",
+    "commit": null,
+    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+  },
+  "params": {
+    "speeds": [
+      "1.0",
+      "1.25",
+      "1.5",
+      "2.0"
+    ],
+    "decoding": "Hugging Face pipeline, chunk_length_s=30, batch_size=16, return_timestamps=True, greedy, fp16",
+    "wer_pooling": "total errors / total reference words over 3 recordings",
+    "time_saved": "1 - total_s(speed) / total_s(1.0), both chunked",
+    "wer_sequential": "pooled WER of the sequential decoding in D-002, for comparison",
+    "total_s_sequential": "total time of the sequential decoding in D-003, for comparison"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "f05ba7774f1551932efca32b990b88563cd5c3df37afafb961d9a37c1c5304f8"
+    }
+  ],
+  "key": [
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER (chunked)",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over chunked 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "time_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Total time saved vs chunked 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "prep_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Time compression and decoding to WAV (ffmpeg)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition time (chunked)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "total_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Total time (chunked)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "wer_sequential",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER (sequential, D-002)",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "total_s_sequential",
+      "role": "measure",
+      "type": "float",
+      "label": "Total time (sequential, D-003)",
+      "unit": "s",
+      "format": "0.0"
+    }
+  ],
+  "limits": [
+    {
+      "text": "The 1.0x baseline of chunked decoding is weaker than sequential decoding: 1,101 insertions against 306, pooled WER 8.1% against 5.2%, mostly repeated words at chunk joins. The negative relative increases at 1.25x and 1.5x mean the time-compressed audio has fewer such insertions, not that it is recognized better than sequential 1.0x.",
+      "severity": "warn"
+    },
+    {
+      "text": "The Transformers pipeline warns that chunked long-form decoding is experimental for sequence-to-sequence models; another chunk length, stride or batch size, or another long-form method, can give other WER and times.",
+      "severity": "warn"
+    },
+    {
+      "text": "One run per recording and speed on one L40S (Slurm job 12781361, node d4050, driver 595.58.03), not repeated; the sequential columns come from another node and driver (job 12780341, node d4051), so the comparison between the two decodings is only rough.",
+      "severity": "warn"
+    },
+    {
+      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from U.S. Supreme Court oral arguments; no confidence intervals.",
+      "severity": "warn"
+    },
+    {
+      "text": "total_s includes the single-threaded ffmpeg step and recognition; model loading and warm-up are excluded.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-21T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-007#derived"
+    }
+  ]
+}

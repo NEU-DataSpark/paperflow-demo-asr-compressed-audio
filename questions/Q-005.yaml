@@ -1,0 +1,9 @@
+id: Q-005
+schema_version: "1.0"
+drafted_by: llm
+title: WER and total time by speed factor under chunked batched decoding
+question: With chunked batched long-form decoding (30-second chunks, batch size 16), how do the pooled WER and the total wall-clock time of whisper-large-v3-turbo on the three recordings change at 1.25x, 1.5x and 2.0x relative to 1.0x?
+hypothesis: H-003
+approach: In one Slurm job on one L40S GPU, prepare the audio as in D-001 and transcribe each recording at 1.0x, 1.25x, 1.5x and 2.0x with the Hugging Face pipeline in chunked mode (chunk_length_s=30, batch_size=16, greedy, fp16, English); score as in D-002 and compute the relative WER increase and the fraction of total time (time compression plus recognition) saved against 1.0x under the same decoding.
+status: active
+data_needs: [D-007]

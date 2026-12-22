@@ -1,0 +1,19 @@
+id: S-004
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: post-weblog
+  title: "OpenAI Charges by the Minute, So Make the Minutes Shorter"
+  author:
+    - {family: Mandis, given: George}
+  issued: {date-parts: [[2025, 6, 24]]}
+url: https://george.mand.is/2025/06/openai-charges-by-the-minute-so-make-the-minutes-shorter/
+accessed: 2026-12-21
+license_note: "Personal blog post, all rights reserved by the author; no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-21
+  method: quote-check
+tags: [speed-up, cost, anecdotal]

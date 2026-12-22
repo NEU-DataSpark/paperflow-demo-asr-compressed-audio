@@ -1,0 +1,42 @@
+id: D-002
+schema_version: "1.0"
+title: WER by speed factor (pooled over three recordings)
+status: active
+derived_from: [D-001]
+method:
+  protocol: method.md
+  environment: "local: Python 3 via uv, transformers 5.19.0 (Whisper EnglishTextNormalizer only, no torch), jiwer 4.0.0"
+  cites: [{source: S-001}]
+runs: runs.csv
+collected_at: 2026-12-21
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables:
+  - name: wer_by_speed
+    file: derived/wer_by_speed.csv
+    key: [speed]
+    columns:
+      - {name: speed, type: string, role: key, label: "speed factor"}
+      - {name: n_recordings, type: int, role: measure}
+      - {name: n_ref_words, type: int, role: measure, label: "normalized reference words, all recordings"}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure}
+      - {name: errors, type: int, role: measure}
+      - {name: wer, type: float, role: measure, label: "pooled WER = errors / n_ref_words"}
+      - {name: wer_rel_increase, type: float, role: measure, label: "wer / wer at 1.0x - 1"}
+  - name: wer_by_recording
+    file: derived/wer_by_recording.csv
+    key: [docket, speed]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: n_ref_words, type: int, role: measure}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure}
+      - {name: errors, type: int, role: measure}
+      - {name: wer, type: float, role: measure}
+derive: {command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py"}

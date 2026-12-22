@@ -1,0 +1,26 @@
+id: S-001
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article
+  title: "Robust Speech Recognition via Large-Scale Weak Supervision"
+  author:
+    - {family: Radford, given: Alec}
+    - {family: Kim, given: Jong Wook}
+    - {family: Xu, given: Tao}
+    - {family: Brockman, given: Greg}
+    - {family: McLeavey, given: Christine}
+    - {family: Sutskever, given: Ilya}
+  issued: {date-parts: [[2022]]}
+  container-title: "arXiv"
+  number: "2212.04356"
+url: https://arxiv.org/abs/2212.04356
+accessed: 2026-12-21
+license_note: "arXiv non-exclusive distribution license; no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-21
+  method: quote-check
+tags: [whisper, asr, model]

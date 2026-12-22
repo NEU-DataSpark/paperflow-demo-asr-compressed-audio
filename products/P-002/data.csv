@@ -1,0 +1,5 @@
+recording,wer_this_study,wer_baseline,diff_points,n_ref_words_this_study,n_ref_words_baseline
+23-1345,0.049938,0.049288,0.07,9652,9617
+23-146,0.036380,0.033291,0.31,10308,10183
+23-824,0.070324,0.071401,-0.11,10409,10350
+pooled,0.052323,0.051476,0.08,30369,30150

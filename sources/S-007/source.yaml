@@ -1,0 +1,22 @@
+id: S-007
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "ASR Systems Under Acoustic Challenges: A Multilingual Study"
+  author:
+    - {family: Katkov, given: Sergei}
+    - {family: Liotta, given: Antonio}
+    - {family: Vietti, given: Alessandro}
+  container-title: "AIxIA 2024 proceedings"
+  issued: {date-parts: [[2024]]}
+url: https://aixia2024-proceedings-e1c44a.pages.scientificnet.org/toc/pdfs/154500208.pdf
+accessed: 2026-12-21
+license_note: "No license statement found in the PDF; no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-21
+  method: quote-check
+tags: [time-stretch, wer, whisper, counter]

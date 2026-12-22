@@ -1,0 +1,76 @@
+id: D-006
+schema_version: "1.0"
+title: Recognition of split-and-joined 2.0x audio
+status: active
+derived_from: [D-005, D-001]
+method:
+  protocol: method.md
+  collect: "tools/hpc/asr_followup.sbatch (MODE=wavs) running tools/asr_followup.py --mode wavs (one GPU job on one L40S of the Explorer cluster, 9 runs)"
+  params:
+    model: openai/whisper-large-v3-turbo
+    model_revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+    recordings: [23-1345, 23-146, 23-824]
+    speed_factor: 2.0
+    segments: [1, 4, 8]
+    audio: "the nine WAVs made by D-005 job 12781155 (hashes in D-005 raw/keep.sha256)"
+    precision: fp16
+    decoding: "greedy (num_beams 1, do_sample false, no temperature fallback), language en, task transcribe; as D-001"
+    long_form: "sequential 30 s windows (Hugging Face pipeline, return_timestamps=True); as D-001"
+    device: "1x NVIDIA L40S (driver 595.58.03), 8 cores of an Intel Xeon Gold 6442Y, 32 GB RAM; Slurm partition sharing, node d4050"
+    slurm_job: 12781416
+  environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128, transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0 (the same venv and pip freeze as D-001); ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Per-job detail: raw/job/env-12781416.json"
+  cites: [{source: S-001}, {source: S-002}]
+runs: runs.csv
+collected_at: 2026-12-21
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+derive:
+  command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score_followup.py"
+tables:
+  - name: runs
+    file: raw/runs.csv
+    key: [run_id]
+    columns:
+      - {name: run_order, type: int, role: attribute}
+      - {name: run_id, type: string, role: key}
+      - {name: docket, type: string, role: attribute}
+      - {name: speed, type: string, role: attribute}
+      - {name: segments, type: string, role: attribute}
+      - {name: orig_duration_s, type: float, role: measure, unit: s}
+      - {name: comp_duration_s, type: float, role: measure, unit: s}
+      - {name: prep_s, type: float, role: measure, unit: s, label: "ffmpeg step (0 in D-006: the WAVs were made by D-005)"}
+      - {name: load_s, type: float, role: measure, unit: s}
+      - {name: asr_s, type: float, role: measure, unit: s, label: "recognition, CUDA-synchronized"}
+      - {name: total_s, type: float, role: measure, unit: s}
+      - {name: n_hyp_words, type: int, role: measure}
+      - {name: gpu_peak_mem_gb, type: float, role: measure, unit: GB}
+      - {name: started_utc, type: string, role: attribute}
+      - {name: finished_utc, type: string, role: attribute}
+  - name: wer_by_recording
+    file: derived/wer_by_recording.csv
+    key: [docket, segments]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: segments, type: string, role: key}
+      - {name: n_ref_words, type: int, role: measure}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure}
+      - {name: errors, type: int, role: measure}
+      - {name: wer, type: float, role: measure}
+  - name: wer_by_segments
+    file: derived/wer_by_segments.csv
+    key: [speed, segments]
+    columns:
+      - {name: speed, type: string, role: key}
+      - {name: segments, type: string, role: key}
+      - {name: n_recordings, type: int, role: measure}
+      - {name: n_ref_words, type: int, role: measure}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure}
+      - {name: errors, type: int, role: measure}
+      - {name: wer, type: float, role: measure}
+      - {name: wer_abs_diff_points, type: float, role: measure, unit: percentage points, label: "|WER - WER with 1 segment| x 100"}

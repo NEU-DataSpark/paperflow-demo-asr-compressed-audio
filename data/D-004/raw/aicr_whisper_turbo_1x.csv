@@ -1,0 +1,4 @@
+recording_id,model,model_id,duration_s,transcribe_time_s,real_time_factor,gpu,n_ref_words,hits,substitutions,deletions,insertions,wer,normalizer,run_id,created_at
+2025-03-31_23-1345,whisper-turbo,openai/whisper-large-v3-turbo,3104.86,37.383,0.012,NVIDIA L40S,9617,9226,140,251,83,0.049288,whisper_english+aicr_v3,20261028-180118-9bc916,2026-10-28 14:34
+2024-03-27_23-146,whisper-turbo,openai/whisper-large-v3-turbo,3222.91,39.639,0.0123,NVIDIA L40S,10183,9871,89,223,27,0.033291,whisper_english+aicr_v3,20261028-175533-bd348a,2026-10-28 14:10
+2024-12-02_23-824,whisper-turbo,openai/whisper-large-v3-turbo,3217.44,43.592,0.0135,NVIDIA L40S,10350,9808,112,430,197,0.071401,whisper_english+aicr_v3,20261028-191405-a1cd50,2026-10-28 15:34

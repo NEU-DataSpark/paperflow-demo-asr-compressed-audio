@@ -1,0 +1,14 @@
+id: D-004
+schema_version: "1.0"
+title: "1.0x baseline from aicr-asr-research: whisper-large-v3-turbo WER on the three recordings"
+status: active
+derived_from: []
+method:
+  protocol: method.md
+  cites: []
+runs: runs.csv
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables: []

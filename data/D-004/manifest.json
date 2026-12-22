@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/baseline.csv",
+      "sha256": "e09a056057e1d6e7269b8201d8fe9568cb8ee0f8b1f5fe4477eb06a984226dd5",
+      "bytes": 138
+    },
+    {
+      "path": "raw/aicr_whisper_turbo_1x.csv",
+      "sha256": "d2c2136c808aca5d2872f9d39be089a2643c46e2310e5a2d99c60494b166812f",
+      "bytes": 735
+    }
+  ],
+  "dir_sha256": "741deb9112efdfd072444c05d9d84daa9d349d2e3f6d5482c5dbb89c06e11656"
+}

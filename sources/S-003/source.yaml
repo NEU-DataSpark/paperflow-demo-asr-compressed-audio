@@ -1,0 +1,28 @@
+id: S-003
+schema_version: "1.0"
+type: dataset
+status: retired
+csl:
+  type: dataset
+  title: "LibriSpeech ASR corpus (SLR12)"
+  container-title: "OpenSLR"
+  author:
+    - {family: Panayotov, given: Vassil}
+    - {family: Chen, given: Guoguo}
+    - {family: Povey, given: Daniel}
+    - {family: Khudanpur, given: Sanjeev}
+  issued: {date-parts: [[2015]]}
+url: https://www.openslr.org/12/
+accessed: 2026-12-21
+copy:
+  file: original.html
+  sha256: 9b012c60f8fe6a5435f96cf034c042ffe4222e7936c88cb835671413e74a5301
+  text: text.txt
+  text_sha256: b6fe8021af076f75357037410accab0b7407cd388e7d1927433b6899ad536cfe
+license_note: "Resource page of OpenSLR SLR12; the corpus is CC BY 4.0. The page is kept as a snapshot for quote checks; text.txt is a derivative plain-text extract"
+verified:
+  status: verified
+  by: llm
+  date: 2026-12-21
+  method: read
+tags: [librispeech, dataset, asr]

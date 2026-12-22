@@ -1,0 +1,42 @@
+id: D-003
+schema_version: "1.0"
+title: Recognition time by speed factor
+status: active
+derived_from: [D-001]
+method:
+  protocol: method.md
+  environment: "local: Python 3 via uv (standard library arithmetic on D-001 raw/runs.csv)"
+runs: runs.csv
+collected_at: 2026-12-21
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables:
+  - name: time_by_speed
+    file: derived/time_by_speed.csv
+    key: [speed]
+    columns:
+      - {name: speed, type: string, role: key, label: "speed factor"}
+      - {name: n_recordings, type: int, role: measure}
+      - {name: orig_duration_s, type: float, role: measure, unit: s, label: "original audio, all recordings"}
+      - {name: prep_s, type: float, role: measure, unit: s, label: "tempo change and conversion, summed"}
+      - {name: load_s, type: float, role: measure, unit: s}
+      - {name: asr_s, type: float, role: measure, unit: s, label: "recognition, summed"}
+      - {name: total_s, type: float, role: measure, unit: s, label: "prep_s + load_s + asr_s"}
+      - {name: rtf_orig, type: float, role: measure, label: "total_s / orig_duration_s"}
+      - {name: time_saved, type: float, role: measure, label: "1 - total_s / total_s at 1.0x"}
+  - name: time_by_recording
+    file: derived/time_by_recording.csv
+    key: [docket, speed]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: orig_duration_s, type: float, role: measure, unit: s}
+      - {name: comp_duration_s, type: float, role: measure, unit: s}
+      - {name: prep_s, type: float, role: measure, unit: s}
+      - {name: load_s, type: float, role: measure, unit: s}
+      - {name: asr_s, type: float, role: measure, unit: s}
+      - {name: total_s, type: float, role: measure, unit: s}
+      - {name: rtf_orig, type: float, role: measure}
+derive: {command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py"}

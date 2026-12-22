@@ -1,0 +1,2 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-21,2026-12-21,,tools/score.py sha256 47f1486c,local uv (transformers 5.19.0; jiwer 4.0.0),ok,Derived from D-001 (Slurm job 12780341 outputs)

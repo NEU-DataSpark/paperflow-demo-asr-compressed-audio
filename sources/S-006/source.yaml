@@ -1,0 +1,28 @@
+id: S-006
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article
+  title: "PAREDA: A Multi-Accent Speech Dataset of Natural Language Processing Research Discussions"
+  author:
+    - {family: Jin, given: Sicheng}
+    - {family: Srirag, given: Dipankar}
+    - {family: Joshi, given: Aditya}
+  issued: {date-parts: [[2026, 5, 18]]}
+  container-title: "arXiv"
+  number: "2605.17860"
+url: https://arxiv.org/abs/2605.17860
+accessed: 2026-12-21
+copy:
+  file: original.pdf
+  sha256: a28bf0be6afcb77f29f57ba76d0435c825a004e34255f2c45dfc791959c4e2ed
+  text: text.txt
+  text_sha256: 483a4ac1da3b828185395a4ec55e745f909fdc1f85f2c1fc8ed35764d6d05e45
+license_note: "arXiv 2605.17860v1, CC BY 4.0 (Jin, Srirag, Joshi); text.txt is a derivative plain-text extract made with pdftotext"
+verified:
+  status: verified
+  by: llm
+  date: 2026-12-21
+  method: read
+tags: [speed-up, wer, whisper, counter]

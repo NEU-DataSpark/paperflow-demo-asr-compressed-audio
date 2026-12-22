@@ -1,0 +1,21 @@
+id: S-010
+schema_version: "1.0"
+type: other
+status: active
+csl:
+  type: speech
+  title: "Oral argument in Rivers v. Guerrero, No. 23-1345"
+  author:
+    - {literal: "Supreme Court of the United States"}
+  container-title: "Supreme Court of the United States, October Term 2024, argument audio"
+  issued: {date-parts: [[2025, 3, 31]]}
+  note: "Official argument audio (MP3) at the url; official argument transcript by Heritage Reporting Corporation at https://www.supremecourt.gov/oral_arguments/argument_transcripts/2024/23-1345_pok0.pdf"
+url: https://www.supremecourt.gov/media/audio/mp3files/23-1345.mp3
+accessed: 2026-12-21
+license_note: "Audio published by the Supreme Court of the United States on supremecourt.gov; the transcript is prepared by Heritage Reporting Corporation and its license is not verified. No copy is stored (link-only): the audio is about an hour long and is downloaded at collection time"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-21
+  method: quote-check
+tags: [scotus, court-speech, test-material]

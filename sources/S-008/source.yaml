@@ -1,0 +1,21 @@
+id: S-008
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "On the effects of speech rate in large vocabulary speech recognition systems"
+  author:
+    - {family: Siegler, given: Matthew A.}
+    - {family: Stern, given: Richard M.}
+  container-title: "ICASSP 1995"
+  issued: {date-parts: [[1995]]}
+url: https://ieeexplore.ieee.org/abstract/document/479672
+accessed: 2026-12-21
+license_note: "IEEE copyright; only the abstract was read; no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-21
+  method: quote-check
+tags: [speech-rate, wer, context]
