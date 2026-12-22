@@ -1,3 +1,28 @@
 title: Can time-compressing audio speed up ASR without a large accuracy loss?
 language: en
-sections: []
+sections:
+  - id: R-1
+    title: Accuracy and time from 1.0x to 3.0x with sequential decoding
+    opening: "With sequential decoding, time compression raises WER beyond the tolerance already at moderate speeds and saves little time, so H-001 is refuted."
+    answers: [H-001]
+    uses: [P-001, P-002]
+    blocks:
+      - {text: "text.md#r-1"}
+      - {product: P-001, as: table}
+      - {product: P-002, as: table}
+  - id: R-2
+    title: Splitting the audio to speed up time compression
+    opening: "Splitting the audio into four parallel segments shortens time compression without changing WER, but by less than the registered threshold, so H-002 is refuted."
+    answers: [H-002]
+    uses: [P-003, P-001]
+    blocks:
+      - {text: "text.md#r-2"}
+      - {product: P-003, as: table}
+  - id: R-3
+    title: Time compression with chunked batched decoding
+    opening: "Chunked batched decoding is much faster than sequential decoding, but time compression on top of it still saves less than the registered threshold, so H-003 is refuted."
+    answers: [H-003]
+    uses: [P-004]
+    blocks:
+      - {text: "text.md#r-3"}
+      - {product: P-004, as: table}

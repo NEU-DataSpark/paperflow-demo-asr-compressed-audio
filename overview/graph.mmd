@@ -1,0 +1,107 @@
+flowchart LR
+  subgraph grp_S["Sources"]
+    S_001["S-001<br/>Robust Speech Recog…"]
+    S_002["S-002<br/>openai/whisper-larg…"]
+    S_004["S-004<br/>OpenAI Charges by t…"]
+    S_005["S-005<br/>How Audio Speed Aff…"]
+    S_006["S-006<br/>PAREDA: A Multi-Acc…"]
+    S_007["S-007<br/>ASR Systems Under A…"]
+    S_008["S-008<br/>On the effects of s…"]
+    S_009["S-009<br/>FFmpeg Filters Docu…"]
+    S_010["S-010<br/>Oral argument in Ri…"]
+    S_011["S-011<br/>Oral argument in Co…"]
+    S_012["S-012<br/>Oral argument in Un…"]
+  end
+  subgraph grp_H["Hypotheses"]
+    H_001["H-001<br/>ASR accuracy holds …"]
+    H_002["H-002<br/>Splitting the audio…"]
+    H_003["H-003<br/>With chunked batche…"]
+  end
+  subgraph grp_Q["Questions"]
+    Q_001["Q-001<br/>WER versus speed fa…"]
+    Q_002["Q-002<br/>Recognition time ve…"]
+    Q_003["Q-003<br/>Time-compression wa…"]
+    Q_004["Q-004<br/>WER of split-and-jo…"]
+    Q_005["Q-005<br/>WER and total time …"]
+  end
+  subgraph grp_D["Datasets"]
+    D_001["D-001<br/>Recognition runs: t…"]
+    D_002["D-002<br/>WER by speed factor…"]
+    D_003["D-003<br/>Recognition time by…"]
+    D_004["D-004<br/>1.0x baseline from …"]
+    D_005["D-005<br/>Tempo-change timing…"]
+    D_006["D-006<br/>Recognition of spli…"]
+    D_007["D-007<br/>Recognition under c…"]
+  end
+  subgraph grp_P["Products"]
+    P_001["P-001<br/>Pooled WER and tota…"]
+    P_002["P-002<br/>1.0x WER against an…"]
+    P_003["P-003<br/>Time compression ti…"]
+    P_004["P-004<br/>Pooled WER and tota…"]
+  end
+  subgraph grp_R["Report sections"]
+    R_1["R-1<br/>Accuracy and time f…"]
+    R_2["R-2<br/>Splitting the audio…"]
+    R_3["R-3<br/>Time compression wi…"]
+  end
+  D_002 -->|"derived from"| D_001
+  D_003 -->|"derived from"| D_001
+  D_006 -->|"derived from"| D_001
+  D_006 -->|"derived from"| D_005
+  D_007 -->|"derived from"| D_001
+  H_001 -->|"expects"| P_001
+  H_001 -->|"basis:defines_method"| S_001
+  H_001 -->|"basis:defines_method"| S_002
+  H_001 -->|"basis:motivates"| S_004
+  H_001 -->|"basis:counterexample"| S_005
+  H_001 -->|"basis:counterexample"| S_006
+  H_001 -->|"basis:counterexample"| S_007
+  H_001 -->|"basis:context"| S_008
+  H_001 -->|"basis:defines_method"| S_009
+  H_002 -->|"expects"| P_003
+  H_002 -->|"basis:defines_method"| S_009
+  H_003 -->|"expects"| P_004
+  H_003 -->|"basis:defines_method"| S_002
+  P_001 -->|"input"| D_002
+  P_001 -->|"input"| D_003
+  P_001 -->|"answers"| Q_001
+  P_001 -->|"answers"| Q_002
+  P_002 -->|"input"| D_002
+  P_002 -->|"input"| D_004
+  P_003 -->|"input"| D_005
+  P_003 -->|"input"| D_006
+  P_003 -->|"answers"| Q_003
+  P_003 -->|"answers"| Q_004
+  P_004 -->|"input"| D_007
+  P_004 -->|"answers"| Q_005
+  Q_001 -->|"needs"| D_002
+  Q_001 -->|"needs"| D_004
+  Q_001 -->|"part of"| H_001
+  Q_002 -->|"needs"| D_003
+  Q_002 -->|"part of"| H_001
+  Q_003 -->|"needs"| D_005
+  Q_003 -->|"part of"| H_002
+  Q_004 -->|"needs"| D_006
+  Q_004 -->|"part of"| H_002
+  Q_005 -->|"needs"| D_007
+  Q_005 -->|"part of"| H_003
+  R_1 -->|"answers"| H_001
+  R_1 -->|"uses"| P_001
+  R_1 -->|"uses"| P_002
+  R_2 -->|"answers"| H_002
+  R_2 -->|"uses"| P_001
+  R_2 -->|"uses"| P_003
+  R_3 -->|"answers"| H_003
+  R_3 -->|"uses"| P_004
+  classDef c_S stroke-width:1px
+  classDef c_H stroke-width:1px
+  classDef c_Q stroke-width:1px
+  classDef c_D stroke-width:1px
+  classDef c_P stroke-width:1px
+  classDef c_R stroke-width:1px
+  class S_001,S_002,S_004,S_005,S_006,S_007,S_008,S_009,S_010,S_011,S_012 c_S
+  class H_001,H_002,H_003 c_H
+  class Q_001,Q_002,Q_003,Q_004,Q_005 c_Q
+  class D_001,D_002,D_003,D_004,D_005,D_006,D_007 c_D
+  class P_001,P_002,P_003,P_004 c_P
+  class R_1,R_2,R_3 c_R

@@ -1,8 +1,37 @@
 # Paperflow Demo ASR for compressed audio
 
-A demonstration study built with [Paperflow](https://github.com/NEU-DataSpark/paperflow). It asks whether compressing audio before automatic speech recognition (ASR) is worth it: how much recognition accuracy is lost, and whether the savings in size, transfer time and cost are large enough to matter.
+A demonstration study built with [Paperflow](https://github.com/NEU-DataSpark/paperflow). It asks whether time-compressing audio (playing it back faster with the pitch kept) before automatic speech recognition (ASR) saves enough time to be worth the loss in accuracy.
 
 The repository root is the root of the study. The study structure follows the Paperflow layout, as in [paperflow-demo](https://github.com/NEU-DataSpark/paperflow-demo).
+
+## Setup
+
+- Model: `openai/whisper-large-v3-turbo` at a fixed revision, fp16, greedy decoding, English.
+- Test set: three U.S. Supreme Court oral arguments (dockets 23-1345, 23-146 and 23-824, about 2.65 hours, 30,369 reference words), scored against the official transcripts with the Whisper English text normalizer.
+- Time compression: ffmpeg `atempo`, from 1.0x to 3.0x.
+- Compute: Northeastern's Explorer cluster (Slurm). Recognition ran on one NVIDIA L40S and the ffmpeg timing on CPU nodes. Each dataset keeps its job record (sacct, GPU samples, environment, pip freeze) under `data/D-00N/raw/job/`.
+
+## Results
+
+Each hypothesis had a decision rule that was frozen before its data was collected. All three are refuted:
+
+| Hypothesis | Claim | What the data showed |
+| --- | --- | --- |
+| H-001 | With sequential decoding, WER stays within +10% relative up to 2.0x, and 2.0x saves at least 30% of the total time | WER rises 19.4% at 1.5x and 70.0% at 2.0x, and 2.0x saves only 6.0% of the time |
+| H-002 | Splitting the audio into 4 segments processed in parallel saves at least 40% of the ffmpeg time at 2.0x without changing WER | It saves 33.6% and leaves WER within 0.24 points; 8 segments save 46.5% (an observation outside the rule) |
+| H-003 | With chunked batched decoding, 2.0x saves at least 30% of the total time | It saves 25.2%. Chunked decoding alone is about twice as fast as sequential decoding, but its WER at 1.0x is higher (8.1% against 5.2%) |
+
+The report is in [`presentation/`](presentation/): `report.yaml` holds the sections and `text.md` the prose. Every number in the prose is a reference to a product cell. The generated overview of all objects is in [`overview/README.md`](overview/README.md), with the full graph in `overview/graph.mmd`. To read the study in a browser, run `paperflow viewer`.
+
+This table is a hand-written summary. The values of record are the products in `products/`.
+
+## Rebuilding
+
+- `tools/score.py` and `tools/score_followup.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
+- `python3 tools/build_products.py` rebuilds the product tables. `paperflow seal P-00N` fills in their hashes.
+- `paperflow validate` and `paperflow readme --out-dir overview --check` check the study.
+
+The audio files are not stored here. Their sources and SHA-256 hashes are recorded in `sources/` and in `data/D-001/raw/`.
 
 ## License
 
