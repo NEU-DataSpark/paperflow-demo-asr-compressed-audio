@@ -6,6 +6,32 @@ Guide for agents working in this repository. Read `README.md` for the study itse
 
 A Paperflow study (`STUDY.yaml`, name `asr-time-compression`): whether time-compressing audio before Whisper ASR saves enough time to justify the accuracy loss. The repository root is the study root, laid out as Paperflow expects. Study structure and objects are managed with the `paperflow` CLI.
 
+## Required skills
+
+This study needs the skills below. They come from the paperflow Skill Kit, `scan-05d1a64c`, which `.hagicode/project.yaml` binds (`skillKits`). HagiCode builds that kit from the paperflow repository's `skills/` folder, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). Do not install these skills on the machine separately, with `npx skills add`, by copying folders into an agent's skill directory, or in any other way: a second copy of a skill with the same name ends up in conflict and does not load, and it no longer follows the version paperflow pins.
+
+| Skill | Used for |
+| --- | --- |
+| `paperflow` | Every change to the study: sources, hypotheses, questions, frozen rules, datasets, products, verdicts, the report |
+| `exploratory-data-analysis`, `statistical-analysis`, `statistical-power` | Reading the derived tables, choosing tests, power before new data |
+| `matplotlib`, `seaborn`, `scientific-visualization`, `academic-plotting` | Static figures built from product tables |
+| `markdown-mermaid-writing` | Mermaid diagrams in Markdown |
+| `scientific-writing`, `ml-paper-writing`, `systems-paper-writing`, `venue-templates` | Writing a paper from the finished study |
+| `citation-management` | Finding and formatting citations; a citation is a study source only after `paperflow` registers it |
+| `peer-review` | Reviewing a draft before it is shared |
+| `humanizer` | Editing prose. This one is HagiCode's built-in skill (Core Skill Kit), not the paperflow copy |
+
+The libraries the figure and statistics skills call are not installed on the machine either. Run them through `uv`, as the derive commands do, for example `uv run --no-project --with matplotlib --with seaborn python <script>`.
+
+If one of them is missing from the session, check the binding and the kit instead of installing it:
+
+```sh
+hagi project-file show --root .            # skillKits must list scan-05d1a64c
+hagi skills kit get --kit scan-05d1a64c    # base skills and their availability
+```
+
+A change of binding applies to sessions started afterwards. When a skill is missing from the kit itself, fix it in the paperflow repository (`pnpm skills:sync` after editing `skills/third-party/UPSTREAM.yaml`), not here.
+
 ## Layout
 
 - `STUDY.yaml` - study name, title and the team file it points to.
