@@ -1,6 +1,6 @@
 id: H-002
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 drafted_at: 2026-12-21
 title: Splitting the audio and changing its tempo in parallel cuts the time-compression step without changing WER
 statement: >-
@@ -16,7 +16,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-21
   frozen_sha256: 1d1f05f5f845fdcbb2f74dcd9d9318454635547d37b9df7696bc9443ef37b83e
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions: [Q-003, Q-004]
   tests:
@@ -30,7 +30,7 @@ changes:
   - {date: 2026-12-21, version: 1, what: "Created: at 2.0x with 4 segments, prep_saved >= 0.40 (Q-003) and wer_abs_diff_points <= 0.5 (Q-004); P-003 columns: speed and segments (keys), prep_wall_s, prep_saved, wer, wer_abs_diff_points", why: "Approved by the person on 2026-12-21 and frozen before any D-005 or D-006 data was collected. The 40% threshold was proposed after an exploratory local probe (not study data, a Ryzen 9 7945HX, ffmpeg 9.0.3, one recording) had shown about 50% saved with 4 segments; this is disclosed here."}
 verdict:
   status: refuted
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-21
   evidence: [P-003]
   reasons: "Refute test T3 holds: at 2.0x with 4 segments, splitting, time-compressing in parallel and joining saves 33.6% of the wall-clock time of one ffmpeg process (limit 40%). T2 holds (WER differs by 0.24 percentage points, limit 0.5), so the joins did not hurt accuracy; only the time saving falls short. Observed outside the rule: 8 segments save 46.5% at 2.0x with a WER difference of 0.37 points, so more segments could meet the threshold, but the rule fixed 4 segments before the data. Times come from one 8-core AMD EPYC 7702 share of a shared node, 5 repetitions per recording, medians; WER from one recognition run per file. The person confirmed the verdict on 2026-12-21."

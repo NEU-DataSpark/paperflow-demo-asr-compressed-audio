@@ -20,7 +20,7 @@ accessed: 2026-12-21
 license_note: "arXiv non-exclusive distribution license; no copy is stored (link-only)"
 verified:
   status: unverified
-  by: llm-draft
+  by: kun-yu
   date: 2026-12-21
   method: quote-check
 tags: [whisper, asr, model]

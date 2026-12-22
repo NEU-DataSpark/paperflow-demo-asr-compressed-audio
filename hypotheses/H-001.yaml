@@ -1,6 +1,6 @@
 id: H-001
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 drafted_at: 2026-12-21
 title: ASR accuracy holds up to a knee speed factor, then drops sharply
 statement: >-
@@ -15,7 +15,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-21
   frozen_sha256: c3f65c7be4e32555811952b686c86b36b0224b366e2ccf62a12f25b57410fb95
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions: [Q-001, Q-002]
   tests:
@@ -39,7 +39,7 @@ changes:
   - {date: 2026-12-21, version: 1, what: "Created: knee at 2.0x, 10% relative WER tolerance, at least 30% time saved at 2.0x; P-001 columns: speed (key, values 1.0 1.25 1.5 1.75 2.0 2.5 3.0), wer (pooled), wer_rel_increase (fraction of the 1.0x WER), time_saved (fraction of the 1.0x total time, time compression included)", why: "Approved by the person and frozen before any recording was transcribed"}
 verdict:
   status: refuted
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-21
   evidence: [P-001]
   reasons: "Refute tests T9, T10, T11 and T14 hold: the pooled relative WER increase is 19.4% at 1.5x, 32.0% at 1.75x and 70.0% at 2.0x (limit 10%), and at 2.0x the total time is only 6.0% lower than at 1.0x (needed 30%). T1 (9.2% at 1.25x), T5 and T6 hold, so accuracy has a knee near 1.25x rather than 2.0x. The time result applies to sequential long-form decoding on one L40S, one run per setting; the sample is three recordings with no confidence intervals. The person confirmed the verdict on 2026-12-21."

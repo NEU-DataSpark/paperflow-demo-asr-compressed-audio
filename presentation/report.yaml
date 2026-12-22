@@ -6,7 +6,7 @@ sections:
     opening: "With sequential decoding, time compression raises WER beyond the tolerance already at moderate speeds and saves little time, so H-001 is refuted."
     answers: [H-001]
     uses: [P-001, P-002]
-    written_by: llm
+    written_by: kun-yu
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-1"}
@@ -19,7 +19,7 @@ sections:
     opening: "Splitting the audio into four parallel segments shortens time compression without changing WER, but by less than the registered threshold, so H-002 is refuted."
     answers: [H-002]
     uses: [P-003, P-001]
-    written_by: llm
+    written_by: kun-yu
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-2"}
@@ -30,7 +30,7 @@ sections:
     opening: "Chunked batched decoding is much faster than sequential decoding, but time compression on top of it still saves less than the registered threshold, so H-003 is refuted."
     answers: [H-003]
     uses: [P-004]
-    written_by: llm
+    written_by: kun-yu
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-3"}

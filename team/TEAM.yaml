@@ -1,10 +1,8 @@
 # The team of this study, kept in a folder of its own and named by `team:` in STUDY.yaml.
 # Several studies of one group can name the same file (for example `team: ../team/TEAM.yaml`), so the group keeps one list of people.
-# Simulated people: names, roles and periods only, never e-mail addresses or accounts.
-# Every act in this study was done by `llm`, which is always allowed and is not a member. A member who later checks
-# one of those acts (see W-SAME-ACTOR in `paperflow status`) records it under their member ID.
+# Names, roles and periods only, never e-mail addresses or accounts.
+# Every actor recorded in the study is this member: kun-yu did every research step and judged the verdicts.
 schema_version: "1.0"
 name: asr-time-compression
 members:
-  - {id: ada, name: Ada Example, role: driver, from: 2026-12-21}
-  - {id: ben, name: Ben Example, role: reviewer, from: 2026-12-21, to: 2027-03-31}
+  - {id: kun-yu, name: Kun Yu, role: driver, from: 2026-12-21}

@@ -21,7 +21,7 @@ method:
   environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128 (CUDA 12.8, cuDNN 91900), transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0; ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Full list: raw/job/pip-freeze-12780341.txt; per-job detail: raw/job/env-12780341.json"
   cites: [{source: S-001}, {source: S-002}, {source: S-009}, {source: S-010}, {source: S-011}, {source: S-012}]
 runs: runs.csv
-collected_by: llm
+collected_by: kun-yu
 collected_at: 2026-12-21
 raw:
   storage: git

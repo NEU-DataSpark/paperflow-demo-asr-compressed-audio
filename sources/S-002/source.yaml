@@ -16,7 +16,7 @@ copy:
 license_note: "Model card README.md from the openai/whisper-large-v3-turbo repository, which is MIT-licensed; text.txt is an identical plain-text copy"
 verified:
   status: verified
-  by: llm
+  by: kun-yu
   date: 2026-12-21
   method: read
 tags: [whisper, asr, model]

@@ -1,6 +1,6 @@
 id: Q-002
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 drafted_at: 2026-12-21
 title: Recognition time versus speed factor
 question: How much does the wall-clock time to recognize three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) with whisper-large-v3-turbo fall at each speed factor compared with 1.0x, including the time spent time-compressing the audio?

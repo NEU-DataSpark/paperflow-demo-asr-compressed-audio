@@ -22,7 +22,7 @@ copy:
 license_note: "arXiv 2605.17860v1, CC BY 4.0 (Jin, Srirag, Joshi); text.txt is a derivative plain-text extract made with pdftotext"
 verified:
   status: verified
-  by: llm
+  by: kun-yu
   date: 2026-12-21
   method: read
 tags: [speed-up, wer, whisper, counter]

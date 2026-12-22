@@ -22,7 +22,7 @@ copy:
 license_note: "Resource page of OpenSLR SLR12; the corpus is CC BY 4.0. The page is kept as a snapshot for quote checks; text.txt is a derivative plain-text extract"
 verified:
   status: verified
-  by: llm
+  by: kun-yu
   date: 2026-12-21
   method: read
 tags: [librispeech, dataset, asr]

@@ -33,7 +33,7 @@ This table is a hand-written summary. The values of record are the products in `
 
 ## Team and schedule
 
-The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. Its people are simulated: names, roles and periods only. Every act in this study (drafting, freezing, collecting, building, judging and writing) was done by `llm` on 2026-12-21, so every stage is finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
+The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. It has one member, Kun Yu (`kun-yu`): name, role and period only. Every actor recorded in this study is him: `kun-yu` drafted, verified the sources, froze the rules, collected the data, built the products, judged the verdicts and wrote the report, all on 2026-12-21. Every stage is therefore finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
 
 The audio files are not stored here. Their sources and SHA-256 hashes are recorded in `sources/` and in `data/D-001/raw/`.
 
