@@ -21,7 +21,7 @@ Each hypothesis had a decision rule that was frozen before its data was collecte
 | H-002 | Splitting the audio into 4 segments processed in parallel saves at least 40% of the ffmpeg time at 2.0x without changing WER | It saves 33.6% and leaves WER within 0.24 points; 8 segments save 46.5% (an observation outside the rule) |
 | H-003 | With chunked batched decoding, 2.0x saves at least 30% of the total time | It saves 25.2%. Chunked decoding alone is about twice as fast as sequential decoding, but its WER at 1.0x is higher (8.1% against 5.2%) |
 
-The report is in [`presentation/`](presentation/): `report.yaml` holds the sections and `text.md` the prose. Every number in the prose is a reference to a product cell. The generated overview of all objects is in [`overview/README.md`](overview/README.md), with the full graph in `overview/graph.mmd`. To read the study in a browser, run `paperflow viewer`.
+The report is in [`presentation/`](presentation/): `report.yaml` holds the sections and `text.md` the prose. Every number in the prose is a reference to a product cell. The generated overview of all objects is in [`overview/README.md`](overview/README.md), with the full graph in `overview/graph.mmd`. To read the study in a browser, run `docker compose up -d --build` and open http://localhost:8081 (see `docker-compose.yml`), or run `paperflow viewer`.
 
 This table is a hand-written summary. The values of record are the products in `products/`.
 
