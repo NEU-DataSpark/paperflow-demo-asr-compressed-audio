@@ -118,6 +118,66 @@
       "format": "0.0"
     }
   ],
+  "charts": [
+    {
+      "id": "wer-rel-by-speed",
+      "type": "line",
+      "intent": "trend",
+      "title": "Relative WER increase by speed factor",
+      "alt": "Line of the pooled relative WER increase over 1.0x at each speed factor from 1.0x to 3.0x, with the H-001 limit of +10% as a dashed line; the line crosses the limit between 1.25x and 1.5x.",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "wer_rel_increase"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Relative WER increase over 1.0x",
+          "zero": true
+        }
+      },
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.1,
+          "label": "H-001 limit +10%"
+        }
+      ]
+    },
+    {
+      "id": "time-vs-wer",
+      "type": "scatter",
+      "intent": "tradeoff",
+      "title": "Time saved against relative WER increase",
+      "alt": "One point per speed factor: total time saved vs 1.0x on the x axis and relative WER increase on the y axis, with the H-001 thresholds of 30% time saved and +10% WER as dashed lines; no point is both above 30% saved and below +10% WER.",
+      "x": {
+        "column": "time_saved",
+        "scale": "linear"
+      },
+      "y": [
+        {
+          "column": "wer_rel_increase"
+        }
+      ],
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.1,
+          "label": "H-001 limit +10%"
+        },
+        {
+          "axis": "x",
+          "value": 0.3,
+          "label": "H-001 needs 30% saved"
+        }
+      ]
+    }
+  ],
   "limits": [
     {
       "text": "Three recordings (about 2.65 hours, 30,369 reference words) from one domain (U.S. Supreme Court oral arguments); a demo-sized sample with no confidence intervals, so small differences such as the +9.2% at 1.25x are not shown to be stable.",

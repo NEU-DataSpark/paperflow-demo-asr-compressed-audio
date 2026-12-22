@@ -109,6 +109,92 @@
       "format": "0.00"
     }
   ],
+  "charts": [
+    {
+      "id": "prep-saved-by-segments",
+      "type": "line",
+      "intent": "trend",
+      "title": "Preparation time saved by number of segments",
+      "alt": "One line per speed factor (1.5x, 2.0x, 3.0x): the fraction of time-compression wall time saved over one segment at 1, 2, 4 and 8 parallel segments, with the H-002 threshold of 40% as a dashed line; at 4 segments every speed stays below 40%.",
+      "x": {
+        "column": "segments",
+        "scale": "linear",
+        "label": "Parallel segments"
+      },
+      "y": [
+        {
+          "column": "prep_saved"
+        }
+      ],
+      "series": "speed",
+      "axes": {
+        "y": {
+          "label": "Time-compression wall time saved",
+          "zero": true
+        }
+      },
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.4,
+          "label": "H-002 needs 40% saved"
+        }
+      ]
+    },
+    {
+      "id": "extra-audio-by-segments",
+      "type": "line",
+      "intent": "trend",
+      "title": "Extra output audio by number of segments",
+      "alt": "One line per speed factor: milliseconds of output audio added or lost by splitting into 1, 2, 4 and 8 segments, compared with one segment.",
+      "x": {
+        "column": "segments",
+        "scale": "linear",
+        "label": "Parallel segments"
+      },
+      "y": [
+        {
+          "column": "extra_out_ms"
+        }
+      ],
+      "series": "speed",
+      "axes": {
+        "y": {
+          "label": "Extra output audio (ms)"
+        }
+      }
+    },
+    {
+      "id": "wer-diff-by-segments",
+      "type": "line",
+      "intent": "comparison",
+      "title": "WER difference from one segment at 2.0x",
+      "alt": "WER difference from the 1-segment transcript at 2.0x, in percentage points, for 1, 4 and 8 segments (the only settings transcribed), with the H-002 limit of 0.5 points as a dashed line; both 4 and 8 segments stay below it.",
+      "x": {
+        "column": "segments",
+        "scale": "linear",
+        "label": "Parallel segments"
+      },
+      "y": [
+        {
+          "column": "wer_abs_diff_points"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "WER difference (percentage points)",
+          "zero": true
+        }
+      },
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.5,
+          "label": "H-002 limit 0.5 points"
+        }
+      ]
+    }
+  ],
   "limits": [
     {
       "text": "WER was measured only at 2.0x with 1, 4 and 8 segments, the setting H-002 tests; the other rows have time only and the WER cells are blank.",

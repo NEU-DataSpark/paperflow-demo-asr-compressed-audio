@@ -10,7 +10,9 @@ sections:
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-1"}
+      - {product: P-001, as: chart, chart: wer-rel-by-speed}
       - {product: P-001, as: table}
+      - {product: P-002, as: chart, chart: wer-vs-baseline}
       - {product: P-002, as: table}
   - id: R-2
     title: Splitting the audio to speed up time compression
@@ -21,6 +23,7 @@ sections:
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-2"}
+      - {product: P-003, as: chart, chart: prep-saved-by-segments}
       - {product: P-003, as: table}
   - id: R-3
     title: Time compression with chunked batched decoding
@@ -31,4 +34,5 @@ sections:
     written_at: 2026-12-21
     blocks:
       - {text: "text.md#r-3"}
+      - {product: P-004, as: chart, chart: wer-batched-vs-sequential}
       - {product: P-004, as: table}

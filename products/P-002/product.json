@@ -81,6 +81,32 @@
       "label": "Reference words, other project"
     }
   ],
+  "charts": [
+    {
+      "id": "wer-vs-baseline",
+      "type": "dumbbell",
+      "intent": "paired",
+      "title": "WER per recording: published baseline and this study",
+      "alt": "For each of the three recordings and the pooled set, two points joined by a line: the published baseline WER and the WER this study measured at 1.0x; the two differ by less than a third of a percentage point everywhere.",
+      "x": {
+        "column": "recording",
+        "scale": "category"
+      },
+      "y": [
+        {
+          "column": "wer_baseline"
+        },
+        {
+          "column": "wer_this_study"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "WER"
+        }
+      }
+    }
+  ],
   "limits": [
     {
       "text": "A plausibility check only, not a test: the two runs used different normalizers (Whisper English vs whisper_english+aicr_v3), slightly different cleaned references (30,369 vs 30,150 words pooled) and different decoding settings (the other run had a temperature-fallback safety net).",

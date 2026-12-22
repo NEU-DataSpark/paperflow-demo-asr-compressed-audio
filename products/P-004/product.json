@@ -117,6 +117,92 @@
       "format": "0.0"
     }
   ],
+  "charts": [
+    {
+      "id": "wer-batched-vs-sequential",
+      "type": "line",
+      "intent": "comparison",
+      "title": "WER by speed factor: chunked batched and sequential decoding",
+      "alt": "Two lines over speed factors 1.0x, 1.25x, 1.5x and 2.0x: pooled WER with chunked batched decoding and with sequential long-form decoding (from P-001).",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "wer",
+          "label": "Chunked batched"
+        },
+        {
+          "column": "wer_sequential",
+          "label": "Sequential"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Pooled WER",
+          "zero": true
+        }
+      }
+    },
+    {
+      "id": "time-batched-vs-sequential",
+      "type": "line",
+      "intent": "comparison",
+      "title": "Total time by speed factor: chunked batched and sequential decoding",
+      "alt": "Two lines over speed factors 1.0x, 1.25x, 1.5x and 2.0x: total wall-clock time (time compression plus recognition) with chunked batched decoding and with sequential long-form decoding.",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "total_s",
+          "label": "Chunked batched"
+        },
+        {
+          "column": "total_s_sequential",
+          "label": "Sequential"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Total time (s)",
+          "zero": true
+        }
+      }
+    },
+    {
+      "id": "time-vs-wer",
+      "type": "scatter",
+      "intent": "tradeoff",
+      "title": "Time saved against relative WER increase (chunked batched)",
+      "alt": "One point per speed factor with chunked batched decoding: total time saved vs chunked 1.0x on the x axis and relative WER increase on the y axis, with the H-003 thresholds of 30% time saved and +10% WER as dashed lines; no point reaches 30% saved, and at 2.0x the WER rises above +10%.",
+      "x": {
+        "column": "time_saved",
+        "scale": "linear"
+      },
+      "y": [
+        {
+          "column": "wer_rel_increase"
+        }
+      ],
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.1,
+          "label": "H-003 limit +10%"
+        },
+        {
+          "axis": "x",
+          "value": 0.3,
+          "label": "H-003 needs 30% saved"
+        }
+      ]
+    }
+  ],
   "limits": [
     {
       "text": "The 1.0x baseline of chunked decoding is weaker than sequential decoding: 1,101 insertions against 306, pooled WER 8.1% against 5.2%, mostly repeated words at chunk joins. The negative relative increases at 1.25x and 1.5x mean the time-compressed audio has fewer such insertions, not that it is recognized better than sequential 1.0x.",
