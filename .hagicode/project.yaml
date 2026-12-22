@@ -1,3 +1,4 @@
 skillKits:
   - hagicode-extend: { workflow: local-hub-source }
   - scan-05d1a64c
+  - neu-dataspark:paperflow

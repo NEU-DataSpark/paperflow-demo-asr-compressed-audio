@@ -8,7 +8,18 @@ A Paperflow study (`STUDY.yaml`, name `asr-time-compression`): whether time-comp
 
 ## Required skills
 
-This study needs the skills below. They come from the paperflow Skill Kit, `scan-05d1a64c`, which `.hagicode/project.yaml` binds (`skillKits`). HagiCode builds that kit from the paperflow repository's `skills/` folder, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). Do not install these skills on the machine separately, with `npx skills add`, by copying folders into an agent's skill directory, or in any other way: a second copy of a skill with the same name ends up in conflict and does not load, and it no longer follows the version paperflow pins.
+This study requires the paperflow Skill Kit. The requirement is the `skillKits` list of `.hagicode/project.yaml`, which HagiCode reads for every session that selects this repository and which it turns into the Kits that load:
+
+```yaml
+skillKits:
+  - hagicode-extend: { workflow: local-hub-source }
+  - scan-05d1a64c              # this machine's id of the paperflow Kit (until the server reads kit.yaml names)
+  - neu-dataspark:paperflow    # the fixed name from paperflow's .hagicode/kit.yaml
+```
+
+The paperflow Kit is the scan Kit HagiCode builds from the paperflow repository's `skills/` folder once that repository is registered as a skill base, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). A scan Kit loads in a session only when a selected repository declares it like this, by id or by name. Its id (`scan-<baseId>`) differs from machine to machine; the name `neu-dataspark:paperflow` comes from paperflow's own `.hagicode/kit.yaml` and is the same everywhere, so it is the entry that carries the requirement. Once every server in use reads `kit.yaml` names, remove the `scan-05d1a64c` entry (`hagi project-file set --root . --remove-skill-kit scan-05d1a64c`).
+
+Do not install these skills on the machine separately, with `npx skills add`, by copying folders into an agent's skill directory, or in any other way: a second copy of a skill with the same name ends up in conflict and does not load, and it no longer follows the version paperflow pins. The Kit provides:
 
 | Skill | Used for |
 | --- | --- |
@@ -23,14 +34,15 @@ This study needs the skills below. They come from the paperflow Skill Kit, `scan
 
 The libraries the figure and statistics skills call are not installed on the machine either. Run them through `uv`, as the derive commands do, for example `uv run --no-project --with matplotlib --with seaborn python <script>`.
 
-If one of them is missing from the session, check the binding and the kit instead of installing it:
+If one of them is missing from the session, check the declaration and the Kit instead of installing it:
 
 ```sh
-hagi project-file show --root .            # skillKits must list scan-05d1a64c
-hagi skills kit get --kit scan-05d1a64c    # base skills and their availability
+hagi project-file validate --root .                # skillKits must list neu-dataspark:paperflow
+hagi skills base list                              # the paperflow base must be registered and show the name
+hagi skills kit get --kit neu-dataspark:paperflow  # base skills and their availability
 ```
 
-A change of binding applies to sessions started afterwards. When a skill is missing from the kit itself, fix it in the paperflow repository (`pnpm skills:sync` after editing `skills/third-party/UPSTREAM.yaml`), not here.
+On a machine where the paperflow repository is not yet a skill base, register it (`hagi skills base add`, see `hagi skills base --help`) instead of copying its skills. Change `skillKits` only with `hagi project-file set`, never by hand. A change of binding applies to sessions started afterwards. When a skill is missing from the kit itself, fix it in the paperflow repository (`pnpm skills:sync` after editing `skills/third-party/UPSTREAM.yaml`), not here.
 
 ## Layout
 
