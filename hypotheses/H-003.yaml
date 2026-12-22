@@ -1,6 +1,7 @@
 id: H-003
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: With chunked batched decoding, time compression saves at least 30% of the total time at 2.0x
 statement: >-
   On the three U.S. Supreme Court recordings transcribed by whisper-large-v3-turbo on one NVIDIA L40S with chunked batched long-form decoding (30-second chunks, batch size 16, greedy, fp16, English), the total wall-clock time (time compression plus recognition) at 2.0x is at least 30% lower than at 1.0x under the same decoding, and the pooled WER at 1.25x rises by at most 10% relative to the 1.0x WER under the same decoding. This is a follow-up to H-001, whose sequential decoding saved only about 6% at 2.0x because token generation, not the audio length, dominated recognition time.

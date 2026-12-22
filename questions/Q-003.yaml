@@ -1,6 +1,7 @@
 id: Q-003
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: Time-compression wall time, single process versus split and parallel
 question: On the three recordings, how much less wall time does it take to turn each MP3 into 16 kHz time-compressed WAV at 1.5x, 2.0x and 3.0x when the audio is cut into 2, 4 or 8 segments that separate ffmpeg processes handle in parallel and that are then joined, compared with one ffmpeg process on the whole file?
 hypothesis: H-002

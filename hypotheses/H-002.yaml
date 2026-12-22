@@ -1,6 +1,7 @@
 id: H-002
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: Splitting the audio and changing its tempo in parallel cuts the time-compression step without changing WER
 statement: >-
   On the three U.S. Supreme Court recordings, turning each MP3 into 16 kHz time-compressed WAV at 2.0x by cutting it into 4 segments on the input timeline, running one ffmpeg process per segment in parallel on 4 or more CPU cores and joining the outputs, takes at least 40% less wall time (median of five repetitions, summed over the recordings) than one ffmpeg process on the whole file; and recognizing the joined 2.0x audio with whisper-large-v3-turbo, decoded exactly as in H-001, changes the pooled WER by at most 0.5 percentage points (absolute) compared with the single-process 2.0x audio.

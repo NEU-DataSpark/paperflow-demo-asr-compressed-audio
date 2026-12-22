@@ -3,3 +3,5 @@ title: Can time-compressing audio speed up ASR without a large accuracy loss?
 schema_version: "1.0"
 language: en
 purpose: Measure how much faster and cheaper automatic speech recognition becomes when the input audio is played back faster (time-compressed), and how much word error rate that costs.
+# The team file, relative to this folder. A study without it keeps free-text actors.
+team: team/TEAM.yaml

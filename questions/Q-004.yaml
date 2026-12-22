@@ -1,6 +1,7 @@
 id: Q-004
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: WER of split-and-joined audio versus single-process audio
 question: Does recognizing 2.0x audio made from 4 or 8 parallel segments change the pooled WER of whisper-large-v3-turbo, compared with 2.0x audio made by one process?
 hypothesis: H-002

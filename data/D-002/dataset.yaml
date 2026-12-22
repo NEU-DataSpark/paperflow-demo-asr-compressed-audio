@@ -8,6 +8,7 @@ method:
   environment: "local: Python 3 via uv, transformers 5.19.0 (Whisper EnglishTextNormalizer only, no torch), jiwer 4.0.0"
   cites: [{source: S-001}]
 runs: runs.csv
+collected_by: llm
 collected_at: 2026-12-21
 raw:
   storage: git

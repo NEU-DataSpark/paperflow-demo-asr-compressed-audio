@@ -1,6 +1,7 @@
 id: Q-001
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: WER versus speed factor
 question: How much does the word error rate of whisper-large-v3-turbo on three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) rise, relative to the 1.0x baseline, when the audio is time-compressed to 1.25x, 1.5x, 1.75x, 2.0x, 2.5x and 3.0x?
 hypothesis: H-001

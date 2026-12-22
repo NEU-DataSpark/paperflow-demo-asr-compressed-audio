@@ -29,7 +29,11 @@ This table is a hand-written summary. The values of record are the products in `
 
 - `tools/score.py` and `tools/score_followup.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
 - `python3 tools/build_products.py` rebuilds the product tables. `paperflow seal P-00N` fills in their hashes.
-- `paperflow validate` and `paperflow readme --out-dir overview --check` check the study.
+- `paperflow validate` and `paperflow readme --out-dir overview --check` check the study. `paperflow graph --format gantt --out overview/schedule.mmd --check` checks the schedule chart.
+
+## Team and schedule
+
+The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. Its people are simulated: names, roles and periods only. Every act in this study (drafting, freezing, collecting, building, judging and writing) was done by `llm` on 2026-12-21, so every stage is finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
 
 The audio files are not stored here. Their sources and SHA-256 hashes are recorded in `sources/` and in `data/D-001/raw/`.
 

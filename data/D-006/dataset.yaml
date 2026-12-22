@@ -21,6 +21,7 @@ method:
   environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128, transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0 (the same venv and pip freeze as D-001); ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Per-job detail: raw/job/env-12781416.json"
   cites: [{source: S-001}, {source: S-002}]
 runs: runs.csv
+collected_by: llm
 collected_at: 2026-12-21
 raw:
   storage: git

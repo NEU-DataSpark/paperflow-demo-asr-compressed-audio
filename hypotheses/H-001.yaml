@@ -1,6 +1,7 @@
 id: H-001
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: ASR accuracy holds up to a knee speed factor, then drops sharply
 statement: >-
   On long-form U.S. Supreme Court oral-argument audio transcribed by whisper-large-v3-turbo, when the input audio is time-compressed (played back faster, pitch preserved) before recognition, the word error rate (WER) pooled over the test recordings stays within a 10% relative increase over the 1.0x baseline at every tested speed factor from 1.25x up to 2.0x, and exceeds a 10% relative increase at every tested speed factor above 2.0x (2.5x and 3.0x); and at 2.0x the total wall-clock time (time compression plus recognition) is at least 30% lower than at 1.0x. The sample is three recordings, a demo-sized test.

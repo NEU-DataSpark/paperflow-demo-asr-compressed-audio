@@ -1,6 +1,7 @@
 id: Q-005
 schema_version: "1.0"
 drafted_by: llm
+drafted_at: 2026-12-21
 title: WER and total time by speed factor under chunked batched decoding
 question: With chunked batched long-form decoding (30-second chunks, batch size 16), how do the pooled WER and the total wall-clock time of whisper-large-v3-turbo on the three recordings change at 1.25x, 1.5x and 2.0x relative to 1.0x?
 hypothesis: H-003
