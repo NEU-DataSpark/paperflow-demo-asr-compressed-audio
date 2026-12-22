@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Guide for agents working in this repository. Read `README.md` for the study itself.
+
+## What this is
+
+A Paperflow study (`STUDY.yaml`, name `asr-time-compression`): whether time-compressing audio before Whisper ASR saves enough time to justify the accuracy loss. The repository root is the study root, laid out as Paperflow expects. Study structure and objects are managed with the `paperflow` CLI.
+
+## Layout
+
+- `STUDY.yaml` - study name, title and the team file it points to.
+- `hypotheses/H-00N.yaml`, `questions/Q-00N.yaml` - hypotheses and questions. Decision rules are frozen (`frozen_sha256`, `frozen_at`) before data is collected; do not change a frozen rule after seeing data. Add a new version instead.
+- `sources/S-00N/source.yaml` - source descriptions and hashes. The audio itself is not stored here.
+- `data/D-00N/` - datasets: `dataset.yaml`, `manifest.json`, `raw/` (inputs and Slurm job records) and `derived/` (tables built by `tools/`).
+- `products/P-00N/` - `product.json` (envelope, written by hand, sealed by the CLI) and `data.csv` (built by `tools/build_products.py`). `products/products.yaml` lists them.
+- `presentation/report.yaml` and `presentation/text.md` - the report. Every number in the prose is a reference to a product cell (for example `P-001#1.0@wer`), not a typed value.
+- `overview/` - generated (`README.md`, `graph.mmd`, `schedule.mmd`). Regenerate; do not hand-edit.
+- `team/TEAM.yaml` - members with name, role and period only. No e-mail addresses or accounts.
+- `tools/` - Python scripts. `tools/hpc/` holds the Slurm `.sbatch` files for the cluster.
+- `.paperflow/` - registry written by the CLI; ignored by git.
+
+## Checks
+
+Run these after any change to the study:
+
+```sh
+paperflow validate              # add --no-registry to skip writing .paperflow/registry.json
+paperflow verify                # recorded hashes; use --offline when external storage is not mounted
+paperflow readme --out-dir overview --check
+paperflow graph --format gantt --out overview/schedule.mmd --check
+```
+
+`--check` variants exit 1 when the generated file differs and write nothing.
+
+## Rebuilding
+
+- `python3 tools/build_products.py` - rebuilds `products/P-001` to `P-004` `data.csv` from the derived tables (standard library only).
+- `uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py` and `... tools/score_followup.py` - rebuild the derived tables of D-002, D-003, D-005, D-006 and D-007 from the raw runs. Use the exact command in each `data/D-00N/dataset.yaml` (`derive.command`).
+- `paperflow seal P-00N` - fills the hash fields of a product envelope after its files change.
+- `paperflow readme --out-dir overview` and `paperflow graph --format gantt --out overview/schedule.mmd` - regenerate the overview (without `--check`, these write).
+
+## Do not run without being asked
+
+- `tools/run_asr.py`, `tools/asr_followup.py`, `tools/tempo_split.py` and `tools/hpc/*.sbatch` - recognition and timing runs on Northeastern's Explorer cluster (Slurm, GPU and CPU). They take hours, use GPUs and rewrite raw results. Do not run them from a local checkout.
+- `tools/extract_aicr_baseline.py` - needs an external CSV path from another study.
+
+## Conventions and traps
+
+- Raw data under `data/*/raw/` is an input record. Do not edit it; if a run must be redone, add a new dataset.
+- Hashes matter: after changing a product, its input tables or a rule, run `paperflow seal` and `paperflow verify`.
+- Do not write a number into `presentation/text.md` by hand. Use a product cell reference.
+- `README.md` contains a hand-written summary. The values of record are the products in `products/`; if they disagree, the products win and the README needs fixing.
+- `.gitea/workflows/sync-main.yml` fast-forwards GitHub's `main` to this repository's `main` on every push and every 30 minutes. Do not force-push `main`; the workflow refuses to overwrite a diverged GitHub `main`.
+- Commit subjects use conventional prefixes (`feat:`, `docs:`, `chore:`), as in the history.
+- Do not commit audio files, `.paperflow/`, or anything that holds a secret or account detail.
