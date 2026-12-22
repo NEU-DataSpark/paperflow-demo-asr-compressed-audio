@@ -1,0 +1,21 @@
+# Read this study in a browser with Paperflow Viewer.
+#   docker compose up -d --build     then open http://localhost:8081
+#   VIEWER_PORT=9000 docker compose up -d --build
+# The viewer reads the study mounted at /study with the Paperflow CLI and serves it as a documentation site. It follows the study: after
+# you edit a file the open page reloads, so no restart is needed. It never writes to the study (the mount is read-only).
+# The port is bound to this machine only (127.0.0.1); set VIEWER_HOST=0.0.0.0 to reach it from the local network.
+# The default port is 8081 so that it can run next to the paperflow-demo viewer on 8080.
+# The image is built from the viewer repository. Once ghcr.io/neu-dataspark/paperflow-viewer is public you can use it instead:
+# replace `build` with `image: ghcr.io/neu-dataspark/paperflow-viewer:edge`.
+services:
+  viewer:
+    build:
+      context: https://github.com/NEU-DataSpark/paperflow-viewer.git#main
+      args:
+        PAPERFLOW_REF: main
+    image: paperflow-viewer:local
+    ports:
+      - "${VIEWER_HOST:-127.0.0.1}:${VIEWER_PORT:-8081}:8080"
+    volumes:
+      - .:/study:ro
+    restart: unless-stopped
