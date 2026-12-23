@@ -3,8 +3,8 @@
   "schema_version": "1.0",
   "kind": "table",
   "purpose": "context",
-  "title": "Preparation time saved by parallel segments, with whole timing rounds resampled (D-005 and D-010)",
-  "question": "How much does the saving of parallel segments move between timing rounds, and does a second job with 15 rounds on another node of the same type give the same saving as D-005?",
+  "title": "Preparation time saved by parallel segments, with whole timing rounds resampled, on several nodes (D-005, D-010, D-013)",
+  "question": "How much does the saving of parallel segments move between timing rounds, and do further jobs on other nodes of the same type, one with a record of the node load, give the same saving as D-005?",
   "answers": [],
   "tests": [],
   "inputs": [
@@ -15,6 +15,10 @@
     {
       "ref": "D-010",
       "sha256": "9df318d7be1762b6f58265807eee2bae42dd84870209c84617b37ffadf986f52"
+    },
+    {
+      "ref": "D-013",
+      "sha256": "00e4289c1b2caf129ccc9eab9251bd6ce84d55e8fbaf24d167a2a9cd5da8e607"
     }
   ],
   "rules": [
@@ -32,7 +36,9 @@
   "params": {
     "datasets": [
       "D-005",
-      "D-010"
+      "D-010",
+      "D-013 d0143",
+      "D-013 d0144"
     ],
     "speeds": [
       "1.5",
@@ -45,18 +51,20 @@
       "8"
     ],
     "prep_saved": "1 - (median wall time over the rounds, summed over the 3 recordings) / (the same with 1 segment at the same speed)",
-    "interval": "95% percentile interval, whole timing rounds resampled with replacement and shared by every configuration (10,000 resamples), seed 20261222; rules/round-bootstrap.yaml"
+    "interval": "95% percentile interval, whole timing rounds resampled with replacement and shared by every configuration (10,000 resamples), seed 20261222; rules/round-bootstrap.yaml",
+    "single_wall_s, split_wall_s": "median wall time over the rounds per recording, summed over the 3 recordings; the prep_saved point estimate is 1 - split_wall_s / single_wall_s",
+    "node, node_load1_median": "the node of each job; for D-013 the median of the node's 1-minute load average sampled every 5 s during the job (128 logical CPUs per node); D-005 and D-010 recorded no load"
   },
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "aade78b3c39798121b7773f7f2ea5ae3d65441b0fead516adade5d9133432ba7"
+      "sha256": "9839ec50e87bec57bcb69e227210c55ea864477c39dba3e6fd96985ef52d6181"
     },
     {
       "role": "chart",
       "path": "prep-saved-by-rounds.svg",
-      "sha256": "15b0e3c99d68a533bb203f41acd99d53a3c3f0b5b0d9d139d76771189dafe258"
+      "sha256": "691f447810f4eee879fe1d70b823586932f0bfe77e69c080051b5dd97ccd271a"
     }
   ],
   "key": [
@@ -84,10 +92,39 @@
       "label": "Parallel segments"
     },
     {
+      "name": "node",
+      "role": "attribute",
+      "type": "string",
+      "label": "Node"
+    },
+    {
+      "name": "node_load1_median",
+      "role": "measure",
+      "type": "float",
+      "label": "Node load, 1 min, median",
+      "format": "0"
+    },
+    {
       "name": "rounds",
       "role": "measure",
       "type": "int",
       "label": "Timing rounds"
+    },
+    {
+      "name": "single_wall_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Wall time, 1 segment (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "split_wall_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Wall time, parallel segments (s)",
+      "unit": "s",
+      "format": "0.0"
     },
     {
       "name": "prep_saved",
@@ -119,8 +156,8 @@
       "id": "prep-saved-by-rounds",
       "type": "line",
       "intent": "comparison",
-      "title": "Time saved by parallel segments at 2.0x, two jobs",
-      "alt": "Two lines over 2, 4 and 8 parallel segments at 2.0x, one per job (D-005 with 5 rounds, D-010 with 15 rounds on another node), each with a 95% round-bootstrap band, and the H-002 threshold of 40% as a dashed line; at 4 segments the D-005 band lies below 40% and the D-010 band above it.",
+      "title": "Time saved by parallel segments at 2.0x, 4 jobs",
+      "alt": "4 lines over 2, 4 and 8 parallel segments at 2.0x, one per job (D-005 on d0142 with 5 rounds, D-010 on d0146 with 15 rounds, D-013 on d0143 with 5 rounds, D-013 on d0144 with 5 rounds), each with a 95% round-bootstrap band, and the H-002 threshold of 40% as a dashed line; at 4 segments only the D-005 band lies below 40%, the others lie above it.",
       "where": {
         "speed": "2.0"
       },
@@ -159,11 +196,15 @@
       "severity": "info"
     },
     {
-      "text": "The two jobs disagree: on the D-010 node the saving at 4 segments and 2.0x is above 40%, on the D-005 node below it. Both ran on the same CPU model with the same software; the one-process time was much longer on the D-010 node. The round intervals cover variation within one job, not between jobs or nodes, so neither interval says how the saving varies across nodes.",
+      "text": "The jobs disagree: at 4 segments and 2.0x the saving is below 40% in D-005 and above it on the other nodes (d0146, d0143, d0144), though on d0143 only just and with an interval that reaches below 40%. All ran on the same CPU model with the same script. On d0144 the one-process time was close to that of D-005 and the parallel runs were faster, so a slow single process on one node does not explain the difference. The round intervals cover variation within one job, not between jobs or nodes.",
       "severity": "warn"
     },
     {
-      "text": "With 5 rounds (D-005) the resample can take only a few distinct values, so those bounds are coarse.",
+      "text": "Only the D-013 jobs recorded the node load; the nodes are shared with other users' jobs, and how busy the D-005 and D-010 nodes were is unknown.",
+      "severity": "warn"
+    },
+    {
+      "text": "With 5 rounds (D-005, D-013) the resample can take only a few distinct values, so those bounds are coarse.",
       "severity": "info"
     }
   ],
@@ -179,6 +220,10 @@
     {
       "rel": "derived_from",
       "target": "D-010#raw"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-013#raw"
     }
   ]
 }

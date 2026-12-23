@@ -1,0 +1,3 @@
+stage,utc,node
+start,2026-12-23T09:22:55Z,CPUAlloc=108,CPUTot=128,CPULoad=107.11
+end,2026-12-23T09:28:46Z,CPUAlloc=108,CPUTot=128,CPULoad=107.11

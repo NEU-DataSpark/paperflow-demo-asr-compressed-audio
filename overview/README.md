@@ -13,9 +13,9 @@ Measure how much faster and cheaper automatic speech recognition becomes when th
 | Source | 11 |
 | Hypothesis | 3 |
 | Question | 5 |
-| Dataset | 10 |
+| Dataset | 14 |
 | Rule | 2 |
-| Product | 11 |
+| Product | 15 |
 | Report section | 4 |
 
 ## Relationship graph
@@ -34,11 +34,11 @@ The complete graph of every reference, including rules and report links, is in [
 
 | ID | Hypothesis | Question | Data | Answered by |
 | --- | --- | --- | --- | --- |
-| Q-001 | H-001 | How much does the word error rate of whisper-large-v3-turbo on three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) rise, relative to the 1.0x baseline, when the audio is time-compressed to 1.25x, 1.5x, 1.75x, 2.0x, 2.5x and 3.0x? | D-002, D-004, D-009 | P-001 |
-| Q-002 | H-001 | How much does the wall-clock time to recognize three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) with whisper-large-v3-turbo fall at each speed factor compared with 1.0x, including the time spent time-compressing the audio? | D-003, D-008 | P-001 |
-| Q-003 | H-002 | On the three recordings, how much less wall time does it take to turn each MP3 into 16 kHz time-compressed WAV at 1.5x, 2.0x and 3.0x when the audio is cut into 2, 4 or 8 segments that separate ffmpeg processes handle in parallel and that are then joined, compared with one ffmpeg process on the whole file? | D-005, D-010 | P-003 |
+| Q-001 | H-001 | How much does the word error rate of whisper-large-v3-turbo on three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) rise, relative to the 1.0x baseline, when the audio is time-compressed to 1.25x, 1.5x, 1.75x, 2.0x, 2.5x and 3.0x? | D-002, D-004, D-009, D-012 | P-001 |
+| Q-002 | H-001 | How much does the wall-clock time to recognize three U.S. Supreme Court oral arguments (Rivers v. Guerrero, No. 23-1345; Connelly v. United States, No. 23-146; United States v. Miller, No. 23-824) with whisper-large-v3-turbo fall at each speed factor compared with 1.0x, including the time spent time-compressing the audio? | D-003, D-008, D-011, D-014 | P-001 |
+| Q-003 | H-002 | On the three recordings, how much less wall time does it take to turn each MP3 into 16 kHz time-compressed WAV at 1.5x, 2.0x and 3.0x when the audio is cut into 2, 4 or 8 segments that separate ffmpeg processes handle in parallel and that are then joined, compared with one ffmpeg process on the whole file? | D-005, D-010, D-013 | P-003 |
 | Q-004 | H-002 | Does recognizing 2.0x audio made from 4 or 8 parallel segments change the pooled WER of whisper-large-v3-turbo, compared with 2.0x audio made by one process? | D-006 | P-003 |
-| Q-005 | H-003 | With chunked batched long-form decoding (30-second chunks, batch size 16), how do the pooled WER and the total wall-clock time of whisper-large-v3-turbo on the three recordings change at 1.25x, 1.5x and 2.0x relative to 1.0x? | D-007, D-008 | P-004 |
+| Q-005 | H-003 | With chunked batched long-form decoding (30-second chunks, batch size 16), how do the pooled WER and the total wall-clock time of whisper-large-v3-turbo on the three recordings change at 1.25x, 1.5x and 2.0x relative to 1.0x? | D-007, D-008, D-011, D-014 | P-004 |
 
 ## Datasets
 
@@ -54,6 +54,10 @@ The complete graph of every reference, including rules and report links, is in [
 | D-008 | Sequential and chunked decoding timed in the same jobs | active | Q-002, Q-005 | D-001 | - |
 | D-009 | Sequential decoding with small start offsets and with temperature fallback | active | Q-001 | D-001 | - |
 | D-010 | Tempo-change timing with 15 rounds | active | Q-003 | - | - |
+| D-011 | Recognition timed without hooks, with CUDA events and with the synchronized profiler | active | Q-002, Q-005 | D-001 | - |
+| D-012 | Sequential decoding with and without temperature fallback, with every window decode counted | active | Q-001 | D-001 | - |
+| D-013 | Tempo-change timing on several nodes with a record of node load | active | Q-003 | - | - |
+| D-014 | Rows and length of every encoder call, sequential and chunked decoding | active | Q-002, Q-005 | D-001 | - |
 
 ## Products
 
@@ -64,18 +68,22 @@ The complete graph of every reference, including rules and report links, is in [
 | P-003 | Time compression time and WER when the audio is split into segments processed in parallel | table | ok | D-005, D-006 | Q-003, Q-004 | H-002 |
 | P-004 | Pooled WER and total time by speed factor under chunked batched decoding | table | ok | D-007 | Q-005 | H-003 |
 | P-005 | WER per recording and pooled by speed factor, with error types (sequential decoding) | table | ok | D-001, D-002 | - | - |
-| P-006 | Preparation time saved by parallel segments, with whole timing rounds resampled (D-005 and D-010) | table | ok | D-005, D-010 | - | - |
+| P-006 | Preparation time saved by parallel segments, with whole timing rounds resampled, on several nodes (D-005, D-010, D-013) | table | ok | D-005, D-010, D-013 | - | - |
 | P-007 | Sequential and chunked decoding timed in the same jobs: time saved with round intervals, and WER | table | ok | D-008 | - | - |
 | P-008 | Where recognition time goes: encoder, decoder and the rest, by decoding method and speed factor | table | ok | D-008 | - | - |
 | P-009 | WER of sequential decoding with small start offsets and with temperature fallback | table | ok | D-002, D-009 | - | - |
 | P-010 | Inserted words that repeat nearby recognized text, sequential and chunked decoding | table | ok | D-001, D-007 | - | - |
 | P-011 | Inserted words by distance to the nominal chunk joins (round 1) | table | ok | D-008 | - | - |
+| P-012 | Sensitivity of the registered accuracy intervals to the bootstrap block length | table | ok | D-002, D-006, D-007 | - | - |
+| P-013 | The per-call profiler against unprofiled runs: recognition time and time shares with and without CUDA synchronization | table | ok | D-011 | - | - |
+| P-014 | How often the encoder sees each window: encoder calls and rows by decoding method | table | ok | D-014 | - | - |
+| P-015 | Temperature fallback counted: windows that failed a threshold, decodes, time cost and WER by speed factor | table | ok | D-012 | - | - |
 
 ## Rules
 
 | Name | Version | Used by |
 | --- | --- | --- |
-| bootstrap-interval | 1 | P-001, P-003, P-004, P-005, P-007 |
+| bootstrap-interval | 1 | P-001, P-003, P-004, P-005, P-007, P-012 |
 | round-bootstrap | 1 | P-006, P-007 |
 
 ## Sources
@@ -101,4 +109,4 @@ The complete graph of every reference, including rules and report links, is in [
 | R-1 | Accuracy and time from 1.0x to 3.0x with sequential decoding | H-001 | P-001, P-002 |
 | R-2 | Splitting the audio to speed up time compression | H-002 | P-001, P-003 |
 | R-3 | Time compression with chunked batched decoding | H-003 | P-004 |
-| R-4 | Checks added after review (exploratory) | - | P-005, P-006, P-007, P-008, P-009, P-010, P-011 |
+| R-4 | Checks added after review (exploratory) | - | P-005, P-006, P-007, P-008, P-009, P-010, P-011, P-012, P-013, P-014, P-015 |

@@ -1,0 +1,102 @@
+id: D-012
+schema_version: "1.0"
+title: Sequential decoding with and without temperature fallback, with every window decode counted
+status: active
+derived_from: [D-001]
+method:
+  protocol: method.md
+  collect: "tools/hpc/asr_diag.sbatch (MODE=fallback) running tools/asr_diag.py --mode fallback (one GPU job on one L40S of the Explorer cluster, sharing partition)"
+  params:
+    model: openai/whisper-large-v3-turbo
+    model_revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+    recordings: [23-1345, 23-146, 23-824]
+    long_form: "sequential (return_timestamps=True), as D-008 and D-009"
+    speed_factors: [1.0, 1.5, 2.0, 3.0]
+    variants: "fallback: temperature (0.0, 0.2, 0.4, 0.6, 0.8, 1.0), compression_ratio_threshold 1.35, logprob_threshold -1.0, as the fallback variant of D-009; default: greedy, as D-008"
+    order: "all 24 runs (3 recordings x 4 speed factors x 2 variants) in one order shuffled with seed 20261223, after one untimed warm-up"
+    precision: fp16
+    audio_preparation: "as D-001 (ffmpeg atempo, 16 kHz mono WAV)"
+    device: "1x NVIDIA L40S 46 GB, 8 cores of an Intel Xeon Gold 6442Y; Slurm partition sharing, node d4050, driver 595.58.03"
+    slurm_job: 12848085
+  environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128 (CUDA 12.8, cuDNN 91900), transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0 (the venv of D-001); ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Per job: raw/job/env-<job>.json, raw/job/pip-freeze-<job>.txt"
+  cites: [{source: S-001}, {source: S-002}, {source: S-009}]
+runs: runs.csv
+collected_by: kun-yu
+collected_at: 2026-12-23
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+derive:
+  command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score_diag.py"
+tables:
+  - name: fallback
+    file: raw/fallback.csv
+    key: [run_id]
+    columns:
+      - {name: run_order, type: int, role: attribute}
+      - {name: run_id, type: string, role: key, label: "<fbc|def>_<recording>_<speed>"}
+      - {name: variant, type: string, role: attribute, label: "fallback or default"}
+      - {name: docket, type: string, role: attribute}
+      - {name: speed, type: string, role: attribute}
+      - {name: comp_duration_s, type: float, role: measure, unit: s}
+      - {name: asr_s, type: float, role: measure, unit: s, label: "recognition wall time, CUDA-synchronized at start and end"}
+      - {name: windows, type: int, role: measure, label: "30 s windows decoded (seek positions)"}
+      - {name: windows_failed_at_0, type: int, role: measure, label: "windows whose greedy decode failed a threshold"}
+      - {name: decodes, type: int, role: measure, label: "window decodes, retries included"}
+      - {name: final_temp_0, type: int, role: measure, label: "windows whose kept decode was at temperature 0"}
+      - {name: final_temp_above_0, type: int, role: measure, label: "windows whose kept decode was at a temperature above 0"}
+      - {name: failed_ratio, type: int, role: measure, label: "decodes over the compression-ratio threshold"}
+      - {name: failed_logprob, type: int, role: measure, label: "decodes under the log-probability threshold"}
+      - {name: failed_both, type: int, role: measure}
+      - {name: still_failing_at_1.0, type: int, role: measure, label: "windows still failing at the last temperature"}
+      - {name: n_hyp_words, type: int, role: measure}
+      - {name: started_utc, type: string, role: attribute}
+      - {name: finished_utc, type: string, role: attribute}
+  - name: windows
+    file: raw/windows.csv
+    key: [run_id, decode]
+    columns:
+      - {name: run_id, type: string, role: key}
+      - {name: decode, type: int, role: key, label: "decode number within the run"}
+      - {name: window, type: int, role: attribute, label: "window number within the run"}
+      - {name: temperature, type: float, role: attribute}
+      - {name: needs_fallback, type: string, role: measure, label: "what transformers decided for this decode"}
+      - {name: compression_ratio, type: float, role: measure}
+      - {name: avg_logprob, type: float, role: measure, label: "may be empty or NaN in the default variant"}
+      - {name: ratio_failed, type: string, role: measure, label: "compression_ratio > 1.35"}
+      - {name: logprob_failed, type: string, role: measure, label: "avg_logprob < -1.0"}
+      - {name: n_tokens, type: int, role: measure}
+  - name: fallback_by_config
+    file: derived/fallback_by_config.csv
+    key: [variant, speed]
+    columns:
+      - {name: variant, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: recordings, type: int, role: measure}
+      - {name: asr_s, type: float, role: measure, unit: s}
+      - {name: windows, type: int, role: measure}
+      - {name: windows_failed_at_0, type: int, role: measure}
+      - {name: decodes, type: int, role: measure}
+      - {name: final_temp_0, type: int, role: measure}
+      - {name: final_temp_above_0, type: int, role: measure}
+      - {name: failed_ratio, type: int, role: measure}
+      - {name: failed_logprob, type: int, role: measure}
+      - {name: failed_both, type: int, role: measure}
+      - {name: still_failing_at_1.0, type: int, role: measure}
+      - {name: n_ref_words, type: int, role: measure}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure}
+      - {name: repeated_insertions, type: int, role: measure}
+      - {name: errors, type: int, role: measure}
+      - {name: wer, type: float, role: measure}
+  - name: hyp_identity
+    file: derived/hyp_identity.csv
+    key: [run_id]
+    columns:
+      - {name: run_id, type: string, role: key}
+      - {name: variant, type: string, role: attribute}
+      - {name: docket, type: string, role: attribute}
+      - {name: speed, type: string, role: attribute}
+      - {name: same_as_earlier_run, type: string, role: measure, label: "fallback: D-009 fallback; default: D-008 round 1 (no 3.0x there, so empty)"}

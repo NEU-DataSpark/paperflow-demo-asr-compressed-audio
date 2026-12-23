@@ -1,0 +1,211 @@
+{
+  "id": "P-013",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "The per-call profiler against unprofiled runs: recognition time and time shares with and without CUDA synchronization",
+  "question": "Does the profiler of D-008, which synchronizes the GPU at every encoder and decoder call, change the recognition time or the encoder and decoder shares it reports, compared with unprofiled runs and with timing by CUDA events that do not synchronize?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-011",
+      "sha256": "27f750078896668981b63d3ca0a9ad044ff7d522e8c3cf904b26b5e24051c35f"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "passes": {
+      "plain": "no hooks: the wall time of recognition, as the timed runs of D-008",
+      "events": "forward hooks that record CUDA events at the start and end of every encoder call and decoder step, without synchronizing; read after the run",
+      "sync": "the D-008 profiler, unchanged: CUDA synchronized at every hook"
+    },
+    "design": "3 recordings x 4 speed factors (1.0, 1.25, 1.5, 2.0) x sequential and chunked batch-16 decoding x 3 passes = 72 runs in one GPU job (one L40S), in one order shuffled with seed 20261223; values summed over the 3 recordings",
+    "events_slowdown, sync_slowdown": "asr_s of the pass / asr_s of the plain pass - 1",
+    "shares": "encoder_s or decoder_s / asr_s of the same pass",
+    "same_text": "yes when the hypotheses of all three passes are identical to each other and to D-008 round 1, for every recording"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "ddeb4f2b01da46f9566ec9ce1e62ffee66c1b929e00ee8cb90271ec4545beb52"
+    }
+  ],
+  "key": [
+    "method",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "method",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding method"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "chunks",
+      "role": "measure",
+      "type": "int",
+      "label": "Audio chunks cut by the pipeline"
+    },
+    {
+      "name": "asr_s_plain",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, no hooks (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s_events",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, event timing (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s_sync",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, synchronized profiler (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "events_slowdown",
+      "role": "measure",
+      "type": "float",
+      "label": "Event timing over no hooks",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "sync_slowdown",
+      "role": "measure",
+      "type": "float",
+      "label": "Synchronized profiler over no hooks",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "encoder_s_events",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder, event timing (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "encoder_s_sync",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder, synchronized (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "decoder_s_events",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder, event timing (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "decoder_s_sync",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder, synchronized (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "encoder_share_events",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder share, event timing",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "encoder_share_sync",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder share, synchronized",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "decoder_share_events",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder share, event timing",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "decoder_share_sync",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder share, synchronized",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "encoder_calls",
+      "role": "measure",
+      "type": "int",
+      "label": "Encoder calls"
+    },
+    {
+      "name": "decoder_calls",
+      "role": "measure",
+      "type": "int",
+      "label": "Decoder calls"
+    },
+    {
+      "name": "same_text",
+      "role": "measure",
+      "type": "string",
+      "label": "Same text in all passes and in D-008"
+    }
+  ],
+  "charts": [],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "One job on one node and one L40S; each setting ran once per pass. The differences between passes are single measurements with no interval, and the plain and events passes differ by a few percent in either direction for the chunked method, which is the size of run-to-run variation.",
+      "severity": "warn"
+    },
+    {
+      "text": "Event timing still adds hooks, so it is not free; its asr_s is within a few percent of the plain pass.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-011#derived"
+    }
+  ]
+}

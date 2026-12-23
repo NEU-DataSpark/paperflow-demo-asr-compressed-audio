@@ -1,0 +1,3 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-23T10:30:00Z,2026-12-23T10:37:13Z,12847455,tools/tempo_split.py sha256 d9711585; tools/hpc/tempo_split_load.sbatch sha256 984d30c8,"Explorer short partition, node d0143, 8 cores AMD EPYC 7702",ok,180 timed runs (36 configurations x 5 repetitions); load sampled every 5 s; no WAV kept
+R-002,2026-12-23T09:22:57Z,2026-12-23T09:28:46Z,12847457,tools/tempo_split.py sha256 d9711585; tools/hpc/tempo_split_load.sbatch sha256 984d30c8,"Explorer short partition, node d0144, 8 cores AMD EPYC 7702",ok,180 timed runs (36 configurations x 5 repetitions); load sampled every 5 s; no WAV kept

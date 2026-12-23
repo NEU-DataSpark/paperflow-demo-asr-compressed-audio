@@ -7,4 +7,4 @@ question: How much does the wall-clock time to recognize three U.S. Supreme Cour
 hypothesis: H-001
 approach: In the same runs as the WER question, time the tempo change and the transcription of each recording separately after a warm-up, with the model already loaded, all in one Slurm job on one L40S GPU so every speed factor runs on the same hardware, and report total seconds, the real-time factor against the original audio duration, and the fraction of time saved relative to 1.0x.
 status: active
-data_needs: [D-003, D-008]
+data_needs: [D-003, D-008, D-011, D-014]

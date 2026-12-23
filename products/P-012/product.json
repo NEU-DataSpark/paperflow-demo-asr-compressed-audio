@@ -1,0 +1,164 @@
+{
+  "id": "P-012",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Sensitivity of the registered accuracy intervals to the bootstrap block length",
+  "question": "Do the 95% intervals that decided the accuracy halves of H-001, H-002 and H-003 read the same way when the bootstrap resamples blocks of 400, 800 or 1,600 reference words instead of 200?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-002",
+      "sha256": "9f2f14d17ce00bc9eb9a382c915a0d8af0c35e1870f20a3ad71a5503ddb25dac"
+    },
+    {
+      "ref": "D-006",
+      "sha256": "53f56e961cf3c2e0fd04bc3e1c523e25ea79484749c71fc3aaffb6d77bf0573a"
+    },
+    {
+      "ref": "D-007",
+      "sha256": "a7a883a5bd81529ae14a421703da16e240d6136e57f9d563d550d5b2f2510551"
+    }
+  ],
+  "rules": [
+    {
+      "name": "bootstrap-interval",
+      "version": 1,
+      "sha256": "cca521c48d9af95016bb53be115d48b8370f6995a0e6224482ebfedcbee0b5aa"
+    }
+  ],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "block_words": "200 (the registered size, reproducing P-001, P-003 and P-004), 400, 800 and 1,600: consecutive 200-word blocks of each recording merged in order, the last block of a recording keeping the remainder",
+    "statistics": {
+      "H-001": "relative WER increase over 1.0x, sequential decoding (D-002), limit 10%",
+      "H-002": "WER change of 4 and 8 segments over 1 segment at 2.0x in percentage points (D-006), limit +/-0.5",
+      "H-003": "relative WER increase over 1.0x, chunked decoding (D-007), limit 10%"
+    },
+    "reading": "relative: above (whole interval above the limit), at or below (whole interval at or below it) or crosses; difference: within (whole interval inside +/-0.5), beyond (whole interval outside) or crosses",
+    "interval": "95% percentile interval, stratified paired block bootstrap, 10,000 resamples, seed 20261222, as rules/bootstrap-interval.yaml except for the block length"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "de34a574772d03b5915368f3b41fb0f11241aba88f5906620be53533c9918fe2"
+    }
+  ],
+  "key": [
+    "dataset",
+    "hypothesis",
+    "condition",
+    "value",
+    "block_words"
+  ],
+  "columns": [
+    {
+      "name": "dataset",
+      "role": "key",
+      "type": "string",
+      "label": "Dataset"
+    },
+    {
+      "name": "hypothesis",
+      "role": "key",
+      "type": "string",
+      "label": "Hypothesis"
+    },
+    {
+      "name": "condition",
+      "role": "key",
+      "type": "string",
+      "label": "Condition varied"
+    },
+    {
+      "name": "value",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor or segments"
+    },
+    {
+      "name": "block_words",
+      "role": "key",
+      "type": "int",
+      "label": "Block length (reference words)"
+    },
+    {
+      "name": "blocks",
+      "role": "measure",
+      "type": "int",
+      "label": "Blocks"
+    },
+    {
+      "name": "statistic",
+      "role": "measure",
+      "type": "string",
+      "label": "Statistic (rel or diff)"
+    },
+    {
+      "name": "estimate",
+      "role": "measure",
+      "type": "float",
+      "label": "Estimate",
+      "format": "0.000"
+    },
+    {
+      "name": "low",
+      "role": "measure",
+      "type": "float",
+      "label": "95% interval low",
+      "format": "0.000"
+    },
+    {
+      "name": "high",
+      "role": "measure",
+      "type": "float",
+      "label": "95% interval high",
+      "format": "0.000"
+    },
+    {
+      "name": "reading",
+      "role": "measure",
+      "type": "string",
+      "label": "Reading against the limit"
+    }
+  ],
+  "charts": [],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table. The verdicts were decided with 200-word blocks under the frozen rules and are not re-decided here.",
+      "severity": "info"
+    },
+    {
+      "text": "Longer blocks keep more of the correlation between neighbouring words but leave fewer blocks per recording (21 at 1,600 words), so their percentile intervals are rougher. No block length covers variation between recordings, speakers or domains.",
+      "severity": "warn"
+    },
+    {
+      "text": "estimate and the interval are ratios for rel rows and percentage points for diff rows.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-006#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-007#derived"
+    }
+  ]
+}

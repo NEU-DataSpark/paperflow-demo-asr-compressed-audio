@@ -7,4 +7,4 @@ question: On the three recordings, how much less wall time does it take to turn 
 hypothesis: H-002
 approach: On one Explorer CPU node (short partition, 8 cores reserved), time the whole step from the MP3 to the joined WAV for 1 (single process), 2, 4 and 8 segments at each speed factor, five repetitions each, every repetition running all configurations in a new shuffled order; report the median wall time summed over the three recordings and the fraction saved against one process. Segments are cut on the input timeline with ffmpeg seeking and joined without re-encoding.
 status: active
-data_needs: [D-005, D-010]
+data_needs: [D-005, D-010, D-013]

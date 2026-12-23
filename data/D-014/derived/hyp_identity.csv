@@ -1,0 +1,13 @@
+run_id,method,docket,speed,same_as_d008_round1
+events_seq_23-146_1.0,sequential,23-146,1.0,yes
+events_seq_23-1345_1.0,sequential,23-1345,1.0,yes
+events_seq_23-824_1.0,sequential,23-824,1.0,yes
+events_seq_23-1345_2.0,sequential,23-1345,2.0,yes
+events_seq_23-146_2.0,sequential,23-146,2.0,yes
+events_seq_23-824_2.0,sequential,23-824,2.0,yes
+events_b16_23-146_1.0,chunked b16,23-146,1.0,yes
+events_b16_23-824_1.0,chunked b16,23-824,1.0,yes
+events_b16_23-1345_1.0,chunked b16,23-1345,1.0,yes
+events_b16_23-1345_2.0,chunked b16,23-1345,2.0,yes
+events_b16_23-146_2.0,chunked b16,23-146,2.0,yes
+events_b16_23-824_2.0,chunked b16,23-824,2.0,yes

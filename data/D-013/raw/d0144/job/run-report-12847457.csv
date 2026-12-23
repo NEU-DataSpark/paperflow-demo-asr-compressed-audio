@@ -1,0 +1,8 @@
+schema_version,job_id,job_name,partition,stage,sample_time,scheduler_state,submit_time,start_time,end_time,wait_seconds,elapsed_seconds,cpus_alloc,cpu_seconds_used,mem_peak_mb,gpus_alloc,gpu_type,gpu_util_pct,gpu_mem_mb,source,unavailable,report_status
+1,12847457,asr-tc-split-d0144,short,pre,2026-12-23T09:23:47Z,PENDING,2026-12-23T09:21:58Z,,,109,,8,,,0,,,,squeue,cpu_seconds_used;mem_peak_mb,in_progress
+1,12847457,asr-tc-split-d0144,short,running,2026-12-23T09:24:57Z,RUNNING,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,,56,123,8,104,311.441,0,,,,squeue+sstat,,in_progress
+1,12847457,asr-tc-split-d0144,short,running,2026-12-23T09:26:08Z,RUNNING,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,,56,194,8,383,361.105,0,,,,squeue+sstat,,in_progress
+1,12847457,asr-tc-split-d0144,short,running,2026-12-23T09:27:18Z,RUNNING,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,,56,264,8,681,367.66,0,,,,squeue+sstat,,in_progress
+1,12847457,asr-tc-split-d0144,short,running,2026-12-23T09:28:34Z,RUNNING,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,,56,340,8,982,406.621,0,,,,squeue+sstat,,in_progress
+1,12847457,asr-tc-split-d0144,short,running,2026-12-23T09:29:51Z,RUNNING,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,,56,417,8,1290,406.621,0,,,,squeue+sstat,,in_progress
+1,12847457,asr-tc-split-d0144,short,post,2026-12-23T09:31:02Z,COMPLETED,2026-12-23T09:21:58Z,2026-12-23T09:22:54Z,2026-12-23T09:28:46Z,56,352,8,1416.816,406.621,0,,,,sacct,,complete

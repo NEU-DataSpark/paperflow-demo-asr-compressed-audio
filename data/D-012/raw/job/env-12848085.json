@@ -1,0 +1,136 @@
+{
+  "started_utc": "2026-12-23T10:27:53Z",
+  "mode": "fallback",
+  "order": [
+    "def_23-1345_1.0",
+    "fbc_23-1345_3.0",
+    "fbc_23-824_2.0",
+    "def_23-824_3.0",
+    "def_23-146_1.0",
+    "def_23-146_1.5",
+    "def_23-1345_3.0",
+    "fbc_23-146_2.0",
+    "def_23-146_2.0",
+    "def_23-146_3.0",
+    "fbc_23-1345_1.0",
+    "fbc_23-146_3.0",
+    "fbc_23-1345_2.0",
+    "fbc_23-146_1.5",
+    "fbc_23-146_1.0",
+    "def_23-1345_2.0",
+    "def_23-824_1.5",
+    "fbc_23-824_1.5",
+    "def_23-1345_1.5",
+    "fbc_23-824_3.0",
+    "fbc_23-1345_1.5",
+    "fbc_23-824_1.0",
+    "def_23-824_1.0",
+    "def_23-824_2.0"
+  ],
+  "host": "d4050",
+  "os": "Linux-5.14.0-611.5.1.el9_7.x86_64-x86_64-with-glibc2.34",
+  "scheduler": {
+    "SLURM_JOB_ID": "12848085",
+    "SLURM_JOB_NAME": "asr-tc-diag-fb",
+    "SLURM_JOB_PARTITION": "sharing",
+    "SLURM_JOB_NODELIST": "d4050",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "32768",
+    "SLURM_JOB_GPUS": "1",
+    "SLURM_GPUS_ON_NODE": "1",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "SLURM_SUBMIT_HOST": "explorer-02"
+  },
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Gold 6442Y",
+    "logical_cpus_on_node": 96,
+    "cpus_usable_by_job": 8,
+    "node_mem_total_gb": 527.2
+  },
+  "gpu": {
+    "nvidia_smi": [
+      {
+        "name": "NVIDIA L40S",
+        "driver_version": "595.58.03",
+        "memory.total": "46068 MiB",
+        "pci.bus_id": "00000000:61:00.0",
+        "power.limit": "350.00 W",
+        "clocks.max.sm": "2520 MHz"
+      }
+    ]
+  },
+  "software": {
+    "python": "3.13.5",
+    "executable": "$HPC_ROOT/asr-time-compression/venv/bin/python",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "numpy": "2.3.5",
+      "soundfile": "0.14.0",
+      "accelerate": "1.15.0",
+      "huggingface_hub": "2.8.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "torch_cuda": "12.8",
+    "cudnn": 91900,
+    "ffmpeg": "ffmpeg version n7.1.1-54-g6400860b9d-20250709 Copyright (c) 2000-2025 the FFmpeg developers",
+    "model": {
+      "id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "snapshot_dir": "$HPC_ROOT/asr-time-compression/hf-cache/hub/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "model_safetensors_sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+    },
+    "script_sha256": "f1fd261775f79eb408b3f38f76af06cf38948dbfafee2a7a1c6ac22cdaee546b",
+    "helpers_run_asr_sha256": "2f237eda33badc56d348f61ae7775365917ce64f6a39dc188fd9df082e0a3c0f",
+    "generate_kwargs": {
+      "language": "en",
+      "task": "transcribe",
+      "num_beams": 1,
+      "do_sample": false
+    },
+    "fallback_generate_kwargs": {
+      "language": "en",
+      "task": "transcribe",
+      "num_beams": 1,
+      "temperature": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "compression_ratio_threshold": 1.35,
+      "logprob_threshold": -1.0
+    },
+    "methods": {
+      "seq": "sequential (return_timestamps=True)",
+      "b16": "chunked batched, chunk_length_s=30, batch_size=16, return_timestamps=True",
+      "b64": "chunked batched, chunk_length_s=30, batch_size=64, return_timestamps=True"
+    },
+    "dtype": "float16",
+    "helpers_asr_revision_sha256": "f50d407d7e31b060c690bcc9bcb658469a8b13cb99183693663ef385ae6b47cc"
+  },
+  "audio": {
+    "23-1345": {
+      "file": "23-1345.mp3",
+      "sha256": "5917e3345230bb36a8f5529e4a7424ed7a5c577117aacac21a314a7e7d52cf8f",
+      "duration_s": 3104.872
+    },
+    "23-146": {
+      "file": "23-146.mp3",
+      "sha256": "5b15d13fbefb0e2a25028d0e290e6c67e500a29410e757998967fd4cde1e01b2",
+      "duration_s": 3222.928
+    },
+    "23-824": {
+      "file": "23-824.mp3",
+      "sha256": "71e4850a8bc00a3cf9e339bbef0accd30a140519e5c0db26e050b0da2a73ef09",
+      "duration_s": 3217.50475
+    }
+  },
+  "runs_already_done": 0,
+  "finished_utc": "2026-12-23T10:42:43Z",
+  "model_load_s": 1.199,
+  "warmup_s": 2.392
+}

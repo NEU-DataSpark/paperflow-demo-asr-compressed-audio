@@ -35,6 +35,10 @@ flowchart LR
     D_008["D-008<br/>Sequential and chun…"]
     D_009["D-009<br/>Sequential decoding…"]
     D_010["D-010<br/>Tempo-change timing…"]
+    D_011["D-011<br/>Recognition timed w…"]
+    D_012["D-012<br/>Sequential decoding…"]
+    D_013["D-013<br/>Tempo-change timing…"]
+    D_014["D-014<br/>Rows and length of …"]
   end
   subgraph grp_rule["Rules"]
     rule_bootstrap_interval["rule bootstrap-interval"]
@@ -52,6 +56,10 @@ flowchart LR
     P_009["P-009<br/>WER of sequential d…"]
     P_010["P-010<br/>Inserted words that…"]
     P_011["P-011<br/>Inserted words by d…"]
+    P_012["P-012<br/>Sensitivity of the …"]
+    P_013["P-013<br/>The per-call profil…"]
+    P_014["P-014<br/>How often the encod…"]
+    P_015["P-015<br/>Temperature fallbac…"]
   end
   subgraph grp_R["Report sections"]
     R_1["R-1<br/>Accuracy and time f…"]
@@ -66,6 +74,9 @@ flowchart LR
   D_007 -->|"derived from"| D_001
   D_008 -->|"derived from"| D_001
   D_009 -->|"derived from"| D_001
+  D_011 -->|"derived from"| D_001
+  D_012 -->|"derived from"| D_001
+  D_014 -->|"derived from"| D_001
   H_001 -->|"expects"| P_001
   H_001 -->|"basis:defines_method"| S_001
   H_001 -->|"basis:defines_method"| S_002
@@ -99,6 +110,7 @@ flowchart LR
   P_005 -->|"rule"| rule_bootstrap_interval
   P_006 -->|"input"| D_005
   P_006 -->|"input"| D_010
+  P_006 -->|"input"| D_013
   P_006 -->|"rule"| rule_round_bootstrap
   P_007 -->|"input"| D_008
   P_007 -->|"rule"| rule_bootstrap_interval
@@ -109,20 +121,33 @@ flowchart LR
   P_010 -->|"input"| D_001
   P_010 -->|"input"| D_007
   P_011 -->|"input"| D_008
+  P_012 -->|"input"| D_002
+  P_012 -->|"input"| D_006
+  P_012 -->|"input"| D_007
+  P_012 -->|"rule"| rule_bootstrap_interval
+  P_013 -->|"input"| D_011
+  P_014 -->|"input"| D_014
+  P_015 -->|"input"| D_012
   Q_001 -->|"needs"| D_002
   Q_001 -->|"needs"| D_004
   Q_001 -->|"needs"| D_009
+  Q_001 -->|"needs"| D_012
   Q_001 -->|"part of"| H_001
   Q_002 -->|"needs"| D_003
   Q_002 -->|"needs"| D_008
+  Q_002 -->|"needs"| D_011
+  Q_002 -->|"needs"| D_014
   Q_002 -->|"part of"| H_001
   Q_003 -->|"needs"| D_005
   Q_003 -->|"needs"| D_010
+  Q_003 -->|"needs"| D_013
   Q_003 -->|"part of"| H_002
   Q_004 -->|"needs"| D_006
   Q_004 -->|"part of"| H_002
   Q_005 -->|"needs"| D_007
   Q_005 -->|"needs"| D_008
+  Q_005 -->|"needs"| D_011
+  Q_005 -->|"needs"| D_014
   Q_005 -->|"part of"| H_003
   R_1 -->|"answers"| H_001
   R_1 -->|"uses"| P_001
@@ -139,6 +164,10 @@ flowchart LR
   R_4 -->|"uses"| P_009
   R_4 -->|"uses"| P_010
   R_4 -->|"uses"| P_011
+  R_4 -->|"uses"| P_012
+  R_4 -->|"uses"| P_013
+  R_4 -->|"uses"| P_014
+  R_4 -->|"uses"| P_015
   classDef c_S stroke-width:1px
   classDef c_H stroke-width:1px
   classDef c_Q stroke-width:1px
@@ -149,7 +178,7 @@ flowchart LR
   class S_001,S_002,S_004,S_005,S_006,S_007,S_008,S_009,S_010,S_011,S_012 c_S
   class H_001,H_002,H_003 c_H
   class Q_001,Q_002,Q_003,Q_004,Q_005 c_Q
-  class D_001,D_002,D_003,D_004,D_005,D_006,D_007,D_008,D_009,D_010 c_D
+  class D_001,D_002,D_003,D_004,D_005,D_006,D_007,D_008,D_009,D_010,D_011,D_012,D_013,D_014 c_D
   class rule_bootstrap_interval,rule_round_bootstrap c_rule
-  class P_001,P_002,P_003,P_004,P_005,P_006,P_007,P_008,P_009,P_010,P_011 c_P
+  class P_001,P_002,P_003,P_004,P_005,P_006,P_007,P_008,P_009,P_010,P_011,P_012,P_013,P_014,P_015 c_P
   class R_1,R_2,R_3,R_4 c_R

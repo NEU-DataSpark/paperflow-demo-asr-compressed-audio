@@ -1,0 +1,91 @@
+id: D-014
+schema_version: "1.0"
+title: Rows and length of every encoder call, sequential and chunked decoding
+status: active
+derived_from: [D-001]
+method:
+  protocol: method.md
+  collect: "tools/hpc/asr_diag.sbatch (MODE=encrows) running tools/asr_diag.py --mode encrows (one GPU job on one L40S of the Explorer cluster, sharing partition)"
+  params:
+    model: openai/whisper-large-v3-turbo
+    model_revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+    recordings: [23-1345, 23-146, 23-824]
+    long_form: "sequential (return_timestamps=True) and chunked batched (chunk_length_s=30, batch_size=16, return_timestamps=True), as D-008"
+    speed_factors: [1.0, 2.0]
+    pass: "events only, as D-011: CUDA events at every encoder call and decoder step, no synchronization; every encoder call recorded with its rows and feature frames"
+    order: "all 12 runs (3 recordings x 2 speed factors x 2 methods) in one order shuffled with seed 20261223, after one untimed warm-up"
+    precision: fp16
+    audio_preparation: "as D-001 (ffmpeg atempo, 16 kHz mono WAV)"
+    device: "1x NVIDIA L40S 46 GB, 8 cores of an Intel Xeon Gold 6442Y; Slurm partition sharing, node d4050, driver 595.58.03"
+    slurm_job: 12847754
+  environment: "Python 3.13.5 (module python/3.13.5), torch 2.11.0+cu128 (CUDA 12.8, cuDNN 91900), transformers 5.19.0, numpy 2.3.5, soundfile 0.14.0, accelerate 1.15.0 (the venv of D-001); ffmpeg n7.1.1 (Explorer FFmpeg/7.1.1). Per job: raw/job/env-<job>.json, raw/job/pip-freeze-<job>.txt"
+  cites: [{source: S-001}, {source: S-002}, {source: S-009}]
+runs: runs.csv
+collected_by: kun-yu
+collected_at: 2026-12-23
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+derive:
+  command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score_diag.py"
+tables:
+  - name: trace
+    file: raw/trace.csv
+    key: [run_id]
+    columns:
+      - {name: run_order, type: int, role: attribute}
+      - {name: run_id, type: string, role: key, label: "<pass>_<method>_<recording>_<speed>"}
+      - {name: pass, type: string, role: attribute, label: "events"}
+      - {name: method, type: string, role: attribute, label: "seq or b16"}
+      - {name: docket, type: string, role: attribute}
+      - {name: speed, type: string, role: attribute}
+      - {name: comp_duration_s, type: float, role: measure, unit: s}
+      - {name: chunks, type: int, role: measure, label: "audio chunks cut by the pipeline (1 for sequential)"}
+      - {name: asr_s, type: float, role: measure, unit: s, label: "recognition wall time, CUDA-synchronized at start and end"}
+      - {name: encoder_calls, type: int, role: measure}
+      - {name: encoder_rows, type: int, role: measure, label: "audio windows passed to the encoder, summed over its calls"}
+      - {name: encoder_s, type: float, role: measure, unit: s}
+      - {name: decoder_calls, type: int, role: measure}
+      - {name: decoder_rows, type: int, role: measure}
+      - {name: decoder_s, type: float, role: measure, unit: s}
+      - {name: other_s, type: float, role: measure, unit: s, label: "asr_s - encoder_s - decoder_s"}
+      - {name: n_hyp_words, type: int, role: measure}
+      - {name: started_utc, type: string, role: attribute}
+      - {name: finished_utc, type: string, role: attribute}
+  - name: enc_calls
+    file: raw/enc_calls.csv
+    key: [run_id, call]
+    columns:
+      - {name: run_id, type: string, role: key}
+      - {name: call, type: int, role: key, label: "encoder call number within the run"}
+      - {name: rows, type: int, role: measure, label: "audio windows in the call (batch dimension of input_features)"}
+      - {name: frames, type: int, role: measure, label: "feature frames per window (3000 = 30 s)"}
+      - {name: encoder_ms, type: float, role: measure, unit: ms, label: "CUDA-event time of the call"}
+  - name: encoder_calls_by_config
+    file: derived/encoder_calls_by_config.csv
+    key: [method, speed]
+    columns:
+      - {name: method, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: recordings, type: int, role: measure}
+      - {name: chunks, type: int, role: measure, label: "chunks cut by the pipeline (one per recording for sequential)"}
+      - {name: batches_of_16, type: int, role: measure, label: "ceil(chunks / 16) per recording, summed; empty for sequential"}
+      - {name: audio_30s_windows, type: float, role: measure, label: "compressed audio length / 30 s"}
+      - {name: encoder_calls, type: int, role: measure}
+      - {name: encoder_rows, type: int, role: measure}
+      - {name: rows_per_chunk, type: float, role: measure, label: "encoder_rows / chunks; empty for sequential"}
+      - {name: calls_with_16_rows, type: int, role: measure}
+      - {name: max_frames, type: int, role: measure}
+      - {name: encoder_s, type: float, role: measure, unit: s}
+      - {name: ms_per_row, type: float, role: measure, unit: ms}
+      - {name: asr_s, type: float, role: measure, unit: s}
+  - name: hyp_identity
+    file: derived/hyp_identity.csv
+    key: [run_id]
+    columns:
+      - {name: run_id, type: string, role: key}
+      - {name: method, type: string, role: attribute}
+      - {name: docket, type: string, role: attribute}
+      - {name: speed, type: string, role: attribute}
+      - {name: same_as_d008_round1, type: string, role: measure}

@@ -27,13 +27,15 @@
     "default": "sequential decoding as in D-001, greedy, no fallback (D-002 wer_by_speed)",
     "offsets": "the same decoding with 0, 10, 20, 30 and 40 ms dropped from the start of the compressed audio, at 1.0x, 1.25x and 1.5x (D-009)",
     "fallback": "temperatures 0.0 to 1.0 in steps of 0.2, compression_ratio_threshold 1.35, logprob_threshold -1.0, at 1.0x, 1.5x, 2.0x and 3.0x (D-009)",
-    "offset_range_points": "(largest - smallest WER over the five offsets at the speed) x 100"
+    "offset_range_points": "(largest - smallest WER over the five offsets at the speed) x 100",
+    "wer_rel_vs_offset0": "WER(speed, offset) / WER(speed, 0 ms) - 1",
+    "wer_rel_increase_same_offset": "WER(speed, offset) / WER(1.0x, offset) - 1: the H-001 statistic recomputed with both factors shifted by the same offset (point estimates, no interval)"
   },
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "b145ac5d8c0f36738855fc4434e57e9efc89b4cc38e6738b0e89c2359b8565a8"
+      "sha256": "9c1804a737cdea50f1233458fb3fbf09974b462aa32c719b97959d2f1e394dd1"
     },
     {
       "role": "chart",
@@ -115,6 +117,22 @@
       "label": "WER range over the offsets",
       "unit": "percentage points",
       "format": "0.00"
+    },
+    {
+      "name": "wer_rel_vs_offset0",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER change over offset 0 ms, same speed",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase_same_offset",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER change over 1.0x, same offset",
+      "unit": "ratio",
+      "format": "0.0%"
     }
   ],
   "charts": [

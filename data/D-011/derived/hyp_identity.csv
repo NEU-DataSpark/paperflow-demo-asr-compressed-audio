@@ -1,0 +1,73 @@
+run_id,method,docket,speed,pass,same_as_plain_pass,same_as_d008_round1
+events_b16_23-1345_1.0,chunked b16,23-1345,1.0,events,yes,yes
+plain_b16_23-1345_1.0,chunked b16,23-1345,1.0,plain,yes,yes
+sync_b16_23-1345_1.0,chunked b16,23-1345,1.0,sync,yes,yes
+events_b16_23-1345_1.25,chunked b16,23-1345,1.25,events,yes,yes
+plain_b16_23-1345_1.25,chunked b16,23-1345,1.25,plain,yes,yes
+sync_b16_23-1345_1.25,chunked b16,23-1345,1.25,sync,yes,yes
+events_b16_23-1345_1.5,chunked b16,23-1345,1.5,events,yes,yes
+plain_b16_23-1345_1.5,chunked b16,23-1345,1.5,plain,yes,yes
+sync_b16_23-1345_1.5,chunked b16,23-1345,1.5,sync,yes,yes
+events_b16_23-1345_2.0,chunked b16,23-1345,2.0,events,yes,yes
+plain_b16_23-1345_2.0,chunked b16,23-1345,2.0,plain,yes,yes
+sync_b16_23-1345_2.0,chunked b16,23-1345,2.0,sync,yes,yes
+events_b16_23-146_1.0,chunked b16,23-146,1.0,events,yes,yes
+plain_b16_23-146_1.0,chunked b16,23-146,1.0,plain,yes,yes
+sync_b16_23-146_1.0,chunked b16,23-146,1.0,sync,yes,yes
+events_b16_23-146_1.25,chunked b16,23-146,1.25,events,yes,yes
+plain_b16_23-146_1.25,chunked b16,23-146,1.25,plain,yes,yes
+sync_b16_23-146_1.25,chunked b16,23-146,1.25,sync,yes,yes
+events_b16_23-146_1.5,chunked b16,23-146,1.5,events,yes,yes
+plain_b16_23-146_1.5,chunked b16,23-146,1.5,plain,yes,yes
+sync_b16_23-146_1.5,chunked b16,23-146,1.5,sync,yes,yes
+events_b16_23-146_2.0,chunked b16,23-146,2.0,events,yes,yes
+plain_b16_23-146_2.0,chunked b16,23-146,2.0,plain,yes,yes
+sync_b16_23-146_2.0,chunked b16,23-146,2.0,sync,yes,yes
+events_b16_23-824_1.0,chunked b16,23-824,1.0,events,yes,yes
+plain_b16_23-824_1.0,chunked b16,23-824,1.0,plain,yes,yes
+sync_b16_23-824_1.0,chunked b16,23-824,1.0,sync,yes,yes
+events_b16_23-824_1.25,chunked b16,23-824,1.25,events,yes,yes
+plain_b16_23-824_1.25,chunked b16,23-824,1.25,plain,yes,yes
+sync_b16_23-824_1.25,chunked b16,23-824,1.25,sync,yes,yes
+events_b16_23-824_1.5,chunked b16,23-824,1.5,events,yes,yes
+plain_b16_23-824_1.5,chunked b16,23-824,1.5,plain,yes,yes
+sync_b16_23-824_1.5,chunked b16,23-824,1.5,sync,yes,yes
+events_b16_23-824_2.0,chunked b16,23-824,2.0,events,yes,yes
+plain_b16_23-824_2.0,chunked b16,23-824,2.0,plain,yes,yes
+sync_b16_23-824_2.0,chunked b16,23-824,2.0,sync,yes,yes
+events_seq_23-1345_1.0,sequential,23-1345,1.0,events,yes,yes
+plain_seq_23-1345_1.0,sequential,23-1345,1.0,plain,yes,yes
+sync_seq_23-1345_1.0,sequential,23-1345,1.0,sync,yes,yes
+events_seq_23-1345_1.25,sequential,23-1345,1.25,events,yes,yes
+plain_seq_23-1345_1.25,sequential,23-1345,1.25,plain,yes,yes
+sync_seq_23-1345_1.25,sequential,23-1345,1.25,sync,yes,yes
+events_seq_23-1345_1.5,sequential,23-1345,1.5,events,yes,yes
+plain_seq_23-1345_1.5,sequential,23-1345,1.5,plain,yes,yes
+sync_seq_23-1345_1.5,sequential,23-1345,1.5,sync,yes,yes
+events_seq_23-1345_2.0,sequential,23-1345,2.0,events,yes,yes
+plain_seq_23-1345_2.0,sequential,23-1345,2.0,plain,yes,yes
+sync_seq_23-1345_2.0,sequential,23-1345,2.0,sync,yes,yes
+events_seq_23-146_1.0,sequential,23-146,1.0,events,yes,yes
+plain_seq_23-146_1.0,sequential,23-146,1.0,plain,yes,yes
+sync_seq_23-146_1.0,sequential,23-146,1.0,sync,yes,yes
+events_seq_23-146_1.25,sequential,23-146,1.25,events,yes,yes
+plain_seq_23-146_1.25,sequential,23-146,1.25,plain,yes,yes
+sync_seq_23-146_1.25,sequential,23-146,1.25,sync,yes,yes
+events_seq_23-146_1.5,sequential,23-146,1.5,events,yes,yes
+plain_seq_23-146_1.5,sequential,23-146,1.5,plain,yes,yes
+sync_seq_23-146_1.5,sequential,23-146,1.5,sync,yes,yes
+events_seq_23-146_2.0,sequential,23-146,2.0,events,yes,yes
+plain_seq_23-146_2.0,sequential,23-146,2.0,plain,yes,yes
+sync_seq_23-146_2.0,sequential,23-146,2.0,sync,yes,yes
+events_seq_23-824_1.0,sequential,23-824,1.0,events,yes,yes
+plain_seq_23-824_1.0,sequential,23-824,1.0,plain,yes,yes
+sync_seq_23-824_1.0,sequential,23-824,1.0,sync,yes,yes
+events_seq_23-824_1.25,sequential,23-824,1.25,events,yes,yes
+plain_seq_23-824_1.25,sequential,23-824,1.25,plain,yes,yes
+sync_seq_23-824_1.25,sequential,23-824,1.25,sync,yes,yes
+events_seq_23-824_1.5,sequential,23-824,1.5,events,yes,yes
+plain_seq_23-824_1.5,sequential,23-824,1.5,plain,yes,yes
+sync_seq_23-824_1.5,sequential,23-824,1.5,sync,yes,yes
+events_seq_23-824_2.0,sequential,23-824,2.0,events,yes,yes
+plain_seq_23-824_2.0,sequential,23-824,2.0,plain,yes,yes
+sync_seq_23-824_2.0,sequential,23-824,2.0,sync,yes,yes

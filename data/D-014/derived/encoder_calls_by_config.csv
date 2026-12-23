@@ -1,0 +1,5 @@
+method,speed,recordings,chunks,batches_of_16,audio_30s_windows,encoder_calls,encoder_rows,rows_per_chunk,calls_with_16_rows,max_frames,encoder_s,ms_per_row,asr_s
+sequential,1.0,3,3,,318.2,353,353,,0,3000,6.202,17.57,107.054
+sequential,2.0,3,3,,159.1,168,168,,0,3000,2.960,17.62,100.547
+chunked b16,1.0,3,477,32,318.2,63,920,1.929,40,3000,17.457,18.97,45.663
+chunked b16,2.0,3,239,16,159.1,31,454,1.900,16,3000,8.587,18.91,34.071

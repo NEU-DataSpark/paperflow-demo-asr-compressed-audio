@@ -7,4 +7,4 @@ question: How much does the word error rate of whisper-large-v3-turbo on three U
 hypothesis: H-001
 approach: Time-compress each full recording with a pitch-preserving tempo change (ffmpeg atempo), transcribe each version as long-form audio with whisper-large-v3-turbo on one NVIDIA L40S GPU of the Explorer cluster (fp16, English, greedy decoding), score it against the official argument transcript with speaker labels and stage directions removed, normalize both with the Whisper English text normalizer, and compute the WER pooled over the three recordings per speed factor and its relative increase over 1.0x. As a plausibility check only, compare the 1.0x WER with the whisper-large-v3-turbo baseline of another project on the same recordings (D-004).
 status: active
-data_needs: [D-002, D-004, D-009]
+data_needs: [D-002, D-004, D-009, D-012]

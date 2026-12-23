@@ -1,0 +1,215 @@
+{
+  "id": "P-015",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Temperature fallback counted: windows that failed a threshold, decodes, time cost and WER by speed factor",
+  "question": "With Whisper's temperature fallback as in D-009, how many 30-second windows fail the compression-ratio or log-probability threshold at each speed factor, how many decodes and how much recognition time does the fallback add over greedy decoding in the same job, and what WER does each variant reach?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-012",
+      "sha256": "7ad8860397f6049177d20bb60d4d6730062ccad5e7c4161e3f85e56b34e9c626"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "design": "3 recordings x speed factors 1.0, 1.5, 2.0 and 3.0 x fallback and default (greedy) = 24 runs of sequential decoding in one GPU job (one L40S), in one order shuffled with seed 20261223; summed over the 3 recordings",
+    "fallback": "temperatures 0.0 to 1.0 in steps of 0.2; a window is decoded again at the next temperature when its compression ratio exceeds 1.35 or its average log-probability is below -1.0",
+    "failed_share": "windows_failed_at_0 / windows",
+    "extra_decodes": "decodes - windows",
+    "fallback_time_cost": "asr_s / asr_s_default - 1 at the same speed factor",
+    "time_saved": "1 - asr_s / asr_s at 1.0x, within the variant",
+    "same_text_as_earlier": "recordings whose hypothesis equals D-009 (fallback) or D-008 round 1 (default; 3.0x has no earlier run)"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "d7dcab1e32a1a9372e318543320adce56db06d21f1f944fa0139750d27eda206"
+    }
+  ],
+  "key": [
+    "variant",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "variant",
+      "role": "key",
+      "type": "string",
+      "label": "Variant"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "recordings",
+      "role": "measure",
+      "type": "int",
+      "label": "Recordings"
+    },
+    {
+      "name": "windows",
+      "role": "measure",
+      "type": "int",
+      "label": "Windows decoded"
+    },
+    {
+      "name": "windows_failed_at_0",
+      "role": "measure",
+      "type": "int",
+      "label": "Windows failing at temperature 0"
+    },
+    {
+      "name": "failed_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Share of windows failing",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "decodes",
+      "role": "measure",
+      "type": "int",
+      "label": "Decodes"
+    },
+    {
+      "name": "extra_decodes",
+      "role": "measure",
+      "type": "int",
+      "label": "Extra decodes"
+    },
+    {
+      "name": "final_temp_above_0",
+      "role": "measure",
+      "type": "int",
+      "label": "Windows kept above temperature 0"
+    },
+    {
+      "name": "failed_ratio",
+      "role": "measure",
+      "type": "int",
+      "label": "Decodes over the ratio threshold"
+    },
+    {
+      "name": "failed_logprob",
+      "role": "measure",
+      "type": "int",
+      "label": "Decodes under the log-probability threshold"
+    },
+    {
+      "name": "failed_both",
+      "role": "measure",
+      "type": "int",
+      "label": "Decodes failing both"
+    },
+    {
+      "name": "still_failing_at_1.0",
+      "role": "measure",
+      "type": "int",
+      "label": "Windows still failing at 1.0"
+    },
+    {
+      "name": "asr_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s_default",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, greedy (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "fallback_time_cost",
+      "role": "measure",
+      "type": "float",
+      "label": "Time added by the fallback",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "time_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Time saved against 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "n_ref_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Reference words"
+    },
+    {
+      "name": "errors",
+      "role": "measure",
+      "type": "int",
+      "label": "Errors"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "WER",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_default",
+      "role": "measure",
+      "type": "float",
+      "label": "WER, greedy",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "same_text_as_earlier",
+      "role": "measure",
+      "type": "int",
+      "label": "Same text as the earlier run"
+    }
+  ],
+  "charts": [],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "One job on one node and one L40S; each setting ran once. The time cost is a single measurement per setting with no interval.",
+      "severity": "warn"
+    },
+    {
+      "text": "10 of 12 fallback hypotheses (recording x factor) equal those of D-009, decoded in another job.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-012#derived"
+    }
+  ]
+}

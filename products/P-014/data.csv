@@ -1,0 +1,5 @@
+method,speed,chunks,batches_of_16,audio_30s_windows,encoder_calls,encoder_rows,calls_with_16_rows,max_frames,rows_per_window,rows_per_chunk,encoder_s,ms_per_row,repeat_encoder_s,asr_s,repeat_share,asr_s_without_repeat,asr_saved,asr_saved_without_repeat
+sequential,1.0,,,318.2,353,353,0,3000,1.109,,6.202,17.57,0.611,107.054,0.0057,106.443,0.0000,0.0000
+sequential,2.0,,,159.1,168,168,0,3000,1.056,,2.960,17.62,0.157,100.547,0.0016,100.390,0.0608,0.0569
+chunked b16,1.0,477,32,318.2,63,920,40,3000,2.891,1.929,17.457,18.97,8.404,45.663,0.1840,37.259,0.0000,0.0000
+chunked b16,2.0,239,16,159.1,31,454,16,3000,2.854,1.900,8.587,18.91,4.066,34.071,0.1193,30.005,0.2539,0.1947

@@ -1,0 +1,208 @@
+{
+  "id": "P-014",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "How often the encoder sees each window: encoder calls and rows by decoding method",
+  "question": "How many audio windows does each encoder call receive, and how many times is each 30-second window or chunk encoded, in sequential and chunked batch-16 decoding?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-014",
+      "sha256": "1c2892b1041fc85881ab0f9c7f521da7689548094226a80315b31ba2637ae9ea"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "design": "3 recordings x speed factors 1.0 and 2.0 x sequential and chunked batch-16 decoding = 12 runs in one GPU job (one L40S), event timing only (no synchronization), in one order shuffled with seed 20261223; summed over the 3 recordings",
+    "audio_30s_windows": "time-compressed audio length / 30 s",
+    "chunks": "chunks cut by the pipeline (chunk_length_s 30, its default stride of 5 s on each side, so chunks start every 20 s)",
+    "rows": "audio windows passed to one encoder call (the batch dimension of input_features); every call received 3000 feature frames per row (30 s)",
+    "rows_per_window, rows_per_chunk": "encoder_rows / audio_30s_windows; encoder_rows / chunks",
+    "repeat_encoder_s": "(encoder_rows - chunks) x ms_per_row for the chunked method, (encoder_rows - audio_30s_windows) x ms_per_row for sequential: encoder time spent on windows beyond one per chunk or per 30 s of audio",
+    "repeat_share": "repeat_encoder_s / asr_s",
+    "asr_s_without_repeat": "asr_s - repeat_encoder_s: an estimate of recognition time if each chunk (or 30 s of audio) were encoded once, assuming nothing else changed",
+    "asr_saved, asr_saved_without_repeat": "1 - asr_s / asr_s at 1.0x of the same method, and the same with asr_s_without_repeat; recognition time only (no ffmpeg step or model load), one run per setting"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "cadd84f5b1939d129af71c6245399c7d7c119c3710e03cdac0473da7ce169f80"
+    }
+  ],
+  "key": [
+    "method",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "method",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding method"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "chunks",
+      "role": "measure",
+      "type": "int",
+      "label": "Audio chunks"
+    },
+    {
+      "name": "batches_of_16",
+      "role": "measure",
+      "type": "int",
+      "label": "Batches of 16 chunks"
+    },
+    {
+      "name": "audio_30s_windows",
+      "role": "measure",
+      "type": "float",
+      "label": "Audio length in 30 s windows",
+      "format": "0.0"
+    },
+    {
+      "name": "encoder_calls",
+      "role": "measure",
+      "type": "int",
+      "label": "Encoder calls"
+    },
+    {
+      "name": "encoder_rows",
+      "role": "measure",
+      "type": "int",
+      "label": "Windows encoded (rows)"
+    },
+    {
+      "name": "calls_with_16_rows",
+      "role": "measure",
+      "type": "int",
+      "label": "Calls with 16 rows"
+    },
+    {
+      "name": "max_frames",
+      "role": "measure",
+      "type": "int",
+      "label": "Feature frames per row"
+    },
+    {
+      "name": "rows_per_window",
+      "role": "measure",
+      "type": "float",
+      "label": "Windows encoded per 30 s of audio",
+      "format": "0.00"
+    },
+    {
+      "name": "rows_per_chunk",
+      "role": "measure",
+      "type": "float",
+      "label": "Windows encoded per chunk",
+      "format": "0.00"
+    },
+    {
+      "name": "encoder_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder time (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "ms_per_row",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder time per window (ms)",
+      "unit": "ms",
+      "format": "0.0"
+    },
+    {
+      "name": "repeat_encoder_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder time beyond one pass (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, event timing (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "repeat_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Share of recognition time",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "asr_s_without_repeat",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition less the repeated encoding (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition time saved over 1.0x, same method",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "asr_saved_without_repeat",
+      "role": "measure",
+      "type": "float",
+      "label": "Saved over 1.0x, repeated encoding removed",
+      "unit": "ratio",
+      "format": "0.0%"
+    }
+  ],
+  "charts": [],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "Each setting ran once, on one node and one L40S. The counts of calls and rows are fixed by the code and the audio; the times are single measurements.",
+      "severity": "warn"
+    },
+    {
+      "text": "The table counts what the Transformers 5.19.0 pipeline does with these settings; it does not show which part of the second encoding of a chunk its text depends on.",
+      "severity": "info"
+    },
+    {
+      "text": "asr_s_without_repeat subtracts encoder time only; a pipeline that encoded each chunk once would also decode differently, so it is an estimate of the encoder part, not of such a pipeline.",
+      "severity": "warn"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-014#derived"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-23T09:56:00Z,2026-12-23T10:02:06Z,12847754,tools/asr_diag.py sha256 9936406b; tools/hpc/asr_diag.sbatch sha256 24cdf713 (as raw/job/batch-12847754.sh),"sharing, 1x L40S (driver 595.58.03), node d4050",ok,12 runs (encrows)
