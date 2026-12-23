@@ -11,4 +11,6 @@ concerns:
   - PS-7
   - asr:D-001
   - asr:D-007
-disposition: pending
+disposition: addressed
+response: "Both decoding methods were timed again in matched jobs (D-008): each job runs every method on one node, in five rounds. The Method and Limitations sections disclose the nodes and drivers of D-001 and D-007."
+responded_by: kun-yu

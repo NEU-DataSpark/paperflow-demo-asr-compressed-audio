@@ -12,4 +12,6 @@ concerns:
   - PS-5
   - asr:bootstrap-interval
   - asr:H-001
-disposition: pending
+disposition: addressed
+response: "Repeat decodes with small time offsets were added (D-009, P-009). The paper reports how far WER moves across them and treats that spread as an exploratory check, not as part of the frozen intervals."
+responded_by: kun-yu

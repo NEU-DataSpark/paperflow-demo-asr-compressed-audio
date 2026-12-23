@@ -1,0 +1,177 @@
+schema_version: "1.0"
+version: v3
+from: v2
+items:
+  - id: A-1
+    comments:
+      - V-002
+      - V-006
+    reason: Sequential and chunked decoding were timed on different nodes and
+      drivers. Time both methods again in matched jobs, several rounds each, and
+      disclose the original setup.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-008
+      - asr:P-007
+      - asr:R-1
+      - PS-3
+      - PS-8
+  - id: A-2
+    comments:
+      - V-012
+      - V-001
+      - V-011
+    reason: H-003 was refuted on one timing run, and the paper claimed more than the
+      verdicts support. Repeat the timing in matched rounds, separate the
+      refutation under frozen thresholds from the practical value of the saving,
+      and narrow the main claim.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:R-3
+      - PS-1
+      - PS-7
+      - PS-9
+  - id: A-3
+    comments:
+      - V-004
+      - V-013
+      - V-016
+    reason: The explanation of where recognition time goes was not measured. Time
+      encoder and decoder separately, count decoder calls and hypothesis words,
+      and time a larger batch.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-008
+      - asr:R-1
+      - PS-7
+  - id: A-4
+    comments:
+      - V-005
+      - V-007
+    reason: The higher WER of chunked decoding was attributed to chunk joins without
+      evidence. Count repeated insertions and locate insertions relative to
+      chunk joins, and hedge the explanation.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-010
+      - asr:P-011
+      - PS-7
+      - PS-8
+  - id: A-5
+    comments:
+      - V-003
+      - V-008
+    reason: The interval of H-002 resampled configurations independently although
+      the repetitions ran in rounds. Resample whole rounds, add a longer job,
+      and fix the wording of Q-003.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-010
+      - asr:P-006
+      - asr:round-bootstrap
+      - asr:Q-003
+      - asr:R-2
+      - PS-8
+  - id: A-6
+    comments:
+      - V-009
+    reason: The share of the time-compression step was argued from sequential
+      decoding only. Report it for chunked decoding too.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:R-2
+      - PS-7
+  - id: A-7
+    comments:
+      - V-010
+      - V-020
+    reason: The abstract and conclusion pointed to chunked decoding without its WER.
+      State it and plot both methods on one time-vs-WER chart.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:R-4
+      - asr:P-007
+      - PS-10
+      - PS-1
+      - PS-9
+  - id: A-8
+    comments:
+      - V-014
+    reason: Relative WER changes on a low baseline hide how small the absolute
+      change is. Report absolute WER changes with intervals.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-005
+      - PS-7
+  - id: A-9
+    comments:
+      - V-015
+    reason: The tip being tested is about per-minute cost, which the study did not
+      measure. Reframe the paper as a test of local processing time.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+      - PS-2
+  - id: A-10
+    comments:
+      - V-017
+    reason: Decoding ran without temperature fallback. Decode key factors again with
+      it and report substitutions, deletions and insertions per setting.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-009
+      - asr:P-009
+      - PS-8
+  - id: A-11
+    comments:
+      - V-018
+    reason: The WER intervals leave out variation from decoding itself. Decode again
+      with small time offsets and report the spread.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-009
+      - asr:P-009
+      - PS-8
+  - id: A-12
+    comments:
+      - V-019
+    reason: Only pooled WER was shown. Show the WER of each recording by factor.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-005
+      - PS-7
+  - id: A-13
+    comments: []
+    reason: List the datasets added after the verdicts among the data needs of the
+      questions they inform, so that every dataset is assigned to a question.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:Q-001
+      - asr:Q-002
+      - asr:Q-005

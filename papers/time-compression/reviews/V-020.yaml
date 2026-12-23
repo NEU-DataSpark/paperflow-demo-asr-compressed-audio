@@ -11,4 +11,6 @@ concerns:
   - PS-1
   - PS-9
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "The abstract and conclusion now state the WER of chunked decoding, and a single chart plots time against WER for both decoding methods (P-007)."
+responded_by: kun-yu

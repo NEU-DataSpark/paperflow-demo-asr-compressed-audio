@@ -12,4 +12,6 @@ concerns:
   - PS-7
   - PS-9
   - asr:H-003
-disposition: pending
+disposition: addressed
+response: "A batch of 64 was timed in the matched rounds, together with encoder and decoder timings (P-007, P-008). It saves slightly more than a batch of 16 at 2.0x; its point estimate stays below 30% but its interval reaches it. The Discussion cites the measured components instead of asserting them."
+responded_by: kun-yu

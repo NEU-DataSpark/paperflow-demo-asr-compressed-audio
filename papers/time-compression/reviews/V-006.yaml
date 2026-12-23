@@ -14,4 +14,6 @@ concerns:
   - asr:D-001
   - asr:D-007
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "The nodes and drivers are disclosed in the Method and Limitations sections, and both methods were rerun in matched jobs (D-008)."
+responded_by: kun-yu

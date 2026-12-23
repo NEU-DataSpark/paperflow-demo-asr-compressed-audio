@@ -11,4 +11,6 @@ concerns:
   - PS-1
   - PS-2
   - asr:S-004
-disposition: pending
+disposition: addressed
+response: "The paper is reframed as a test of local processing time. The per-minute cost of a hosted service is discussed separately as outside what was measured."
+responded_by: kun-yu

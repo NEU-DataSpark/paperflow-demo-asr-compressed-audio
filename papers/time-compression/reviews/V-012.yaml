@@ -12,4 +12,6 @@ concerns:
   - PS-3
   - asr:H-003
   - asr:D-007
-disposition: pending
+disposition: addressed
+response: "The timing was repeated in five matched rounds (D-008, P-007). The point estimate of the chunked saving at 2.0x stays below 30%, but its round interval reaches 30%, so the repetition leaves the time test undecided. The verdict was decided under the frozen rule and stays as recorded; the paper now says that its time half rests on one run."
+responded_by: kun-yu

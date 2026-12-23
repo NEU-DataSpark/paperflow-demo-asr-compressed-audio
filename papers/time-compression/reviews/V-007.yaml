@@ -11,4 +11,6 @@ concerns:
   - PS-7
   - asr:D-007
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "Insertion and repeat counts and a boundary-distance analysis were added (P-010, P-011), and the text is hedged where the evidence is weak."
+responded_by: kun-yu

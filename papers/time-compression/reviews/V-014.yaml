@@ -13,4 +13,6 @@ concerns:
   - PS-9
   - asr:H-001
   - asr:P-001
-disposition: pending
+disposition: addressed
+response: "Absolute WER changes with intervals and per recording are now reported (P-005), and the text no longer claims in general that the loss outweighs the saving: it states the trade-off and the thresholds it was judged against."
+responded_by: kun-yu

@@ -11,4 +11,6 @@ concerns:
   - PS-5
   - asr:H-002
   - asr:bootstrap-interval
-disposition: pending
+disposition: addressed
+response: "A round bootstrap (new rule round-bootstrap) resamples whole rounds. On D-005 the interval stays below 40%, but a second, longer job on another node of the same type (D-010) lies wholly above it. The verdict stays as decided on D-005, and the paper now says that the time saving of parallel segments depends on the node."
+responded_by: kun-yu

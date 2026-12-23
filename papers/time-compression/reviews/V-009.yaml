@@ -12,4 +12,6 @@ concerns:
   - PS-7
   - PS-9
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "The time-compression step is now reported for chunked decoding as well (P-007). It stays a small part of the total there, and the text uses that figure, not only the sequential one."
+responded_by: kun-yu

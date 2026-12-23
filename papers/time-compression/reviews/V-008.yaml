@@ -13,4 +13,6 @@ concerns:
   - asr:bootstrap-interval
   - asr:D-005
   - asr:Q-003
-disposition: pending
+disposition: addressed
+response: "The interval now resamples whole rounds (round-bootstrap), a fifteen-round job was added (D-010), and the wording of Q-003 now matches how D-005 ran. The two jobs disagree, and the paper reports both."
+responded_by: kun-yu

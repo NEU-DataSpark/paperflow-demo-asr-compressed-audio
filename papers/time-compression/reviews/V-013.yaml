@@ -12,4 +12,6 @@ concerns:
   - PS-7
   - asr:D-001
   - asr:P-001
-disposition: pending
+disposition: addressed
+response: "Decoder calls, hypothesis words and encoder and decoder time are now reported per factor (P-008), and S/D/I counts per factor are added (P-009). The transcript keeps its length as the factor grows."
+responded_by: kun-yu

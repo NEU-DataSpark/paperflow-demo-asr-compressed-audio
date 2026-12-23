@@ -11,4 +11,6 @@ concerns:
   - PS-6
   - PS-9
   - asr:H-003
-disposition: pending
+disposition: addressed
+response: "The thresholds were frozen before the data and stay; the Discussion and Conclusion now separate the refutation under those thresholds from the practical value of the saving, which a reader may find worth its accuracy cost. Repeated in matched rounds, the chunked saving at 2.0x stays below 30% in its point estimate but its interval reaches 30%, and the paper says so."
+responded_by: kun-yu

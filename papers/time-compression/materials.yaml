@@ -34,3 +34,8 @@ items:
   - {ref: asr:S-006, role: background}
   - {ref: asr:S-007, role: background}
   - {ref: asr:S-008, role: background}
+  - {ref: asr:R-4, role: evidence, note: "Exploratory checks added after review"}
+  - {ref: asr:D-008, role: method, note: "Matched timing rounds, added after the verdicts"}
+  - {ref: asr:D-009, role: method, note: "Decoding variation checks, added after the verdicts"}
+  - {ref: asr:D-010, role: method, note: "Longer parallel-segment timing job, added after the verdicts"}
+  - {ref: asr:round-bootstrap, role: method}

@@ -9,4 +9,6 @@ gist: The abstract highlights chunked decoding's speed gain without noting its w
 concerns:
   - PS-1
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "The abstract now gives the WER of chunked decoding next to its speed and states that it is higher than sequential decoding at every factor."
+responded_by: kun-yu

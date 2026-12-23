@@ -13,4 +13,6 @@ concerns:
   - PS-1
   - asr:H-003
   - asr:P-004
-disposition: pending
+disposition: addressed
+response: "The main claim and the conclusion are narrowed: chunked decoding passed its accuracy test, and the result at 1.5x is reported. The paper now claims only that compression did not reach the frozen time thresholds."
+responded_by: kun-yu

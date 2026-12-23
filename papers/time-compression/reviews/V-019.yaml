@@ -11,4 +11,6 @@ concerns:
   - PS-4
   - asr:D-002
   - asr:P-001
-disposition: pending
+disposition: addressed
+response: "Each hearing's WER by factor is now shown (P-005). The rise holds in all three recordings."
+responded_by: kun-yu

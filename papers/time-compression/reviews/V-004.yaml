@@ -10,4 +10,6 @@ gist: Recognition timing combines encoder and decoder work. The claimed token-ge
 concerns:
   - PS-4
   - PS-7
-disposition: pending
+disposition: addressed
+response: "One extra pass timed the encoder and the decoder separately and counted decoder calls and hypothesis words per factor (P-008). The Discussion now cites these parts and no longer asserts the bottleneck without them."
+responded_by: kun-yu

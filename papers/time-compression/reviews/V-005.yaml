@@ -10,4 +10,6 @@ gist: Insertion counts alone cannot establish that chunk joins explain the WER i
 concerns:
   - PS-6
   - asr:P-004
-disposition: pending
+disposition: partly
+response: "Repeated insertions and the distance of insertions from nominal chunk joins are now reported (P-010, P-011). Repeats explain most of the extra insertions, but their position near joins is only weakly concentrated and the word times are coarse, so the text says the joins are a likely, not a proven, cause."
+responded_by: kun-yu

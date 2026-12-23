@@ -4,19 +4,19 @@ sections:
     title: Abstract
     kind: abstract
     text: text.md#ps-1
-    answers: [asr:H-001, asr:H-002, asr:H-003]
-    uses: [asr:P-001, asr:P-003, asr:P-004]
+    answers: [ asr:H-001, asr:H-002, asr:H-003 ]
+    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-005, asr:P-007 ]
   - id: PS-2
     title: Introduction
     kind: introduction
     text: text.md#ps-2
-    answers: [asr:H-001, asr:H-002, asr:H-003]
-    uses: [asr:S-001, asr:S-004, asr:S-005, asr:S-006, asr:S-007, asr:S-008]
+    answers: [ asr:H-001, asr:H-002, asr:H-003 ]
+    uses: [ asr:S-001, asr:S-004, asr:S-005, asr:S-006, asr:S-007, asr:S-008 ]
   - id: PS-3
     title: Method
     kind: methods
     text: text.md#ps-3
-    uses: [asr:S-001, asr:S-002, asr:S-009, asr:S-010, asr:S-011, asr:S-012, asr:P-001, asr:P-002, asr:P-003, asr:P-004, asr:bootstrap-interval]
+    uses: [ asr:S-001, asr:S-002, asr:S-009, asr:S-010, asr:S-011, asr:S-012, asr:P-001, asr:P-002, asr:P-003, asr:P-004, asr:P-007, asr:bootstrap-interval, asr:round-bootstrap ]
   - id: PS-4
     title: Time compression with sequential decoding
     kind: results
@@ -29,22 +29,24 @@ sections:
     title: Time compression with chunked batched decoding
     kind: results
     from: asr:R-3
+  - id: PS-10
+    title: Checks added after review (exploratory)
+    kind: results
+    from: asr:R-4
   - id: PS-7
     title: Discussion
     kind: discussion
     text: text.md#ps-7
-    answers: [asr:H-001, asr:H-002, asr:H-003]
-    uses: [asr:P-001, asr:P-004, asr:S-004, asr:S-005, asr:S-006, asr:S-007]
-    blocks:
-      - {product: asr:P-004, as: chart, chart: time-batched-vs-sequential}
+    answers: [ asr:H-001, asr:H-002, asr:H-003 ]
+    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007, asr:P-008, asr:P-010, asr:S-004, asr:S-005, asr:S-006, asr:S-007 ]
   - id: PS-8
     title: Limitations
     kind: limitations
     text: text.md#ps-8
-    uses: [asr:P-001, asr:P-003, asr:P-004]
+    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-006, asr:P-007, asr:P-008, asr:P-009, asr:P-011 ]
   - id: PS-9
     title: Conclusion
     kind: conclusion
     text: text.md#ps-9
-    answers: [asr:H-001, asr:H-002, asr:H-003]
-    uses: [asr:P-001, asr:P-004]
+    answers: [ asr:H-001, asr:H-002, asr:H-003 ]
+    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007 ]

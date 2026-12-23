@@ -11,4 +11,6 @@ concerns:
   - PS-3
   - asr:D-001
   - asr:H-001
-disposition: pending
+disposition: addressed
+response: "Key factors were decoded again with temperature fallback on (D-009, P-009), and S/D/I are reported per setting. The fallback does not remove the loss."
+responded_by: kun-yu

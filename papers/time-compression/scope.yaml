@@ -1,5 +1,5 @@
 schema_version: "1.0"
-main_claim: Time-compressing audio before Whisper ASR saves too little end-to-end time to justify its accuracy loss, and neither parallel splitting nor chunked batched decoding changes that.
+main_claim: For a local Whisper model, time-compressing audio before recognition does not reach the processing-time savings its hypotheses required, with sequential or chunked batched decoding or with parallel splitting, and with sequential decoding it costs accuracy from 1.5x on; the decoding method matters more for local processing time than the speed of the audio.
 selected:
   - {ref: asr:H-001, role: result}
   - {ref: asr:H-002, role: result}
