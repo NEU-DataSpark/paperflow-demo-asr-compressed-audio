@@ -13,10 +13,10 @@ This study requires the paperflow Skill Kit. The requirement is the `skillKits` 
 ```yaml
 skillKits:
   - hagicode-extend: { workflow: local-hub-source }
-  - neu-dataspark:paperflow
+  - paperflow-org:paperflow
 ```
 
-The paperflow Kit is the scan Kit HagiCode builds from the paperflow repository's `skills/` folder once that repository is registered as a skill base, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). A scan Kit loads in a session only when a selected repository declares it like this, by id or by name. The name `neu-dataspark:paperflow` comes from paperflow's own `.hagicode/kit.yaml` and is the same on every machine; do not declare the Kit by its id (`scan-<baseId>`), which differs from machine to machine. Declaring a scan Kit, by name or id, needs a HagiCode server built from hagicode-core `0d158fa0` (2026-12-21) or later; an older server ignores the entry.
+The paperflow Kit is the scan Kit HagiCode builds from the paperflow repository's `skills/` folder once that repository is registered as a skill base, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). A scan Kit loads in a session only when a selected repository declares it like this, by id or by name. The name `paperflow-org:paperflow` comes from paperflow's own `.hagicode/kit.yaml` and is the same on every machine; do not declare the Kit by its id (`scan-<baseId>`), which differs from machine to machine. Declaring a scan Kit, by name or id, needs a HagiCode server built from hagicode-core `0d158fa0` (2026-12-21) or later; an older server ignores the entry.
 
 Do not install these skills on the machine separately, with `npx skills add`, by copying folders into an agent's skill directory, or in any other way: a second copy of a skill with the same name ends up in conflict and does not load, and it no longer follows the version paperflow pins. The Kit provides:
 
@@ -36,9 +36,9 @@ The libraries the figure and statistics skills call are not installed on the mac
 If one of them is missing from the session, check the declaration and the Kit instead of installing it:
 
 ```sh
-hagi project-file validate --root .                # skillKits must list neu-dataspark:paperflow
+hagi project-file validate --root .                # skillKits must list paperflow-org:paperflow
 hagi skills base list                              # the paperflow base must be registered and show the name
-hagi skills kit get --kit neu-dataspark:paperflow  # base skills and their availability
+hagi skills kit get --kit paperflow-org:paperflow  # base skills and their availability
 ```
 
 On a machine where the paperflow repository is not yet a skill base, register it (`hagi skills base add`, see `hagi skills base --help`) instead of copying its skills. Change `skillKits` only with `hagi project-file set`, never by hand. A change of binding applies to sessions started afterwards. When a skill is missing from the kit itself, fix it in the paperflow repository (`pnpm skills:sync` after editing `skills/third-party/UPSTREAM.yaml`), not here.

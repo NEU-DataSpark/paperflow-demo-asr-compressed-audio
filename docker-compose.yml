@@ -5,12 +5,12 @@
 # you edit a file the open page reloads, so no restart is needed. It never writes to the study (the mount is read-only).
 # The port is bound to this machine only (127.0.0.1); set VIEWER_HOST=0.0.0.0 to reach it from the local network.
 # The default port is 8081 so that it can run next to the paperflow-demo viewer on 8080.
-# The image is built from the viewer repository. Once ghcr.io/neu-dataspark/paperflow-viewer is public you can use it instead:
-# replace `build` with `image: ghcr.io/neu-dataspark/paperflow-viewer:edge`.
+# The image is built from the viewer repository. Once ghcr.io/paperflow-org/paperflow-viewer is public you can use it instead:
+# replace `build` with `image: ghcr.io/paperflow-org/paperflow-viewer:edge`.
 services:
   viewer:
     build:
-      context: https://github.com/NEU-DataSpark/paperflow-viewer.git#main
+      context: https://github.com/paperflow-org/paperflow-viewer.git#main
       args:
         PAPERFLOW_REF: main
     image: paperflow-viewer:local

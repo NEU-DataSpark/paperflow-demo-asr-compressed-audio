@@ -1,8 +1,8 @@
 # Paperflow Demo ASR for compressed audio
 
-A demonstration study built with [Paperflow](https://github.com/NEU-DataSpark/paperflow). It asks whether time-compressing audio (playing it back faster with the pitch kept) before automatic speech recognition (ASR) saves enough time to be worth the loss in accuracy.
+A demonstration study built with [Paperflow](https://github.com/paperflow-org/paperflow). It asks whether time-compressing audio (playing it back faster with the pitch kept) before automatic speech recognition (ASR) saves enough time to be worth the loss in accuracy.
 
-The repository root is the root of the study. The study structure follows the Paperflow layout, as in [paperflow-demo](https://github.com/NEU-DataSpark/paperflow-demo).
+The repository root is the root of the study. The study structure follows the Paperflow layout, as in [paperflow-demo](https://github.com/paperflow-org/paperflow-demo).
 
 ## Setup
 
