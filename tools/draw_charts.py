@@ -5,12 +5,12 @@ Run from the study root:
 
     uv run --no-project --with matplotlib==3.10.8 python tools/draw_charts.py
 
-For every product P-001 to P-004 it reads the `charts` declared in products/P-00J/product.json and the cells in
-products/P-00J/data.csv, and writes products/P-00J/<chart-id>.svg. Nothing is computed here: every point, band and
+For every product with an envelope (or the products named on the command line) it reads the `charts` declared in products/P-0JJ/product.json and the cells in
+products/P-0JJ/data.csv, and writes products/P-0JJ/<chart-id>.svg. Nothing is computed here: every point, band and
 reference line is a recorded cell or a value copied from the declaration. The viewer still draws the same
 declarations with Chart.js; these files are the fixed figures a typeset paper uses.
 
-The envelope lists each file as an output with role `chart`; after drawing, run `paperflow seal P-00J` so its hash
+The envelope lists each file as an output with role `chart`; after drawing, run `paperflow seal P-0JJ` so its hash
 is recorded. The SVG files carry no date and a fixed hash salt, so the same cells give the same bytes.
 """
 import csv
@@ -28,7 +28,7 @@ import math  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-PRODUCTS = ["P-001", "P-002", "P-003", "P-004"]
+PRODUCTS = sorted(p.name for p in (ROOT / "products").glob("P-*") if (p / "product.json").exists())
 
 plt.rcParams.update(
     {
@@ -142,21 +142,37 @@ def line(ax, chart, rows, columns):
             ax.fill_between([p[0] for p in points], [p[2] for p in points], [p[3] for p in points], color=colour, alpha=0.14 if len(lines) > 1 else 0.2, linewidth=0, zorder=2)
     ax.set_xticks(sorted({number(r[x]) for r in rows if any(number(r[y["column"]]) is not None for y in chart["y"])}))
     if any(text for text in (ax.get_legend_handles_labels()[1])):
-        ax.legend(frameon=False)
+        # A chart may put its legend in one row above the plot ("legend": "above") when every corner holds data; otherwise Matplotlib picks the emptiest corner.
+        if chart.get("legend") == "above":
+            ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(ax.get_legend_handles_labels()[1]))
+        else:
+            ax.legend(frameon=False)
 
 
 def scatter(ax, chart, rows, columns, key):
     x = chart["x"]["column"]
-    for i, y in enumerate(chart["y"]):
+    sets = [(name, y, part) for name, part in groups(rows, chart) for y in chart["y"]]
+    for i, (name, y, part) in enumerate(sets):
         colour = COLOURS[i % len(COLOURS)]
-        for n, r in enumerate(rows):
+        if name is not None:
+            ax.plot([], [], "o", color=colour, label=name)
+        for n, r in enumerate(part):
             vx, vy = number(r[x]), number(r[y["column"]])
             if vx is None or vy is None:
                 continue
             low, high = number(r.get(y.get("low"), "")), number(r.get(y.get("high"), ""))
             yerr = [[vy - low], [high - vy]] if low is not None and high is not None else None
             ax.errorbar([vx], [vy], yerr=yerr, fmt="o", color=colour, ecolor=colour, elinewidth=1, capsize=2.5, zorder=3)
-            ax.annotate(f"{r[key]}x" if key == "speed" else r[key], (vx, vy), xytext=(4, 3 if n % 2 == 0 else -9), textcoords="offset points", fontsize=7)
+            point = chart.get("point_label", key)
+            # Labels alternate above and below the point, unless the chart fixes one offset (points), centred on it.
+            # The offset may also be a map from "<series>|<label>" to an offset, with "*" for the rest, to move a label off a crowded neighbour.
+            offset = chart.get("label_offset")
+            if isinstance(offset, dict):
+                offset = offset.get(f"{name}|{r[point]}", offset.get("*"))
+            ax.annotate(f"{r[point]}x" if point == "speed" else r[point], (vx, vy), xytext=tuple(offset) if offset else (4, 3 if n % 2 == 0 else -9),
+                        textcoords="offset points", fontsize=7, va="center" if offset else "baseline", ha="right" if offset and offset[0] < 0 else "left")
+    if any(name is not None for name, _, _ in sets):
+        ax.legend(frameon=False)
 
 
 def dumbbell(ax, chart, rows, columns):
@@ -214,13 +230,15 @@ def draw(product, chart, rows, columns, key):
 
 
 def main():
-    for product in PRODUCTS:
+    for product in sys.argv[1:] or PRODUCTS:
         envelope = json.loads((ROOT / "products" / product / "product.json").read_text(encoding="utf-8"))
         with open(ROOT / "products" / product / "data.csv", newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         columns = {c["name"]: c for c in envelope["columns"]}
         for chart in envelope.get("charts", []):
-            print(draw(product, chart, rows, columns, envelope["key"][0]).relative_to(ROOT))
+            # `where` keeps only the rows whose columns hold the given value, or one of a list of values.
+            part = [r for r in rows if all(r[k] in (v if isinstance(v, list) else [v]) for k, v in chart.get("where", {}).items())]
+            print(draw(product, chart, part, columns, envelope["key"][0]).relative_to(ROOT))
 
 
 if __name__ == "__main__":
