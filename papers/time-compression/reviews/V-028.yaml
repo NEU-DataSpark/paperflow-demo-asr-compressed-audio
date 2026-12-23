@@ -1,0 +1,17 @@
+id: V-028
+schema_version: "1.0"
+on: v3
+label: claude-opus-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: Small savings may come from HF pipeline overhead (large other_s, per-token Python), not compression; no optimized runtime was tested or listed as a limit. Narrow the claims to this pipeline.
+concerns:
+  - PS-7
+  - PS-8
+  - asr:P-008
+  - asr:H-001
+disposition: addressed
+response: "The main claim and conclusion are narrowed to the Hugging Face Transformers pipeline, and a new limitation states that no faster runtime was tested and that one could leave compression more time to save."
+responded_by: kun-yu

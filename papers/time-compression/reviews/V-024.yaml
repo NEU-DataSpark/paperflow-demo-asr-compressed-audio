@@ -1,0 +1,15 @@
+id: V-024
+schema_version: "1.0"
+on: v3
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-10 cites P-011's chunked 0-2.5s insertion share without its sequential control or repeated_share, and omits P-010's repeat heuristic; report the control, repeated_share, and heuristic.
+concerns:
+  - PS-10
+  - asr:P-011
+  - asr:P-010
+disposition: addressed
+response: "The join analysis now states the repeat rule and that it gives a lower bound, reports the repeated insertions' share near joins, and gives the sequential control in the same band."
+responded_by: kun-yu

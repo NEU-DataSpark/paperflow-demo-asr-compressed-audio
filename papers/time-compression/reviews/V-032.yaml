@@ -1,0 +1,17 @@
+id: V-032
+schema_version: "1.0"
+on: v3
+label: claude-opus-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: "P-008: chunked b16 makes 63 encoder calls (17.5 s), but ~480 chunks at sequential's 17 ms/window need ~8 s, so each chunk seems to be encoded twice. Explain; it would inflate the chunked saving."
+concerns:
+  - PS-7
+  - PS-10
+  - asr:P-008
+  - asr:H-003
+disposition: addressed
+response: "D-014 recorded every encoder call: the pipeline encodes nearly every chunk twice, and the repeated encoding is nearly a fifth of recognition time at 1.0x. Compression removes part of this repeated work, so it inflates the compression saving of chunked decoding: 25.4% at 2.0x, an estimated 19.5% without the repeat. It also makes chunked decoding slower than needed, so the saving against sequential decoding is understated. The text reports both and states the chunked times as those of the pipeline as configured."
+responded_by: kun-yu

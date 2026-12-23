@@ -5,7 +5,7 @@ sections:
     kind: abstract
     text: text.md#ps-1
     answers: [ asr:H-001, asr:H-002, asr:H-003 ]
-    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-005, asr:P-007 ]
+    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-005, asr:P-006, asr:P-007 ]
   - id: PS-2
     title: Introduction
     kind: introduction
@@ -38,12 +38,12 @@ sections:
     kind: discussion
     text: text.md#ps-7
     answers: [ asr:H-001, asr:H-002, asr:H-003 ]
-    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007, asr:P-008, asr:P-010, asr:S-004, asr:S-005, asr:S-006, asr:S-007 ]
+    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007, asr:P-008, asr:P-010, asr:P-011, asr:P-014, asr:S-004, asr:S-005, asr:S-006, asr:S-007 ]
   - id: PS-8
     title: Limitations
     kind: limitations
     text: text.md#ps-8
-    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-006, asr:P-007, asr:P-008, asr:P-009, asr:P-011 ]
+    uses: [ asr:P-001, asr:P-003, asr:P-004, asr:P-006, asr:P-007, asr:P-008, asr:P-009, asr:P-011, asr:P-012, asr:P-013, asr:P-014 ]
   - id: PS-9
     title: Conclusion
     kind: conclusion

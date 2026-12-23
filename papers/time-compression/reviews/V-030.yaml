@@ -1,0 +1,16 @@
+id: V-030
+schema_version: "1.0"
+on: v3
+label: claude-opus-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: "V-015 not fixed: PS-4 still says S-004 reports 'time and cost' savings and 'This study tested the claim'; say R-1 tests local processing time only, as PS-1 and PS-2 now do."
+concerns:
+  - PS-4
+  - asr:R-1
+  - asr:S-004
+disposition: addressed
+response: "R-1 now says the study tests the rest of the claim, accuracy and local processing time, not the price of a hosted service."
+responded_by: kun-yu

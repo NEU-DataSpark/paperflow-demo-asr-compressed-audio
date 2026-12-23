@@ -1,0 +1,16 @@
+id: V-037
+schema_version: "1.0"
+on: v3
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: The description of version 2 as requiring interval-based decisions overlooks the unchanged point-estimate timing tests of H-001 and H-003.
+concerns:
+  - PS-3
+  - asr:H-001
+  - asr:H-003
+disposition: addressed
+response: "The method now says that interval-based decisions apply to the accuracy tests and the time test of H-002, while the time tests of H-001 and H-003 rest on one run and compare point estimates in both rule versions."
+responded_by: kun-yu

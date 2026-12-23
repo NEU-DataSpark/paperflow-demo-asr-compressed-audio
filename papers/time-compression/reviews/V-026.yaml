@@ -1,0 +1,16 @@
+id: V-026
+schema_version: "1.0"
+on: v3
+label: claude-opus-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: "V-012 not fixed: the main claim and PS-9's first sentence still say compression did not reach H-003's 30%, while R-4 calls it undecided; say 'not shown to reach' for chunked decoding."
+concerns:
+  - PS-9
+  - asr:H-003
+  - asr:P-007
+disposition: addressed
+response: "The main claim, abstract and conclusion now say the chunked saving was not shown to reach the 30% threshold, matching the exploratory interval."
+responded_by: kun-yu

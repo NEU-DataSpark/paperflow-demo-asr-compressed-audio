@@ -39,3 +39,7 @@ items:
   - {ref: asr:D-009, role: method, note: "Decoding variation checks, added after the verdicts"}
   - {ref: asr:D-010, role: method, note: "Longer parallel-segment timing job, added after the verdicts"}
   - {ref: asr:round-bootstrap, role: method}
+  - {ref: asr:D-011, role: method, note: "Profiler check without GPU synchronization, added after the verdicts"}
+  - {ref: asr:D-014, role: method, note: "Encoder calls and rows, added after the verdicts"}
+  - {ref: asr:D-013, role: method, note: "Parallel-segment timing with a node load record, added after the verdicts"}
+  - {ref: asr:D-012, role: method, note: "Temperature fallback counted and timed against greedy decoding, added after the verdicts"}

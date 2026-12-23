@@ -1,0 +1,17 @@
+id: V-034
+schema_version: "1.0"
+on: v3
+label: claude-opus-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: PS-9 says sequential decoding costs accuracy 'from 1.5x on', but at 1.25x WER rises 0.48 points (CI 0.31–0.65) in every recording, for ~3% time saved. Say 'beyond the tolerance' as PS-2 does.
+concerns:
+  - PS-9
+  - asr:P-005
+  - asr:P-001
+  - asr:H-001
+disposition: addressed
+response: "The conclusion now says the WER rises from 1.25x and beyond the tolerance from 1.5x on."
+responded_by: kun-yu

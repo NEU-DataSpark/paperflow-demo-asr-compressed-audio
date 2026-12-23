@@ -1,0 +1,158 @@
+schema_version: "1.0"
+version: v4
+from: v3
+items:
+  - id: A-1
+    comments:
+      - V-021
+      - V-031
+      - V-026
+    reason: The abstract and conclusion still left H-003 open on time and gave the
+      chunked WER only at 1.0x. State the 2.0x chunked WER, that no chunked
+      factor passes both tests, and that the chunked saving was not shown to
+      reach the threshold.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+      - PS-9
+      - asr:R-3
+  - id: A-2
+    comments:
+      - V-027
+      - V-035
+      - V-022
+    reason: Two jobs on two nodes disagreed on the saving of parallel segments, and
+      the explanation offered for it was untested. Time the step again on
+      another node with a record of node load, list the wall times of every job,
+      and call the time result of H-002 node-dependent everywhere it is
+      summarized.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-013
+      - asr:P-006
+      - asr:R-2
+      - asr:R-4
+      - PS-1
+      - PS-2
+      - PS-8
+      - PS-9
+  - id: A-3
+    comments:
+      - V-028
+      - V-033
+    reason: The claims read as general to local Whisper while only the eager
+      Transformers pipeline was tested. Narrow them to this pipeline and add a
+      limitation on faster runtimes.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+      - PS-2
+      - PS-7
+      - PS-8
+      - PS-9
+  - id: A-4
+    comments:
+      - V-029
+      - V-030
+      - V-034
+    reason: Some wording still overstated what was tested or decided. Tie the
+      accuracy claims to the tolerance, limit R-1 to local processing time, and
+      drop the general cost sentence from R-3.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:R-1
+      - asr:R-3
+      - PS-9
+  - id: A-5
+    comments:
+      - V-036
+      - V-037
+    reason: The method overstated what the interval-based rule version covers and
+      what relative WER cancels. Say which tests compare point estimates, and
+      replace the cancellation claim with a limitation.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-3
+      - PS-8
+  - id: A-6
+    comments:
+      - V-038
+    reason: The 200-word bootstrap block was not checked against longer blocks.
+      Recompute the WER intervals with longer blocks and report where a reading
+      changes.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-012
+      - asr:R-4
+      - PS-3
+      - PS-8
+  - id: A-7
+    comments:
+      - V-039
+    reason: The offset check compared WER spread with the whole loss, not with the
+      tolerance. Report the relative rise at each offset against the same offset
+      without compression.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:P-009
+      - asr:R-4
+  - id: A-8
+    comments:
+      - V-024
+    reason: The join analysis lacked its repeat rule, the share of repeated
+      insertions near joins and a sequential control. Add them.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:R-4
+      - PS-7
+  - id: A-9
+    comments:
+      - V-023
+      - V-032
+    reason: Hook-based timing synchronizes the GPU on every call, and chunked
+      decoding made more encoder calls than its chunks need. Time the runs
+      without synchronization and record every encoder call, then report both.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-011
+      - asr:D-014
+      - asr:P-013
+      - asr:P-014
+      - asr:R-4
+      - PS-3
+      - PS-7
+      - PS-8
+  - id: A-10
+    comments:
+      - V-025
+    reason: The fallback check gave no thresholds, trigger rate or time cost, and
+      left out the 1.5x result. Count every window decode with and without the
+      fallback in one job, and report the thresholds, triggers, time cost and
+      the 1.5x WER.
+    visibility: public
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:D-012
+      - asr:P-015
+      - asr:R-4
+      - PS-3
+      - PS-8

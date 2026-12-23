@@ -1,0 +1,17 @@
+id: V-033
+schema_version: "1.0"
+on: v3
+label: claude-opus-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: "'Decoding method first' rests on Transformers' eager loop: decoder and overhead take 95% of sequential recognition (P-008). A faster runtime could raise compression's saving; scope it."
+concerns:
+  - PS-9
+  - PS-7
+  - PS-8
+  - asr:P-008
+disposition: addressed
+response: "The conclusion that the decoding method matters more is limited to this pipeline, and the runtime limitation says that a faster decoder could raise the share compression can save."
+responded_by: kun-yu

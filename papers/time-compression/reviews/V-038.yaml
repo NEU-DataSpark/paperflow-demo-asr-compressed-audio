@@ -1,0 +1,15 @@
+id: V-038
+schema_version: "1.0"
+on: v3
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: The 200-word bootstrap block length lacks justification. Correlated recognition errors may span longer passages. Check whether the verdicts survive longer blocks.
+concerns:
+  - PS-3
+  - asr:bootstrap-interval
+disposition: addressed
+response: "The WER intervals were recomputed with blocks of 400, 800 and 1600 words (P-012). The accuracy tests of H-001 and H-002 read the same. For H-003 at 2.0x the interval crosses the tolerance with longer blocks, so that accuracy reading decides nothing there; the text reports it. The verdict, decided under the frozen 200-word rule, stays, and its time test fails at that factor whatever the block length."
+responded_by: kun-yu

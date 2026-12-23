@@ -1,0 +1,16 @@
+id: V-023
+schema_version: "1.0"
+on: v3
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-10/PS-8 call hook-profiled times proportions, but per-call GPU sync penalizes per-token decoder calls far more than encoder calls; compare P-008 asr_s to P-007 and note the ratio bias.
+concerns:
+  - PS-10
+  - PS-8
+  - asr:P-008
+  - asr:P-007
+disposition: addressed
+response: "A new job (D-011) timed the same settings without hooks, with CUDA events and with the synchronized profiler. The synchronized profiler slowed sequential decoding by under a tenth and chunked decoding by about one percent, and shifted the sequential decoder share by about three points. The text reports this and now calls the profiled shares a slight understatement of the decoder."
+responded_by: kun-yu

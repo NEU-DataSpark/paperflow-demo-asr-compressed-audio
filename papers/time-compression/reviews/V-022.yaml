@@ -1,0 +1,16 @@
+id: V-022
+schema_version: "1.0"
+on: v3
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-10 says D-010's 1-process ffmpeg ran much slower to explain its >40% saving, but P-006 lacks wall times and no load check rules out contention; add prep_wall_s and qualify H-002.
+concerns:
+  - PS-10
+  - asr:P-006
+  - asr:D-010
+  - asr:H-002
+disposition: addressed
+response: "P-006 now lists the one-process and split wall times of every job. Two more jobs on two other nodes of the same type (D-013) recorded the node load; both saved more than 40%, one only just. On one of them the one-process time was close to D-005's, so the earlier explanation of a slow single process was wrong and is withdrawn. The text now says the D-005 parallel runs were the slow case and that the time half of H-002 depends on the node and its load."
+responded_by: kun-yu

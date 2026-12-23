@@ -1,0 +1,16 @@
+id: V-027
+schema_version: "1.0"
+on: v3
+label: claude-opus-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: PS-2 says time saved stays below the thresholds 'in every setting' and the main claim covers parallel splitting, yet D-010 saved wholly above 40%; call H-002's time result node-dependent.
+concerns:
+  - PS-2
+  - asr:H-002
+  - asr:P-006
+disposition: addressed
+response: "The introduction now limits 'every setting' to the runs the rules judged and says that later jobs on other nodes saved more than 40% with parallel segments, so that time result depends on the node."
+responded_by: kun-yu

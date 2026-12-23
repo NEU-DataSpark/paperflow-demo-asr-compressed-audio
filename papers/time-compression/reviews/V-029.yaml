@@ -1,0 +1,15 @@
+id: V-029
+schema_version: "1.0"
+on: v3
+label: claude-opus-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: "V-014 not fixed: PS-6 still ends 'compressing beyond a small factor costs more accuracy than the time it saves', the general claim said to be dropped; delete it or tie it to the thresholds."
+concerns:
+  - PS-6
+  - asr:R-3
+disposition: addressed
+response: "The general sentence is gone; R-3 now says that no chunked factor passes both its time and its accuracy test."
+responded_by: kun-yu

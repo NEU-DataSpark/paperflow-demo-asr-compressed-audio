@@ -1,0 +1,16 @@
+id: V-039
+schema_version: "1.0"
+on: v3
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: The offset analysis compares WER variation with the full accuracy loss. To establish robustness of H-001, compare relative WER changes across paired offsets against the 10% threshold.
+concerns:
+  - PS-10
+  - asr:P-009
+  - asr:H-001
+disposition: addressed
+response: "P-009 now gives the relative WER rise at each offset against the same offset without compression; at 1.25x it stays below 10% and at 1.5x above it at every offset, and the text says so."
+responded_by: kun-yu

@@ -1,0 +1,15 @@
+id: V-025
+schema_version: "1.0"
+on: v3
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-10 skips D-009's 1.5x fallback WER, omits its thresholds (ratio 1.35, logprob -1.0), trigger rate and time cost, and overstates 10-40 ms shifts as moving all 30 s windows; add them.
+concerns:
+  - PS-10
+  - asr:D-009
+  - asr:P-009
+disposition: addressed
+response: "R-4 now gives the 1.5x fallback WER and the two thresholds (compression ratio 1.35, log-probability -1.0). A new job (D-012) decoded every setting with and without the fallback and counted every window decode: up to 2.0x no window failed a threshold, so the fallback never fired; at 3.0x five of 111 windows did. The fallback still cost 8-12% more recognition time in the same job, and R-4 reports this. The offset sentence now says that an offset moves the first window, and with it where the later windows fall, rather than shifting every window by the offset."
+responded_by: kun-yu

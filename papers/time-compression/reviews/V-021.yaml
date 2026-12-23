@@ -1,0 +1,15 @@
+id: V-021
+schema_version: "1.0"
+on: v3
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: "V-010 not fixed: PS-1 adds chunked 1.0x WER but still omits the 2.0x chunked WER rise and that chunked WER exceeds sequential at every factor; add the 2.0x WER there."
+concerns:
+  - PS-1
+  - asr:P-004
+  - asr:P-007
+disposition: addressed
+response: "The abstract now gives the chunked WER at 2.0x and its relative rise with its interval, and states that chunked decoding has the higher WER at every factor in the matched rounds."
+responded_by: kun-yu

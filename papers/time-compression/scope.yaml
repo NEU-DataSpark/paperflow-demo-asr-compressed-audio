@@ -1,5 +1,5 @@
 schema_version: "1.0"
-main_claim: For a local Whisper model, time-compressing audio before recognition does not reach the processing-time savings its hypotheses required, with sequential or chunked batched decoding or with parallel splitting, and with sequential decoding it costs accuracy from 1.5x on; the decoding method matters more for local processing time than the speed of the audio.
+main_claim: "For whisper-large-v3-turbo in the Hugging Face Transformers pipeline, time-compressing audio before recognition is not shown to reach the processing-time savings its hypotheses required with sequential or chunked batched decoding, and parallel splitting of the compression step missed its threshold on one node but not on another; with sequential decoding compression raises the WER from 1.25x and beyond the tolerance from 1.5x on, and no chunked factor passes both its time and accuracy tests; in this pipeline the decoding method matters more for local processing time than the speed of the audio."
 selected:
   - {ref: asr:H-001, role: result}
   - {ref: asr:H-002, role: result}

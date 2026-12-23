@@ -1,0 +1,17 @@
+id: V-035
+schema_version: "1.0"
+on: v3
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: The claim that savings miss thresholds in every setting contradicts D-010's above-threshold result. Reflect this conflicting evidence in the abstract and conclusion.
+concerns:
+  - PS-1
+  - PS-2
+  - PS-9
+  - asr:P-006
+disposition: addressed
+response: "The abstract, introduction and conclusion now report that later jobs on other nodes saved more than 40% with parallel segments and that this time result depends on the node."
+responded_by: kun-yu

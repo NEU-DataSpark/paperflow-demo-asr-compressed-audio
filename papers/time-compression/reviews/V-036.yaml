@@ -1,0 +1,15 @@
+id: V-036
+schema_version: "1.0"
+on: v3
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: Relative WER does not necessarily cancel errors caused by nonverbatim references. Support the claimed cancellation with a verbatim subsample or remove it.
+concerns:
+  - PS-8
+  - asr:P-001
+disposition: addressed
+response: "No verbatim subsample is available, so the claim that relative WER cancels most of the reference effect is removed; the limitation now says how far it cancels is unknown and points to the absolute changes."
+responded_by: kun-yu

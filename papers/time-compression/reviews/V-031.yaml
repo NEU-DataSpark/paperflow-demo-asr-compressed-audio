@@ -1,0 +1,17 @@
+id: V-031
+schema_version: "1.0"
+on: v3
+label: claude-opus-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: "PS-1/PS-9 call H-003 open on time, but at 2.0x chunked WER rises 30% relative (CI 11.5–53.6%), past its 10% tolerance, and 1.5x saves 13%: no chunked factor meets both. Say so."
+concerns:
+  - PS-1
+  - PS-9
+  - asr:H-003
+  - asr:P-004
+disposition: addressed
+response: "The abstract and conclusion now say that no chunked factor passes both tests: where WER stays within the tolerance the time saved is far below 30%."
+responded_by: kun-yu
