@@ -1,0 +1,14 @@
+id: V-015
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: H-003 is refuted on one unreplicated timing (25.2% vs 30%), the same noise problem the rules were revised to avoid for WER; repeat the timings or report the time test as undecided.
+concerns:
+  - PS-6
+  - asr:H-003
+  - asr:P-004
+disposition: pending

@@ -1,0 +1,7 @@
+name: asr-time-compression-paper
+title: "Time-compressing audio before Whisper: little time saved for the accuracy it costs"
+schema_version: "1.0"
+language: en
+venue: Draft, no venue yet
+studies:
+  asr: ../..

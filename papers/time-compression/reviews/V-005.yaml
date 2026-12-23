@@ -1,0 +1,13 @@
+id: V-005
+schema_version: "1.0"
+on: v2
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: Insertion counts alone cannot establish that chunk joins explain the WER improvement under mild compression. Report errors located near chunk boundaries.
+concerns:
+  - PS-6
+  - asr:P-004
+disposition: pending

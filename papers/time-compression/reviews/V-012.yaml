@@ -1,0 +1,16 @@
+id: V-012
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: Decoding ran without temperature fallback (the P-002 baseline had it); repetition loops on fast audio may inflate WER. Report insertions/n_hyp_words by speed or rerun with the standard fallback.
+concerns:
+  - PS-3
+  - PS-4
+  - asr:D-001
+  - asr:H-001
+  - asr:P-002
+disposition: pending

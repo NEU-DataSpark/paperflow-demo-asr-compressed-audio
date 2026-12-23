@@ -1,0 +1,15 @@
+id: V-019
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: Speech rate likely sets the usable factor, and oral argument is fast (30,369 words in ~2.65 h); report post-compression words/min and S/D/I per factor to test for deletions in overfull 30-s windows.
+concerns:
+  - PS-4
+  - PS-8
+  - asr:P-001
+  - asr:D-002
+disposition: pending

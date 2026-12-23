@@ -1,0 +1,14 @@
+id: V-003
+schema_version: "1.0"
+on: v2
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: H-002's upper confidence bound narrowly misses 40%. Test whether resampling whole experimental rounds instead of independent configurations changes the verdict.
+concerns:
+  - PS-5
+  - asr:H-002
+  - asr:bootstrap-interval
+disposition: pending

@@ -1,0 +1,14 @@
+id: V-002
+schema_version: "1.0"
+on: v2
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: Sequential and batched decoding ran on different nodes with different GPU drivers. Qualify the comparison or benchmark both methods under matched conditions.
+concerns:
+  - PS-7
+  - asr:D-001
+  - asr:D-007
+disposition: pending

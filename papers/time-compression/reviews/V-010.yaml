@@ -1,0 +1,12 @@
+id: V-010
+schema_version: "1.0"
+on: v2
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: The abstract highlights chunked decoding's speed gain without noting its worse baseline WER (8.1% vs 5.2% sequential) or 2.0x chunked WER rise, skewing the trade-off; report both in PS-1.
+concerns:
+  - PS-1
+  - asr:P-004
+disposition: pending

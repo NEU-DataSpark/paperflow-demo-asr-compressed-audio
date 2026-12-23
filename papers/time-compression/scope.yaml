@@ -1,0 +1,7 @@
+schema_version: "1.0"
+main_claim: Time-compressing audio before Whisper ASR saves too little end-to-end time to justify its accuracy loss, and neither parallel splitting nor chunked batched decoding changes that.
+selected:
+  - {ref: asr:H-001, role: result}
+  - {ref: asr:H-002, role: result}
+  - {ref: asr:H-003, role: result}
+excluded: []

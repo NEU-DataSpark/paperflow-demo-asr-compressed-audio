@@ -1,0 +1,15 @@
+id: V-014
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: Abstract/intro claim to test the tip, but the tip is about per-minute hosted billing; the study measures local wall time and concedes billing does fall. Reframe as a test of local processing.
+concerns:
+  - PS-1
+  - PS-2
+  - PS-7
+  - asr:S-004
+disposition: pending

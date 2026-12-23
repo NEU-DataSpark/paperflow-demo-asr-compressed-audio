@@ -1,0 +1,16 @@
+id: V-008
+schema_version: "1.0"
+on: v2
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: H-002's 95% prep_saved interval bootstraps medians of n=5 reps independently (39.7% vs 40% cutoff); pair by shuffled rep block, add reps, and fix Q-003's 'alternating order' vs D-005.
+concerns:
+  - PS-3
+  - PS-5
+  - asr:H-002
+  - asr:bootstrap-interval
+  - asr:D-005
+  - asr:Q-003
+disposition: pending

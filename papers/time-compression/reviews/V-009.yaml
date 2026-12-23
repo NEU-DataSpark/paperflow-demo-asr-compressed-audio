@@ -1,0 +1,15 @@
+id: V-009
+schema_version: "1.0"
+on: v2
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-5/PS-9 argue parallel ffmpeg barely moves total time using only sequential P-001; report P-004's prep_s and asr_s for chunked decoding, where total_s is shorter, before generalizing.
+concerns:
+  - PS-5
+  - PS-6
+  - PS-7
+  - PS-9
+  - asr:P-004
+disposition: pending

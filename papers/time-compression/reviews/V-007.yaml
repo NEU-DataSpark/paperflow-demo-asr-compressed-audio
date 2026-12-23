@@ -1,0 +1,14 @@
+id: V-007
+schema_version: "1.0"
+on: v2
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: PS-6/PS-7 blame chunk-join repetitions for chunked decoding's higher WER without boundary analysis or insertion counts (1,101 vs 306); add evidence or hedge.
+concerns:
+  - PS-6
+  - PS-7
+  - asr:D-007
+  - asr:P-004
+disposition: pending

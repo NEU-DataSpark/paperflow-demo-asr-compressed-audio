@@ -6,3 +6,18 @@ schema_version: "1.0"
 name: asr-time-compression
 members:
   - {id: kun-yu, name: Kun Yu, role: driver, from: 2026-12-21}
+# AI reviewers battle-test the papers before real reviewers do. Each is a profile: the agent program, its model and
+# reasoning effort, and a role (persona) or a brief. One is only run when it is named:
+#   paperflow paper ai-review run papers/time-compression --reviewer codex-referee --reviewer agy-referee
+# Each reviews alone and sees only its own earlier comments. The same program may play several reviewers.
+ai_reviewers:
+  - {id: codex-referee, name: Codex as the venue's referee, agent: codex, model: gpt-6.2-sol, effort: high, persona: referee}
+  - {id: agy-referee, name: Gemini as the venue's referee, agent: antigravity, model: gemini-helium-high, persona: referee}
+  - {id: claude-sonnet-high, name: Claude Sonnet as a hostile referee, agent: claude, model: sonnet, effort: high, persona: skeptic}
+  - id: claude-sonnet-max
+    name: Claude Sonnet as an engineer who runs Whisper in production
+    agent: claude
+    model: sonnet
+    effort: max
+    persona: referee
+    brief: You run speech recognition for a living. Judge whether the advice the paper gives would hold on your own pipeline, and what you would need to know before acting on it.

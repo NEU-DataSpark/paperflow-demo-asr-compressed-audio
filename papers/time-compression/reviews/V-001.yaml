@@ -1,0 +1,14 @@
+id: V-001
+schema_version: "1.0"
+on: v2
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: A 25.2% time saving under batched decoding may be practically valuable. Justify the thresholds and distinguish hypothesis refutation from an unfavorable practical trade-off.
+concerns:
+  - PS-6
+  - PS-9
+  - asr:H-003
+disposition: pending

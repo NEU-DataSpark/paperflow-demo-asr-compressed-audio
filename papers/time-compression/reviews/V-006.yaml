@@ -1,0 +1,17 @@
+id: V-006
+schema_version: "1.0"
+on: v2
+label: agy-referee
+reviewer: ai
+agent: antigravity
+model: gemini-helium-high
+gist: Sequential (job 12780341, d4051, driver 570.86.15) and chunked (job 12781361, d4050, driver 595.58.03) ran on different nodes/drivers; disclose this in PS-3/PS-6/PS-8 or rerun in one job.
+concerns:
+  - PS-3
+  - PS-6
+  - PS-7
+  - PS-8
+  - asr:D-001
+  - asr:D-007
+  - asr:P-004
+disposition: pending

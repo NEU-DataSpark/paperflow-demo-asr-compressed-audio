@@ -1,0 +1,15 @@
+id: V-013
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-high
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: high
+gist: "'Token generation dominates' is asserted, not measured, and may be HF-pipeline overhead (batch 1); report the encoder/decoder time split, or scope the title from 'Whisper' to this pipeline."
+concerns:
+  - PS-4
+  - PS-7
+  - asr:D-003
+  - asr:H-001
+disposition: pending

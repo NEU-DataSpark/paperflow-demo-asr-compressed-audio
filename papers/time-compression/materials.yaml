@@ -1,0 +1,36 @@
+schema_version: "1.0"
+items:
+  - {ref: asr:H-001, role: claim, note: "Sequential decoding: accuracy and total time"}
+  - {ref: asr:H-002, role: claim, note: "Parallel segments for the time-compression step"}
+  - {ref: asr:H-003, role: claim, note: "Chunked batched decoding"}
+  - {ref: asr:R-1, role: evidence, note: "Taken as the first results section"}
+  - {ref: asr:R-2, role: evidence, note: "Taken as the second results section"}
+  - {ref: asr:R-3, role: evidence, note: "Taken as the third results section"}
+  - {ref: asr:P-001, role: evidence}
+  - {ref: asr:P-003, role: evidence}
+  - {ref: asr:P-004, role: evidence}
+  - {ref: asr:P-002, role: method, note: "Baseline check of the 1.0x WER against another project"}
+  - {ref: asr:Q-001, role: evidence}
+  - {ref: asr:Q-002, role: evidence}
+  - {ref: asr:Q-003, role: evidence}
+  - {ref: asr:Q-004, role: evidence}
+  - {ref: asr:Q-005, role: evidence}
+  - {ref: asr:D-001, role: method}
+  - {ref: asr:D-002, role: method}
+  - {ref: asr:D-003, role: method}
+  - {ref: asr:D-004, role: method}
+  - {ref: asr:D-005, role: method}
+  - {ref: asr:D-006, role: method}
+  - {ref: asr:D-007, role: method}
+  - {ref: asr:bootstrap-interval, role: method}
+  - {ref: asr:S-001, role: method, note: "Whisper and its English text normalizer"}
+  - {ref: asr:S-002, role: method, note: "The model"}
+  - {ref: asr:S-009, role: method, note: "ffmpeg atempo"}
+  - {ref: asr:S-010, role: method, note: "Recording"}
+  - {ref: asr:S-011, role: method, note: "Recording"}
+  - {ref: asr:S-012, role: method, note: "Recording"}
+  - {ref: asr:S-004, role: background, note: "The practitioner tip the paper tests"}
+  - {ref: asr:S-005, role: background, note: "Informal benchmark scored against the 1.0x transcript"}
+  - {ref: asr:S-006, role: background}
+  - {ref: asr:S-007, role: background}
+  - {ref: asr:S-008, role: background}

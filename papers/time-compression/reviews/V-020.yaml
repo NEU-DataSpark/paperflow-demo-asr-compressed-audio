@@ -1,0 +1,16 @@
+id: V-020
+schema_version: "1.0"
+on: v2
+label: claude-sonnet-max
+reviewer: ai
+agent: claude
+model: claude-opus-5-5
+effort: max
+gist: WER intervals ignore variation between decodes, yet the 10% tolerance is only ~0.5 points at a 5.2% baseline; report how far the two decodes of one-process 2.0x audio differ (P-001, P-003).
+concerns:
+  - PS-3
+  - PS-8
+  - asr:bootstrap-interval
+  - asr:P-001
+  - asr:P-003
+disposition: pending

@@ -1,0 +1,13 @@
+id: V-004
+schema_version: "1.0"
+on: v2
+label: codex-referee
+reviewer: ai
+agent: codex
+model: gpt-6.2-sol
+effort: high
+gist: Recognition timing combines encoder and decoder work. The claimed token-generation bottleneck needs component-level timings and generated token counts.
+concerns:
+  - PS-4
+  - PS-7
+disposition: pending
