@@ -20,14 +20,22 @@ preparation, the decoding settings and the D-008 profiler are the same code.
                  D-009 (temperatures 0.0 to 1.0 in steps of 0.2, compression_ratio_threshold 1.35,
                  logprob_threshold -1.0) at 1.0x, 1.5x, 2.0x and 3.0x, counting how many 30 s windows were decoded,
                  how many failed a threshold and were decoded again, at which temperature, and which threshold
-                 they failed.
+                 they failed. Each setting is also decoded once without the fallback (greedy, as D-008), in one order
+                 shuffled with seed 20261223, so the time the fallback costs is measured in the same job.
+
+--mode encrows   (D-014) the events pass of --mode trace only, for sequential and chunked batch-16 decoding at 1.0x
+                 and 2.0x, recording every encoder call: the rows (audio windows) it received, their length in
+                 feature frames, and its CUDA-event time. In D-011 the row count was read from the hook's positional
+                 arguments and came out as 0, because the model passes input_features as a keyword; the hook now
+                 reads the keyword.
 
 Outputs (written as each run finishes; a rerun skips finished runs):
   trace:    <out>/trace.csv, <out>/callers.csv, <out>/hyp/<run id>.txt, <out>/env-<job id>.json
+  encrows:  <out>/trace.csv, <out>/enc_calls.csv, <out>/hyp/<run id>.txt, <out>/env-<job id>.json
   fallback: <out>/fallback.csv, <out>/windows.csv, <out>/hyp/<run id>.txt, <out>/env-<job id>.json
 
 Usage:
-  python asr_diag.py --mode trace|fallback --audio-dir DIR --tmp-dir DIR --out-dir DIR --model-dir SNAP [--revision SHA]
+  python asr_diag.py --mode trace|encrows|fallback --audio-dir DIR --tmp-dir DIR --out-dir DIR --model-dir SNAP [--revision SHA]
 """
 from __future__ import annotations
 
@@ -45,7 +53,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from asr_revision import Profiler, call_kwargs, software
+from asr_revision import FALLBACK, Profiler, call_kwargs, software
 from run_asr import RECORDINGS, SR, cpu_info, duration, gpu_info, now, run, scheduler, sha256, tempo_filter
 
 TRACE_SPEEDS = ["1.0", "1.25", "1.5", "2.0"]
@@ -58,7 +66,9 @@ TRACE_FIELDS = ["run_order", "run_id", "pass", "method", "docket", "speed", "com
                 "asr_s", "encoder_calls", "encoder_rows", "encoder_s", "decoder_calls", "decoder_rows", "decoder_s",
                 "other_s", "n_hyp_words", "started_utc", "finished_utc"]
 CALLER_FIELDS = ["run_id", "caller", "calls", "rows"]
-FALLBACK_FIELDS = ["run_order", "run_id", "docket", "speed", "comp_duration_s", "asr_s", "windows",
+ENC_CALL_FIELDS = ["run_id", "call", "rows", "frames", "encoder_ms"]
+ENCROWS_SPEEDS = ["1.0", "2.0"]
+FALLBACK_FIELDS = ["run_order", "run_id", "variant", "docket", "speed", "comp_duration_s", "asr_s", "windows",
                    "windows_failed_at_0", "decodes", "final_temp_0", "final_temp_above_0", "failed_ratio",
                    "failed_logprob", "failed_both", "still_failing_at_1.0", "n_hyp_words", "started_utc",
                    "finished_utc"]
@@ -83,7 +93,8 @@ class EventTracer:
         self.torch, self.on = torch, False
         self.reset()
         enc = model.get_encoder()
-        self.handles = [enc.register_forward_pre_hook(self._enc_pre), enc.register_forward_hook(self._enc_post),
+        self.handles = [enc.register_forward_pre_hook(self._enc_pre, with_kwargs=True),
+                        enc.register_forward_hook(self._enc_post),
                         model.register_forward_pre_hook(self._top_pre, with_kwargs=True),
                         model.register_forward_hook(self._top_post)]
 
@@ -92,6 +103,7 @@ class EventTracer:
         self.enc_calls = self.enc_rows = self.top_calls = self.rows = 0
         self.callers = collections.Counter()
         self.caller_rows = collections.Counter()
+        self.call_shapes = []  # (rows, frames) of every encoder call
         self._enc_ev = self._top_ev = None
         self._in_top = False
         self.enc_in_top = []
@@ -101,10 +113,11 @@ class EventTracer:
         ev.record()
         return ev
 
-    def _enc_pre(self, mod, args):
+    def _enc_pre(self, mod, args, kwargs):
         if self.on:
-            x = args[0] if args else None
+            x = kwargs.get("input_features", args[0] if args else None)
             n = int(x.shape[0]) if x is not None else 0
+            self.call_shapes.append((n, int(x.shape[-1]) if x is not None else 0))
             c = caller_chain(traceback.extract_stack()[:-1])
             self.callers[c] += 1
             self.caller_rows[c] += n
@@ -141,11 +154,17 @@ class EventTracer:
         self.torch.cuda.synchronize()
         span = lambda pairs: sum(a.elapsed_time(b) for a, b in pairs) / 1000.0
         enc = span(self.enc)
+        self.call_ms = [a.elapsed_time(b) for a, b in self.enc]
         return enc, span(self.top) - span(self.enc_in_top)
 
 
 class FallbackCounter:
-    """Wraps the model's _need_fallback to record every decode of a window, its outcome and which threshold failed."""
+    """Wraps the model's _need_fallback to record every decode of a window, its outcome and which threshold failed.
+
+    ratio_failed and logprob_failed compare with the fallback thresholds (asr_revision.FALLBACK) in both variants, so the
+    greedy runs show which windows would have been decoded again. In the greedy runs the model's own thresholds are
+    None, and avg_logprob is NaN when the scores are not returned (logprob_failed is then False).
+    """
 
     def __init__(self, model) -> None:
         self.model, self.orig = model, model._need_fallback
@@ -166,15 +185,15 @@ class FallbackCounter:
             lp = float("nan")
         self.records.append({"temperature": float(temperature or 0.0), "needs_fallback": bool(needs),
                              "compression_ratio": round(ratio, 4), "avg_logprob": round(lp, 4),
-                             "ratio_failed": ratio > generation_config.compression_ratio_threshold,
-                             "logprob_failed": lp < generation_config.logprob_threshold,
+                             "ratio_failed": ratio > FALLBACK["compression_ratio_threshold"],
+                             "logprob_failed": lp < FALLBACK["logprob_threshold"],
                              "n_tokens": len(seek_sequence)})
         return needs, skip
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["trace", "fallback"], required=True)
+    ap.add_argument("--mode", choices=["trace", "encrows", "fallback"], required=True)
     ap.add_argument("--audio-dir", type=Path, required=True)
     ap.add_argument("--tmp-dir", type=Path, required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
@@ -190,8 +209,14 @@ def main() -> None:
         work = [(f"{p}_{m}_{d}_{s}", p, m, d, s) for d in recordings for s in TRACE_SPEEDS for m in TRACE_METHODS
                 for p in PASSES]
         random.Random(SEED).shuffle(work)
+    elif args.mode == "encrows":
+        work = [(f"events_{m}_{d}_{s}", "events", m, d, s) for d in recordings for s in ENCROWS_SPEEDS
+                for m in TRACE_METHODS]
+        random.Random(SEED).shuffle(work)
     else:
-        work = [(f"fbc_{d}_{s}", "fallback", "seq", d, s) for d in recordings for s in FALLBACK_SPEEDS]
+        work = [(f"{'fbc' if v == 'fallback' else 'def'}_{d}_{s}", v, "seq", d, s) for d in recordings
+                for s in FALLBACK_SPEEDS for v in ("fallback", "default")]
+        random.Random(SEED).shuffle(work)
 
     audio = {d: {"file": f"{d}.mp3", "sha256": sha256(args.audio_dir / f"{d}.mp3"),
                  "duration_s": duration(args.audio_dir / f"{d}.mp3")} for d in recordings}
@@ -232,6 +257,7 @@ def main() -> None:
 
     fe.__class__.__call__ = counting_call
 
+    traced = args.mode in ("trace", "encrows")
     variant = "fallback" if args.mode == "fallback" else "default"
     methods = sorted({w[2] for w in work})
     t0 = time.perf_counter()
@@ -240,16 +266,18 @@ def main() -> None:
          "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(clip)])
     warm, _ = sf.read(clip, dtype="float32")
     clip.unlink()
+    variants = [variant] if traced else ["fallback", "default"]
     for m in methods:
-        asr({"raw": np.zeros(SR * 30, dtype=np.float32), "sampling_rate": SR}, **call_kwargs(m, variant))
-        asr({"raw": warm, "sampling_rate": SR}, **call_kwargs(m, variant))
+        for v in variants:
+            asr({"raw": np.zeros(SR * 30, dtype=np.float32), "sampling_rate": SR}, **call_kwargs(m, v))
+            asr({"raw": warm, "sampling_rate": SR}, **call_kwargs(m, v))
     torch.cuda.synchronize()
     warmup_s = time.perf_counter() - t0
 
-    main_path = args.out_dir / ("trace.csv" if args.mode == "trace" else "fallback.csv")
-    side_path = args.out_dir / ("callers.csv" if args.mode == "trace" else "windows.csv")
-    fields = TRACE_FIELDS if args.mode == "trace" else FALLBACK_FIELDS
-    side_fields = CALLER_FIELDS if args.mode == "trace" else WINDOW_FIELDS
+    main_path = args.out_dir / ("trace.csv" if traced else "fallback.csv")
+    side_path = args.out_dir / {"trace": "callers.csv", "encrows": "enc_calls.csv", "fallback": "windows.csv"}[args.mode]
+    fields = TRACE_FIELDS if traced else FALLBACK_FIELDS
+    side_fields = {"trace": CALLER_FIELDS, "encrows": ENC_CALL_FIELDS, "fallback": WINDOW_FIELDS}[args.mode]
     done = set()
     if main_path.exists():
         with main_path.open(newline="") as fh:
@@ -285,7 +313,7 @@ def main() -> None:
         fe_calls[0] = 0
         torch.cuda.synchronize()
         t0 = time.perf_counter()
-        res = asr({"raw": x, "sampling_rate": SR}, **call_kwargs(method, variant))
+        res = asr({"raw": x, "sampling_rate": SR}, **call_kwargs(method, variant if traced else pss))
         torch.cuda.synchronize()
         asr_s = time.perf_counter() - t0
         text = res["text"].strip()
@@ -294,7 +322,7 @@ def main() -> None:
                 "comp_duration_s": f"{len(x) / SR:.3f}", "asr_s": f"{asr_s:.3f}", "n_hyp_words": len(text.split()),
                 "started_utc": started}
         side = []
-        if args.mode == "trace":
+        if traced:
             row = base | {"pass": pss, "method": method, "chunks": fe_calls[0]}
             if pss == "events":
                 enc_s, dec_s = tracer.seconds()
@@ -304,6 +332,9 @@ def main() -> None:
                         "other_s": f"{asr_s - enc_s - dec_s:.3f}"}
                 side = [{"run_id": run_id, "caller": c, "calls": n, "rows": tracer.caller_rows[c]}
                         for c, n in sorted(tracer.callers.items())]
+                if args.mode == "encrows":
+                    side = [{"run_id": run_id, "call": i + 1, "rows": r, "frames": f, "encoder_ms": f"{ms:.3f}"}
+                            for i, ((r, f), ms) in enumerate(zip(tracer.call_shapes, tracer.call_ms, strict=True))]
             elif pss == "sync":
                 dec_s = prof.top_s - prof.enc_in_top_s
                 row |= {"encoder_calls": prof.enc_calls, "encoder_s": f"{prof.enc_s:.3f}",
@@ -323,7 +354,7 @@ def main() -> None:
                 r["window"] = window
             last = {r["window"]: r for r in recs}
             failed = [r for r in recs if r["needs_fallback"]]
-            row = base | {"windows": window, "windows_failed_at_0": sum(1 for r in recs if r["temperature"] == 0.0
+            row = base | {"variant": pss, "windows": window, "windows_failed_at_0": sum(1 for r in recs if r["temperature"] == 0.0
                                                                      and r["needs_fallback"]),
                           "decodes": len(recs),
                           "final_temp_0": sum(1 for r in last.values() if r["temperature"] == 0.0),
