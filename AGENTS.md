@@ -49,7 +49,8 @@ On a machine where the paperflow repository is not yet a skill base, register it
 - `hypotheses/H-00N.yaml`, `questions/Q-00N.yaml` - hypotheses and questions. Decision rules are frozen (`frozen_sha256`, `frozen_at`) before data is collected; do not change a frozen rule after seeing data. Add a new version instead.
 - `sources/S-00N/source.yaml` - source descriptions and hashes. The audio itself is not stored here.
 - `data/D-00N/` - datasets: `dataset.yaml`, `manifest.json`, `raw/` (inputs and Slurm job records) and `derived/` (tables built by `tools/`).
-- `products/P-00N/` - `product.json` (envelope, written by hand, sealed by the CLI) and `data.csv` (built by `tools/build_products.py`). `products/products.yaml` lists them.
+- `products/P-00N/` - `product.json` (envelope, written by hand, sealed by the CLI), `data.csv` (built by `tools/build_products.py`) and one `<chart-id>.svg` per declared chart (drawn by `tools/draw_charts.py`, recorded as `chart` outputs for a typeset paper). `products/products.yaml` lists them.
+- `papers/<name>/` - papers written from this study (`PAPER.yaml`, with the study as `asr: ../..`). A paper reads the study and never changes it; see the paperflow `write-paper` skill.
 - `presentation/report.yaml` and `presentation/text.md` - the report. Every number in the prose is a reference to a product cell (for example `P-001#1.0@wer`), not a typed value.
 - `overview/` - generated (`README.md`, `graph.mmd`, `schedule.mmd`). Regenerate; do not hand-edit.
 - `team/TEAM.yaml` - members with name, role and period only. No e-mail addresses or accounts.
@@ -73,6 +74,7 @@ paperflow graph --format gantt --out overview/schedule.mmd --check
 
 - `python3 tools/build_products.py` - rebuilds `products/P-001` to `P-004` `data.csv` from the derived tables (standard library only), with the bootstrap intervals set by `rules/bootstrap-interval.yaml`. The intervals resample `derived/wer_blocks.csv` (errors per 200-word block, from `tools/wer_blocks.py`) and the timing repetitions.
 - `uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py` and `... tools/score_followup.py` - rebuild the derived tables of D-002, D-003, D-005, D-006 and D-007 from the raw runs. Use the exact command in each `data/D-00N/dataset.yaml` (`derive.command`).
+- `uv run --no-project --with matplotlib==3.10.8 python tools/draw_charts.py` - redraws the `<chart-id>.svg` files of P-001 to P-004 from their `charts` declarations and `data.csv`. Run it after `build_products.py` and before sealing.
 - `paperflow seal P-00N` - fills the hash fields of a product envelope after its files change.
 - `paperflow readme --out-dir overview` and `paperflow graph --format gantt --out overview/schedule.mmd` - regenerate the overview (without `--check`, these write).
 
