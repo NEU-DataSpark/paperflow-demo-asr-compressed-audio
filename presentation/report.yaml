@@ -38,3 +38,23 @@ sections:
       - {product: P-004, as: chart, chart: wer-batched-vs-sequential}
       - {product: P-004, as: chart, chart: time-vs-wer}
       - {product: P-004, as: table}
+  - id: R-4
+    title: Checks added after review (exploratory)
+    opening: "Checks added after the verdicts agree with them on accuracy and on the time saved by compression in matched, repeated jobs, while a second timing job of the parallel segments exceeded the H-002 threshold on another node."
+    answers: []
+    uses: [P-005, P-006, P-007, P-008, P-009, P-010, P-011]
+    written_by: kun-yu
+    written_at: 2026-12-23
+    blocks:
+      - {text: "text.md#r-4"}
+      - {product: P-005, as: chart, chart: wer-by-recording}
+      - {product: P-007, as: chart, chart: time-vs-wer}
+      - {product: P-007, as: chart, chart: time-saved-by-method}
+      - {product: P-007, as: table}
+      - {product: P-008, as: chart, chart: components-sequential}
+      - {product: P-008, as: chart, chart: components-chunked-b16}
+      - {product: P-010, as: chart, chart: repeated-insertions}
+      - {product: P-011, as: table}
+      - {product: P-009, as: chart, chart: wer-by-offset}
+      - {product: P-009, as: table}
+      - {product: P-006, as: chart, chart: prep-saved-by-rounds}

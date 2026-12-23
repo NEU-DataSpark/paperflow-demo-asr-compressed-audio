@@ -1,0 +1,2 @@
+schema_version,job_id,job_name,partition,stage,sample_time,scheduler_state,submit_time,start_time,end_time,wait_seconds,elapsed_seconds,cpus_alloc,cpu_seconds_used,mem_peak_mb,gpus_alloc,gpu_type,gpu_util_pct,gpu_mem_mb,source,unavailable,report_status
+1,12846355,asr-tc-rev-r5,sharing,post,2026-12-23T08:28:17Z,COMPLETED,2026-12-23T07:48:01Z,2026-12-23T08:11:09Z,2026-12-23T08:26:02Z,1388,893,8,1030.069,2137.91,1,,,,sacct,gpu_type;gpu_util_pct;gpu_mem_mb,complete

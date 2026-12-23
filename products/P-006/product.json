@@ -1,0 +1,184 @@
+{
+  "id": "P-006",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Preparation time saved by parallel segments, with whole timing rounds resampled (D-005 and D-010)",
+  "question": "How much does the saving of parallel segments move between timing rounds, and does a second job with 15 rounds on another node of the same type give the same saving as D-005?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-005",
+      "sha256": "9a719f40433065da5ad0139c225b0d5e09b2ef8e62d6e9536149960832a1c74e"
+    },
+    {
+      "ref": "D-010",
+      "sha256": "9df318d7be1762b6f58265807eee2bae42dd84870209c84617b37ffadf986f52"
+    }
+  ],
+  "rules": [
+    {
+      "name": "round-bootstrap",
+      "version": 1,
+      "sha256": "a887c10155e07b76a23f35d29396b193045596882b7277a7e83ef6a3c64b5478"
+    }
+  ],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "datasets": [
+      "D-005",
+      "D-010"
+    ],
+    "speeds": [
+      "1.5",
+      "2.0",
+      "3.0"
+    ],
+    "segments": [
+      "2",
+      "4",
+      "8"
+    ],
+    "prep_saved": "1 - (median wall time over the rounds, summed over the 3 recordings) / (the same with 1 segment at the same speed)",
+    "interval": "95% percentile interval, whole timing rounds resampled with replacement and shared by every configuration (10,000 resamples), seed 20261222; rules/round-bootstrap.yaml"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "aade78b3c39798121b7773f7f2ea5ae3d65441b0fead516adade5d9133432ba7"
+    },
+    {
+      "role": "chart",
+      "path": "prep-saved-by-rounds.svg",
+      "sha256": "15b0e3c99d68a533bb203f41acd99d53a3c3f0b5b0d9d139d76771189dafe258"
+    }
+  ],
+  "key": [
+    "dataset",
+    "speed",
+    "segments"
+  ],
+  "columns": [
+    {
+      "name": "dataset",
+      "role": "key",
+      "type": "string",
+      "label": "Dataset (job)"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "segments",
+      "role": "key",
+      "type": "int",
+      "label": "Parallel segments"
+    },
+    {
+      "name": "rounds",
+      "role": "measure",
+      "type": "int",
+      "label": "Timing rounds"
+    },
+    {
+      "name": "prep_saved",
+      "role": "measure",
+      "type": "float",
+      "label": "Time-compression wall time saved",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "prep_saved_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Saved, 95% interval low",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "prep_saved_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Saved, 95% interval high",
+      "unit": "ratio",
+      "format": "0.0%"
+    }
+  ],
+  "charts": [
+    {
+      "id": "prep-saved-by-rounds",
+      "type": "line",
+      "intent": "comparison",
+      "title": "Time saved by parallel segments at 2.0x, two jobs",
+      "alt": "Two lines over 2, 4 and 8 parallel segments at 2.0x, one per job (D-005 with 5 rounds, D-010 with 15 rounds on another node), each with a 95% round-bootstrap band, and the H-002 threshold of 40% as a dashed line; at 4 segments the D-005 band lies below 40% and the D-010 band above it.",
+      "where": {
+        "speed": "2.0"
+      },
+      "series": "dataset",
+      "x": {
+        "column": "segments",
+        "scale": "linear",
+        "label": "Parallel segments"
+      },
+      "y": [
+        {
+          "column": "prep_saved",
+          "low": "prep_saved_low",
+          "high": "prep_saved_high"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Time-compression wall time saved",
+          "zero": true
+        }
+      },
+      "references": [
+        {
+          "axis": "y",
+          "value": 0.4,
+          "label": "H-002 needed 40% saved"
+        }
+      ],
+      "interval": "95% percentile interval, bootstrap of whole timing rounds (10,000 resamples)"
+    }
+  ],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table. The H-002 verdict was decided on D-005 under its frozen rule and is not re-decided here.",
+      "severity": "info"
+    },
+    {
+      "text": "The two jobs disagree: on the D-010 node the saving at 4 segments and 2.0x is above 40%, on the D-005 node below it. Both ran on the same CPU model with the same software; the one-process time was much longer on the D-010 node. The round intervals cover variation within one job, not between jobs or nodes, so neither interval says how the saving varies across nodes.",
+      "severity": "warn"
+    },
+    {
+      "text": "With 5 rounds (D-005) the resample can take only a few distinct values, so those bounds are coarse.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-005#raw"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-010#raw"
+    }
+  ]
+}

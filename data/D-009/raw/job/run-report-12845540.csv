@@ -1,0 +1,7 @@
+schema_version,job_id,job_name,partition,stage,sample_time,scheduler_state,submit_time,start_time,end_time,wait_seconds,elapsed_seconds,cpus_alloc,cpu_seconds_used,mem_peak_mb,gpus_alloc,gpu_type,gpu_util_pct,gpu_mem_mb,source,unavailable,report_status
+1,12845540,asr-tc-rev-off,sharing,running,2026-12-23T07:53:08Z,RUNNING,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,,2619,698,8,750,1789.852,1,l40s,54,2461,squeue+sstat+nvidia-smi,,in_progress
+1,12845540,asr-tc-rev-off,sharing,running,2026-12-23T07:53:44Z,RUNNING,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,,2619,734,8,788,1793.961,1,l40s,44,2461,squeue+sstat+nvidia-smi,,in_progress
+1,12845540,asr-tc-rev-off,sharing,running,2026-12-23T07:54:20Z,RUNNING,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,,2619,770,8,828,1793.961,1,l40s,0,2461,squeue+sstat+nvidia-smi,,in_progress
+1,12845540,asr-tc-rev-off,sharing,running,2026-12-23T07:54:55Z,RUNNING,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,,2619,805,8,864,1793.961,1,l40s,45,2461,squeue+sstat+nvidia-smi,,in_progress
+1,12845540,asr-tc-rev-off,sharing,running,2026-12-23T07:55:31Z,RUNNING,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,,2619,841,8,904,1793.961,1,l40s,52,2461,squeue+sstat+nvidia-smi,,in_progress
+1,12845540,asr-tc-rev-off,sharing,post,2026-12-23T08:11:28Z,COMPLETED,2026-12-23T06:57:51Z,2026-12-23T07:41:30Z,2026-12-23T08:10:21Z,2619,1731,8,1884.49,1793.961,1,l40s,,,sacct,gpu_util_pct;gpu_mem_mb,complete

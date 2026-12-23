@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/tempo_by_config.csv",
+      "sha256": "4b7d200b404a40c35b6c6ef5d3a918491fbe720e7808884de4a8534b4ac94b03",
+      "bytes": 417
+    },
+    {
+      "path": "derived/tempo_by_recording.csv",
+      "sha256": "bd25321eef8ea9fd422ce316490cdfc6ef4814816ae175343073f9b74555969a",
+      "bytes": 1743
+    },
+    {
+      "path": "raw/job/batch-12845556.sh",
+      "sha256": "030d178f328566ae308fab19f6cd7b2571f75a4cc3140297c3842dbe909315f5",
+      "bytes": 813
+    },
+    {
+      "path": "raw/job/env-12845556.json",
+      "sha256": "4a4f9d00772b2dae3a463356476e39782951119aeae6a94603148d151756416d",
+      "bytes": 1701
+    },
+    {
+      "path": "raw/job/run-report-12845556.csv",
+      "sha256": "e30f0103a03dcfca4b777739d0466603c9aa71d26095b0ce8f7e5b88fe133730",
+      "bytes": 428
+    },
+    {
+      "path": "raw/job/sacct-12845556.txt",
+      "sha256": "9d695d6f8891c8613b8b02a241f948057726108ce1bef542ee74e4a2a9c2e0f9",
+      "bytes": 423
+    },
+    {
+      "path": "raw/job/slurm-12845556.log",
+      "sha256": "54f1b1034b55211b74d12da68f73d81811866b2a03a0fdc14918111eaa047a23",
+      "bytes": 105569
+    },
+    {
+      "path": "raw/runs.csv",
+      "sha256": "29f796f90ab540f7921e4f59966f6b2b7950583afdac1d4c6613c2fccfa4145c",
+      "bytes": 35470
+    }
+  ],
+  "dir_sha256": "9df318d7be1762b6f58265807eee2bae42dd84870209c84617b37ffadf986f52"
+}

@@ -1,0 +1,207 @@
+{
+  "id": "P-005",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "WER per recording and pooled by speed factor, with error types (sequential decoding)",
+  "question": "With sequential decoding, does WER rise with the speed factor in each of the three recordings, by how many percentage points, and through which error types?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "3ac100e7dfa8e0e86851280482fce59347bba86097ecf2f10681f49a14045721"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "9f2f14d17ce00bc9eb9a382c915a0d8af0c35e1870f20a3ad71a5503ddb25dac"
+    }
+  ],
+  "rules": [
+    {
+      "name": "bootstrap-interval",
+      "version": 1,
+      "sha256": "cca521c48d9af95016bb53be115d48b8370f6995a0e6224482ebfedcbee0b5aa"
+    }
+  ],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "speeds": [
+      "1.0",
+      "1.25",
+      "1.5",
+      "1.75",
+      "2.0",
+      "2.5",
+      "3.0"
+    ],
+    "wer_diff_points": "(WER at the factor - WER at 1.0x of the same recording) x 100",
+    "wer_rel_increase": "WER at the factor / WER at 1.0x of the same recording - 1",
+    "n_hyp_words": "words of the raw hypothesis (D-001 runs.csv), before normalization",
+    "interval": "pooled rows only: 95% percentile interval of wer_diff_points, stratified paired block bootstrap over 200-word blocks (10,000 resamples), seed 20261222; rules/bootstrap-interval.yaml"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "f3654622ae5d7bf43d3cc6bf26579532949add3d3128c92249a6019a52db1e3a"
+    },
+    {
+      "role": "chart",
+      "path": "wer-by-recording.svg",
+      "sha256": "82a613f8001e571be2f355737ad31218059e4e01a4e0b016fa265fb28f81903a"
+    }
+  ],
+  "key": [
+    "recording",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "recording",
+      "role": "key",
+      "type": "string",
+      "label": "Recording (docket) or pooled"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "n_ref_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Normalized reference words"
+    },
+    {
+      "name": "n_hyp_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Hypothesis words (raw)"
+    },
+    {
+      "name": "substitutions",
+      "role": "measure",
+      "type": "int",
+      "label": "Substitutions"
+    },
+    {
+      "name": "deletions",
+      "role": "measure",
+      "type": "int",
+      "label": "Deletions"
+    },
+    {
+      "name": "insertions",
+      "role": "measure",
+      "type": "int",
+      "label": "Insertions"
+    },
+    {
+      "name": "errors",
+      "role": "measure",
+      "type": "int",
+      "label": "Errors (S + D + I)"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "WER",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_diff_points",
+      "role": "measure",
+      "type": "float",
+      "label": "WER change over 1.0x",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "wer_diff_points_low",
+      "role": "measure",
+      "type": "float",
+      "label": "WER change, 95% interval low",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "wer_diff_points_high",
+      "role": "measure",
+      "type": "float",
+      "label": "WER change, 95% interval high",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "wer_rel_increase",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    }
+  ],
+  "charts": [
+    {
+      "id": "wer-by-recording",
+      "type": "line",
+      "intent": "comparison",
+      "title": "WER by speed factor in each recording (sequential decoding)",
+      "alt": "Four lines over speed factors 1.0x to 3.0x: the WER of each of the three recordings and the pooled WER; every line rises with the speed factor, slowly up to 1.75x and steeply from 2.0x on.",
+      "series": "recording",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "wer"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "WER",
+          "zero": true
+        }
+      }
+    }
+  ],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table. It re-reads the alignments of D-002 and adds no recognition run.",
+      "severity": "info"
+    },
+    {
+      "text": "The intervals resample 200-word blocks within the three recordings and are given for the pooled rows only; with three recordings there is no interval across recordings, so the per-recording rows show whether the rise holds in each, not how it would vary over other recordings.",
+      "severity": "warn"
+    },
+    {
+      "text": "The references are cleaned official transcripts, not verbatim, so part of the deletions at every factor may be words the reference leaves out.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-22T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-001#raw"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    }
+  ]
+}

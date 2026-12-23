@@ -1,0 +1,6 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-23T07:04:24Z,2026-12-23T07:18:15Z,12845493,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 595.58.03), node d4050",ok,36 runs (r1)
+R-002,2026-12-23T07:26:52Z,2026-12-23T07:40:53Z,12845537,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 570.86.15), node d4051",ok,36 runs (r2)
+R-003,2026-12-23T07:48:26Z,2026-12-23T08:02:29Z,12846131,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 595.58.03), node d4050",ok,36 runs (r3)
+R-004,2026-12-23T08:03:17Z,2026-12-23T08:17:33Z,12846241,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 595.58.03), node d4050",ok,36 runs (r4)
+R-005,2026-12-23T08:11:52Z,2026-12-23T08:25:58Z,12846355,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 570.86.15), node d4051",ok,36 runs (r5)

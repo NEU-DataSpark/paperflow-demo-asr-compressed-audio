@@ -1,0 +1,174 @@
+{
+  "id": "P-009",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "WER of sequential decoding with small start offsets and with temperature fallback",
+  "question": "How much does the pooled WER of sequential decoding move when 10 to 40 ms are dropped from the start of the audio, and when Whisper's temperature fallback is switched on?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-002",
+      "sha256": "9f2f14d17ce00bc9eb9a382c915a0d8af0c35e1870f20a3ad71a5503ddb25dac"
+    },
+    {
+      "ref": "D-009",
+      "sha256": "4bda1c90caedc73aba44a4d9d1fb03175e91f1ea3c10cac715ac363f853e7361"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "default": "sequential decoding as in D-001, greedy, no fallback (D-002 wer_by_speed)",
+    "offsets": "the same decoding with 0, 10, 20, 30 and 40 ms dropped from the start of the compressed audio, at 1.0x, 1.25x and 1.5x (D-009)",
+    "fallback": "temperatures 0.0 to 1.0 in steps of 0.2, compression_ratio_threshold 1.35, logprob_threshold -1.0, at 1.0x, 1.5x, 2.0x and 3.0x (D-009)",
+    "offset_range_points": "(largest - smallest WER over the five offsets at the speed) x 100"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "b145ac5d8c0f36738855fc4434e57e9efc89b4cc38e6738b0e89c2359b8565a8"
+    },
+    {
+      "role": "chart",
+      "path": "wer-by-offset.svg",
+      "sha256": "03543454162a4bb51605d49efec5047de9230704145d2df7f0c98f3f80e4b740"
+    }
+  ],
+  "key": [
+    "setting",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "setting",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding setting"
+    },
+    {
+      "name": "variant",
+      "role": "measure",
+      "type": "string",
+      "label": "Setting group (default, offsets, fallback)"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "offset_ms",
+      "role": "measure",
+      "type": "int",
+      "label": "Start offset (ms)"
+    },
+    {
+      "name": "n_ref_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Normalized reference words"
+    },
+    {
+      "name": "substitutions",
+      "role": "measure",
+      "type": "int",
+      "label": "Substitutions"
+    },
+    {
+      "name": "deletions",
+      "role": "measure",
+      "type": "int",
+      "label": "Deletions"
+    },
+    {
+      "name": "insertions",
+      "role": "measure",
+      "type": "int",
+      "label": "Insertions"
+    },
+    {
+      "name": "errors",
+      "role": "measure",
+      "type": "int",
+      "label": "Errors (S + D + I)"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "WER",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "offset_range_points",
+      "role": "measure",
+      "type": "float",
+      "label": "WER range over the offsets",
+      "unit": "percentage points",
+      "format": "0.00"
+    }
+  ],
+  "charts": [
+    {
+      "id": "wer-by-offset",
+      "type": "line",
+      "intent": "comparison",
+      "title": "WER with 0 to 40 ms dropped from the start",
+      "alt": "Three lines, one per speed factor (1.0x, 1.25x, 1.5x), of pooled WER over start offsets of 0 to 40 ms; each line moves a little between offsets.",
+      "where": {
+        "variant": "offsets"
+      },
+      "series": "speed",
+      "x": {
+        "column": "offset_ms",
+        "scale": "linear",
+        "label": "Start offset (ms)"
+      },
+      "y": [
+        {
+          "column": "wer"
+        }
+      ],
+      "legend": "above",
+      "axes": {
+        "y": {
+          "label": "Pooled WER",
+          "zero": false
+        }
+      }
+    }
+  ],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "One run per offset and setting. The offsets shift where the 30-second windows fall, which is one source of run-to-run variation; others, such as another GPU or library version, are not covered.",
+      "severity": "warn"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-009#derived"
+    }
+  ]
+}

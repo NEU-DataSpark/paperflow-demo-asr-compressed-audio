@@ -1,0 +1,121 @@
+{
+  "id": "P-011",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Inserted words by distance to the nominal chunk joins (round 1)",
+  "question": "Do the inserted words of chunked decoding lie closer to the points where its 30-second windows are joined than their share of the audio would suggest, and how does sequential decoding of the same audio compare?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-008",
+      "sha256": "ed461bc4893a2c3ea378d17e9ae110421788c822c05e56d37cf8fb405050eff2"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "join_points": "20 i + 25 s of the decoded (compressed) audio: chunk_length_s 30 with a 5 s stride on each side, so windows start every 20 s and the middle of each overlap is the nominal join",
+    "distance_band": "distance of an inserted word to the nearest nominal join; the four bands of 2.5 s each cover one quarter of the audio after the first 15 s (time_share)",
+    "word_time": "inserted words get the time of the hypothesis segment they belong to, spread evenly over the segment (D-008 derived/insertions_by_join.csv)",
+    "inserted_share": "inserted words in the band / inserted words of the method and speed after the first 15 s"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "88b7ee56cf908bf803abf0cc26d598c18f63d2eeaa846eca1b66d60959354e0e"
+    }
+  ],
+  "key": [
+    "method",
+    "speed",
+    "distance_band"
+  ],
+  "columns": [
+    {
+      "name": "method",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding method"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "distance_band",
+      "role": "key",
+      "type": "string",
+      "label": "Distance to the nearest nominal join"
+    },
+    {
+      "name": "time_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Share of the audio in the band",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "inserted_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Inserted words"
+    },
+    {
+      "name": "inserted_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Share of inserted words",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "repeated_inserted_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Inserted words repeating nearby text"
+    },
+    {
+      "name": "repeated_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Share of repeated inserted words",
+      "unit": "ratio",
+      "format": "0.0%"
+    }
+  ],
+  "charts": [],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "Word times are spread evenly over each timestamped segment, which can span several seconds, so a word can land in the wrong band; the table can show a strong concentration near the joins but not a weak one. The sequential rows use the same nominal points, where sequential decoding has no joins, as a control.",
+      "severity": "warn"
+    },
+    {
+      "text": "Round 1 only; the hypotheses were identical in every round.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-008#derived"
+    }
+  ]
+}

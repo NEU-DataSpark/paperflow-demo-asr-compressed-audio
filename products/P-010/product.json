@@ -1,0 +1,198 @@
+{
+  "id": "P-010",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Inserted words that repeat nearby recognized text, sequential and chunked decoding",
+  "question": "How many of the inserted words of each decoding repeat text recognized just before or after them, and what is the WER without those repeats?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "3ac100e7dfa8e0e86851280482fce59347bba86097ecf2f10681f49a14045721"
+    },
+    {
+      "ref": "D-007",
+      "sha256": "a7a883a5bd81529ae14a421703da16e240d6136e57f9d563d550d5b2f2510551"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "speeds": [
+      "1.0",
+      "1.25",
+      "1.5",
+      "2.0"
+    ],
+    "repeat": "an inserted run of at least 3 hypothesis words of which at least half of the word trigrams also occur in the 100 hypothesis words before or after the run (tools/repeats.py); shorter runs never count, so the count is a lower bound",
+    "wer_without_repeats": "(errors - repeated_insertions) / n_ref_words",
+    "alignment": "as tools/score.py: Whisper English normalizer on reference and hypothesis, jiwer alignment"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "a4843e5cf1ce48232cb559d3bf648698c77d121659b8aa06c5d56cf3471461a9"
+    },
+    {
+      "role": "chart",
+      "path": "repeated-insertions.svg",
+      "sha256": "ee00ab4d51eaad7394e91c57eec969a8ffebe19509cedca6bb436f83fa53fac4"
+    },
+    {
+      "role": "chart",
+      "path": "wer-without-repeats.svg",
+      "sha256": "fba94a6f57cdccf6fee705607ee9039db9f10572f30c53517f6c77c645def380"
+    }
+  ],
+  "key": [
+    "decoding",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "decoding",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "n_ref_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Normalized reference words"
+    },
+    {
+      "name": "substitutions",
+      "role": "measure",
+      "type": "int",
+      "label": "Substitutions"
+    },
+    {
+      "name": "deletions",
+      "role": "measure",
+      "type": "int",
+      "label": "Deletions"
+    },
+    {
+      "name": "insertions",
+      "role": "measure",
+      "type": "int",
+      "label": "Insertions"
+    },
+    {
+      "name": "repeated_insertions",
+      "role": "measure",
+      "type": "int",
+      "label": "Inserted words that repeat nearby text"
+    },
+    {
+      "name": "other_insertions",
+      "role": "measure",
+      "type": "int",
+      "label": "Other inserted words"
+    },
+    {
+      "name": "wer",
+      "role": "measure",
+      "type": "float",
+      "label": "WER",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_without_repeats",
+      "role": "measure",
+      "type": "float",
+      "label": "WER without repeated insertions",
+      "unit": "ratio",
+      "format": "0.0%"
+    }
+  ],
+  "charts": [
+    {
+      "id": "repeated-insertions",
+      "type": "line",
+      "intent": "comparison",
+      "title": "Inserted words that repeat nearby text",
+      "alt": "Two lines over speed factors 1.0x to 2.0x: repeated inserted words with sequential decoding stay near zero up to 1.5x, while chunked decoding has about 800 at 1.0x, falling with every faster factor.",
+      "series": "decoding",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "repeated_insertions"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Repeated inserted words",
+          "zero": true
+        }
+      }
+    },
+    {
+      "id": "wer-without-repeats",
+      "type": "line",
+      "intent": "comparison",
+      "title": "WER without the repeated insertions",
+      "alt": "Two lines over speed factors 1.0x to 2.0x: WER without repeated insertions for sequential and chunked decoding lie close together up to 1.5x and both rise at 2.0x.",
+      "series": "decoding",
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "wer_without_repeats"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "WER without repeated insertions",
+          "zero": true
+        }
+      }
+    }
+  ],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table. The repeat test is a text heuristic: it does not say where in the audio the repeats lie (that is P-011), and wer_without_repeats is a diagnostic, not a corrected WER.",
+      "severity": "warn"
+    },
+    {
+      "text": "One run per recording, speed and decoding; the two decodings ran on different nodes and drivers (D-001: d4051; D-007: d4050).",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-22T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-001#raw"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-007#raw"
+    }
+  ]
+}

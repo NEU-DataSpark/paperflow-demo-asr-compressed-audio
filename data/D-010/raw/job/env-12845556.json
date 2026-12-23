@@ -1,0 +1,61 @@
+{
+  "started_utc": "2026-12-23T06:59:53Z",
+  "host": "d0146",
+  "os": "Linux-5.14.0-611.5.1.el9_7.x86_64-x86_64-with-glibc2.34",
+  "scheduler": {
+    "SLURM_JOB_ID": "12845556",
+    "SLURM_JOB_NAME": "asr-tc-split15",
+    "SLURM_JOB_PARTITION": "short",
+    "SLURM_JOB_NODELIST": "d0146",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "8192",
+    "SLURM_SUBMIT_HOST": "explorer-02",
+    "TMPDIR": "/tmp"
+  },
+  "cpu": {
+    "model": "AMD EPYC 7702 64-Core Processor",
+    "logical_cpus_on_node": 128,
+    "cpus_usable_by_job": 8,
+    "node_mem_total_gb": 527.4
+  },
+  "software": {
+    "python": "3.13.5",
+    "ffmpeg": "ffmpeg version n7.1.1-54-g6400860b9d-20250709 Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffmpeg_path": "/shared/EL9/explorer/FFmpeg/7.1.1/bin/ffmpeg",
+    "script_sha256": "d971158526a6dc1fe4d7fa8f339797a8bccd891b7db2afc0aeb062a8e6d16ea8"
+  },
+  "design": {
+    "speeds": [
+      "1.5",
+      "2.0",
+      "3.0"
+    ],
+    "segments": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reps": 15,
+    "seed": 20261221,
+    "order": "every repetition runs all configurations in a new shuffled order"
+  },
+  "audio": {
+    "23-1345": {
+      "file": "23-1345.mp3",
+      "sha256": "5917e3345230bb36a8f5529e4a7424ed7a5c577117aacac21a314a7e7d52cf8f",
+      "duration_s": 3104.872
+    },
+    "23-146": {
+      "file": "23-146.mp3",
+      "sha256": "5b15d13fbefb0e2a25028d0e290e6c67e500a29410e757998967fd4cde1e01b2",
+      "duration_s": 3222.928
+    },
+    "23-824": {
+      "file": "23-824.mp3",
+      "sha256": "71e4850a8bc00a3cf9e339bbef0accd30a140519e5c0db26e050b0da2a73ef09",
+      "duration_s": 3217.50475
+    }
+  },
+  "finished_utc": "2026-12-23T07:26:55Z"
+}

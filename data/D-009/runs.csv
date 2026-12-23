@@ -1,0 +1,3 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-23T07:40:07Z,2026-12-23T07:47:33Z,12845539,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 595.58.03), node d4050",ok,12 runs (fb)
+R-002,2026-12-23T07:42:10Z,2026-12-23T08:10:17Z,12845540,tools/asr_revision.py sha256 f50d407d; tools/hpc/asr_revision.sbatch sha256 597c69f8,"sharing, 1x L40S (driver 570.86.15), node d4051",ok,45 runs (off)

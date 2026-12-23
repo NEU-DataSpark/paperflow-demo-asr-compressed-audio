@@ -1,0 +1,2 @@
+run_id,started,finished,job_id,code_version,env,status,notes
+R-001,2026-12-23T06:59:48Z,2026-12-23T07:26:55Z,12845556,tools/tempo_split.py sha256 d9711585,"Explorer short partition, node d0146, 8 cores AMD EPYC 7702",ok,"540 timed runs (36 configurations x 15 repetitions); no WAV kept"

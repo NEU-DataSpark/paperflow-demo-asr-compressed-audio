@@ -1,0 +1,241 @@
+{
+  "id": "P-008",
+  "schema_version": "1.0",
+  "kind": "table",
+  "purpose": "context",
+  "title": "Where recognition time goes: encoder, decoder and the rest, by decoding method and speed factor",
+  "question": "In one profiled pass of each decoding method and speed factor, how is recognition time split between the encoder, the decoder and everything else, and how many decoder calls and generated rows does each need?",
+  "answers": [],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-008",
+      "sha256": "ed461bc4893a2c3ea378d17e9ae110421788c822c05e56d37cf8fb405050eff2"
+    }
+  ],
+  "rules": [],
+  "code": {
+    "path": "tools/revision_products.py",
+    "commit": null,
+    "sha256": ""
+  },
+  "params": {
+    "pass": "one extra profiled pass in the round-1 job (D-008 raw/components.csv), after the timed runs, summed over the 3 recordings",
+    "encoder_s, decoder_s": "CUDA-synchronized time inside the encoder and decoder forward calls, measured with forward hooks",
+    "other_s": "asr_s - encoder_s - decoder_s: feature extraction, chunking, merging, token selection and Python overhead",
+    "decoder_rows": "sequences advanced by the decoder, summed over its calls (decoder_calls x batch rows)"
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "a868cc5cd7761d2d4c135902cbf888995046ded5744761be7d37c55a003f3ddd"
+    },
+    {
+      "role": "chart",
+      "path": "components-sequential.svg",
+      "sha256": "661157ca0a028aceca4c5fe966970d7efca567c0bbf50f952d21886b3ec44c0e"
+    },
+    {
+      "role": "chart",
+      "path": "components-chunked-b16.svg",
+      "sha256": "52850b9e658031e37b3a9d0799ad7039c75f08e1a7fba6062eba0d5c56606d2a"
+    }
+  ],
+  "key": [
+    "method",
+    "speed"
+  ],
+  "columns": [
+    {
+      "name": "method",
+      "role": "key",
+      "type": "string",
+      "label": "Decoding method"
+    },
+    {
+      "name": "speed",
+      "role": "key",
+      "type": "string",
+      "label": "Speed factor"
+    },
+    {
+      "name": "comp_duration_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Compressed audio length (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "asr_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Recognition, profiled pass (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "encoder_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "decoder_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "other_s",
+      "role": "measure",
+      "type": "float",
+      "label": "Everything else (s)",
+      "unit": "s",
+      "format": "0.0"
+    },
+    {
+      "name": "encoder_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Encoder share of recognition",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "decoder_share",
+      "role": "measure",
+      "type": "float",
+      "label": "Decoder share of recognition",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "encoder_calls",
+      "role": "measure",
+      "type": "int",
+      "label": "Encoder calls"
+    },
+    {
+      "name": "decoder_calls",
+      "role": "measure",
+      "type": "int",
+      "label": "Decoder calls"
+    },
+    {
+      "name": "decoder_rows",
+      "role": "measure",
+      "type": "int",
+      "label": "Decoder rows (calls x batch)"
+    },
+    {
+      "name": "n_hyp_words",
+      "role": "measure",
+      "type": "int",
+      "label": "Hypothesis words (raw)"
+    }
+  ],
+  "charts": [
+    {
+      "id": "components-sequential",
+      "type": "line",
+      "intent": "composition",
+      "title": "Recognition time by component, sequential",
+      "alt": "Three lines over speed factors 1.0x to 2.0x for sequential decoding: encoder time falls with the speed factor, while decoder time, the largest part, and the remaining time stay flat.",
+      "where": {
+        "method": "sequential"
+      },
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "encoder_s",
+          "label": "Encoder"
+        },
+        {
+          "column": "decoder_s",
+          "label": "Decoder"
+        },
+        {
+          "column": "other_s",
+          "label": "Everything else"
+        }
+      ],
+      "legend": "above",
+      "axes": {
+        "y": {
+          "label": "Seconds for the three recordings",
+          "zero": true
+        }
+      }
+    },
+    {
+      "id": "components-chunked-b16",
+      "type": "line",
+      "intent": "composition",
+      "title": "Recognition time by component, chunked b16",
+      "alt": "Three lines over speed factors 1.0x to 2.0x for chunked batch-16 decoding: encoder time falls with the speed factor, while decoder time and the remaining time change little.",
+      "where": {
+        "method": "chunked b16"
+      },
+      "x": {
+        "column": "speed",
+        "scale": "linear",
+        "label": "Speed factor (x)"
+      },
+      "y": [
+        {
+          "column": "encoder_s",
+          "label": "Encoder"
+        },
+        {
+          "column": "decoder_s",
+          "label": "Decoder"
+        },
+        {
+          "column": "other_s",
+          "label": "Everything else"
+        }
+      ],
+      "legend": "above",
+      "axes": {
+        "y": {
+          "label": "Seconds for the three recordings",
+          "zero": true
+        }
+      }
+    }
+  ],
+  "limits": [
+    {
+      "text": "Exploratory: added after the verdicts; no decision rule reads this table.",
+      "severity": "info"
+    },
+    {
+      "text": "One profiled pass per setting, separate from the timed runs: the hooks synchronize the GPU at every call, so asr_s here is longer than in the timed runs and the parts show proportions, not the times of P-007.",
+      "severity": "warn"
+    },
+    {
+      "text": "other_s is a remainder, not a measured part; it mixes CPU work in the pipeline with time the GPU spends outside the two forward calls.",
+      "severity": "info"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-23T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-008#derived"
+    }
+  ]
+}
