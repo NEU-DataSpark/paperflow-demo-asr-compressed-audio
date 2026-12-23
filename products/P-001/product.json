@@ -53,6 +53,16 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "545fe14662ba3ca3812c45ccdcd3bf5e6bb60c6a0aa1533301a22e64cbd85024"
+    },
+    {
+      "role": "chart",
+      "path": "wer-rel-by-speed.svg",
+      "sha256": "070ded43c4ead5129dd9813a886d4048c37560b577a3f223aa874814b1bd5d52"
+    },
+    {
+      "role": "chart",
+      "path": "time-vs-wer.svg",
+      "sha256": "4dffd476b18cdae57c9e1524e75f33c8fcc3107bd3dc8f342c966718ce1a59d8"
     }
   ],
   "key": [

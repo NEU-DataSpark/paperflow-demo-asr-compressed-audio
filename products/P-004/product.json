@@ -47,6 +47,21 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "9cde157ab9da01ebe799d4506d9bd1f9ae36862064b665d3ce49b53eea7cdaf9"
+    },
+    {
+      "role": "chart",
+      "path": "wer-batched-vs-sequential.svg",
+      "sha256": "26474f909978b33ca27566f9261a29cd953136b298a2d79593404e13f074caa9"
+    },
+    {
+      "role": "chart",
+      "path": "time-batched-vs-sequential.svg",
+      "sha256": "cf19d7fba27e9075d7ac88af1ad55e42ef2f096f81ec4df347ddf6fefbb9cd60"
+    },
+    {
+      "role": "chart",
+      "path": "time-vs-wer.svg",
+      "sha256": "0933b8f68e2ccff8cf19add2975a9d40da329d344a84afd424fcbc866935d02a"
     }
   ],
   "key": [

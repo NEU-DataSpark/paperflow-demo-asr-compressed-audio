@@ -57,6 +57,21 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "0b93416c48fdbd2e24f7e71d4e9708a7d87107e8a5aa689b8119970cd4f359ab"
+    },
+    {
+      "role": "chart",
+      "path": "prep-saved-by-segments.svg",
+      "sha256": "68d7132dc18dd1a51030ddd9fc626b7bb2a5df90f0a64ecf6308c6bc83b99780"
+    },
+    {
+      "role": "chart",
+      "path": "extra-audio-by-segments.svg",
+      "sha256": "9482d762ffdcb30f38d90e0c2aa5c4c164a59f101144049f5e343458dfaca974"
+    },
+    {
+      "role": "chart",
+      "path": "wer-diff-by-segments.svg",
+      "sha256": "23480cf16fe9924569cc942c6a4ff14b4e69fca6bc1eb1c691666253b9021b59"
     }
   ],
   "key": [

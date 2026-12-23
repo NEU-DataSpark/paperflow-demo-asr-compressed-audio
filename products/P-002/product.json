@@ -32,6 +32,11 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "60fcc7f1f845b0ae2edd5e374807d018ef484ef4724044203e90517cc574558c"
+    },
+    {
+      "role": "chart",
+      "path": "wer-vs-baseline.svg",
+      "sha256": "6efc9adbd22a00c6d6e2e92621b4c63f5c4aeb127c8a0327bd569183d60ac0b3"
     }
   ],
   "key": [
