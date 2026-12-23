@@ -51,6 +51,7 @@ On a machine where the paperflow repository is not yet a skill base, register it
 - `data/D-00N/` - datasets: `dataset.yaml`, `manifest.json`, `raw/` (inputs and Slurm job records) and `derived/` (tables built by `tools/`).
 - `products/P-00N/` - `product.json` (envelope, written by hand, sealed by the CLI), `data.csv` (built by `tools/build_products.py` for P-001 to P-004 and by `tools/revision_products.py` for P-005 to P-015) and one `<chart-id>.svg` per declared chart (drawn by `tools/draw_charts.py`, recorded as `chart` outputs for a typeset paper). `products/products.yaml` lists them.
 - `papers/<name>/` - papers written from this study (`PAPER.yaml`, with the study as `asr: ../..`). A paper reads the study and never changes it; see the paperflow `write-paper` skill.
+- `posters/<name>/` - posters over this study (`POSTER.yaml`, with the study as `asr: ../..`). A poster reads the study and never changes it; see the paperflow `write-poster` skill. Check with `paperflow poster validate posters/<name>`.
 - `presentation/report.yaml` and `presentation/text.md` - the report. Every number in the prose is a reference to a product cell (for example `P-001#1.0@wer`), not a typed value.
 - `overview/` - generated (`README.md`, `graph.mmd`, `schedule.mmd`). Regenerate; do not hand-edit.
 - `team/TEAM.yaml` - members with name, role and period only. No e-mail addresses or accounts.

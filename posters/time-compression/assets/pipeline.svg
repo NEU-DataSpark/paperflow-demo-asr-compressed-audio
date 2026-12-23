@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 150" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <g fill="#f1f3f5" stroke="#14305c" stroke-width="3">
+    <rect x="5" y="35" width="150" height="80" rx="12"/>
+    <rect x="215" y="35" width="150" height="80" rx="12"/>
+    <rect x="425" y="35" width="150" height="80" rx="12"/>
+  </g>
+  <rect x="635" y="35" width="160" height="80" rx="12" fill="#b3122b"/>
+  <g fill="#14305c">
+    <text x="80" y="85">audio</text>
+    <text x="290" y="85">speed up</text>
+    <text x="500" y="85">Whisper</text>
+  </g>
+  <text x="715" y="72" fill="#ffffff" font-weight="bold">errors,</text>
+  <text x="715" y="104" fill="#ffffff" font-weight="bold">time</text>
+  <g stroke="#14305c" stroke-width="5" fill="#14305c">
+    <path d="M158 75H202M368 75H412M578 75H622"/>
+    <path d="M212 75l-16 -9v18zM422 75l-16 -9v18zM632 75l-16 -9v18z" stroke="none"/>
+  </g>
+</svg>

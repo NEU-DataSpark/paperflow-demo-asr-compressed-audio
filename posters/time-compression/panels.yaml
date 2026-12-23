@@ -1,0 +1,39 @@
+schema_version: "1.0"
+panels:
+  - title: "Question and Method"
+    blocks:
+      - {heading: "The popular tip", text: text.md#tip}
+      - {asset: assets/pipeline.svg, alt: "Audio is time-compressed, recognized by Whisper, then word errors and total time are measured"}
+      - {heading: "How we tested", text: text.md#method}
+      - stats:
+          - {value: "{{cell:asr:P-001#1.0@n_ref_words}}", label: "reference words"}
+          - {value: "{{cell:asr:P-001#1.0@wer}}", label: "word error rate at `1.0x`"}
+      - {heading: "What we expected", text: text.md#expected}
+      - heading: "Verdicts"
+        hypotheses:
+          - {ref: asr:H-001, label: "Accuracy holds up to a knee speed and time is saved"}
+          - {ref: asr:H-002, label: "Parallel splitting cuts compression time, same accuracy"}
+          - {ref: asr:H-003, label: "With chunked decoding, compression saves enough time"}
+  - title: "Accuracy Drops Early"
+    blocks:
+      - stats:
+          - {value: "{{cell:asr:P-001#1.5@wer_rel_increase}}", label: "more word errors at `1.5x`"}
+          - {value: "{{cell:asr:P-001#2.0@wer_rel_increase}}", label: "more word errors at `2.0x`"}
+      - {product: asr:P-001, as: chart, chart: wer-rel-by-speed}
+      - {text: text.md#accuracy}
+      - {heading: "Every recording gets worse (exploratory)", product: asr:P-005, as: chart, chart: wer-by-recording}
+  - title: "Little Time Saved"
+    blocks:
+      - stats:
+          - {value: "{{cell:asr:P-001#2.0@time_saved}}", label: "saved at `2.0x`, sequential"}
+          - {value: "{{cell:asr:P-004#2.0@time_saved}}", label: "saved at `2.0x`, chunked"}
+      - {heading: "Splitting the compression step", product: asr:P-003, as: chart, chart: prep-saved-by-segments}
+      - {text: text.md#time}
+      - {heading: "Where the time goes (exploratory)", product: asr:P-008, as: chart, chart: components-sequential}
+  - title: "Conclusions"
+    blocks:
+      - {text: text.md#close, style: banner}
+      - {heading: "Decoding method against audio speed", product: asr:P-004, as: image, chart: time-vs-wer}
+      - {heading: "In numbers", text: text.md#practice}
+      - {heading: "Limits", text: text.md#limits, style: note}
+      - {heading: "Check it yourself", text: text.md#study, style: callout}

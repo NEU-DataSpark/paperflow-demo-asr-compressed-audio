@@ -1,0 +1,11 @@
+name: asr-time-compression-poster
+title: "Does speeding up audio speed up speech recognition?"
+subtitle: "Time compression before Whisper, tested against thresholds set in advance"
+schema_version: "1.0"
+language: en
+event: "Draft for discussion"
+authors: ["Paperflow demo team"]
+footer: "whisper-large-v3-turbo, greedy decoding, three U.S. Supreme Court oral arguments. Audio played faster with the pitch kept."
+format: {width: 36, height: 24, unit: in}
+theme: {primary: "#14305c", accent: "#b3122b"}
+studies: {asr: ../..}

@@ -25,6 +25,8 @@ The report is in [`presentation/`](presentation/): `report.yaml` holds the secti
 
 This table is a hand-written summary. The values of record are the products in `products/`.
 
+A poster over the study is in [`posters/time-compression/`](posters/time-compression/): one 36 × 24 in sheet with the three recorded verdicts, numbers read from product cells and charts of the products. It reads the study as `asr` without changing it. Parts that show exploratory products are labelled as such. No snapshot is kept yet, so Paperflow Viewer marks the sheet as a draft; `paperflow viewer` lists it under Posters.
+
 Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions of the paper in [`papers/`](papers/) and came after these verdicts. They are exploratory: they answer no question and test no hypothesis, so they do not change the table above.
 
 ## Rebuilding
