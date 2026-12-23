@@ -13,11 +13,10 @@ This study requires the paperflow Skill Kit. The requirement is the `skillKits` 
 ```yaml
 skillKits:
   - hagicode-extend: { workflow: local-hub-source }
-  - scan-05d1a64c              # this machine's id of the paperflow Kit (until the server reads kit.yaml names)
-  - neu-dataspark:paperflow    # the fixed name from paperflow's .hagicode/kit.yaml
+  - neu-dataspark:paperflow
 ```
 
-The paperflow Kit is the scan Kit HagiCode builds from the paperflow repository's `skills/` folder once that repository is registered as a skill base, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). A scan Kit loads in a session only when a selected repository declares it like this, by id or by name. Its id (`scan-<baseId>`) differs from machine to machine; the name `neu-dataspark:paperflow` comes from paperflow's own `.hagicode/kit.yaml` and is the same everywhere, so it is the entry that carries the requirement. Once every server in use reads `kit.yaml` names, remove the `scan-05d1a64c` entry (`hagi project-file set --root . --remove-skill-kit scan-05d1a64c`).
+The paperflow Kit is the scan Kit HagiCode builds from the paperflow repository's `skills/` folder once that repository is registered as a skill base, including the third-party copies in `skills/third-party/` (upstream commits and licenses in its `UPSTREAM.yaml`). A scan Kit loads in a session only when a selected repository declares it like this, by id or by name. The name `neu-dataspark:paperflow` comes from paperflow's own `.hagicode/kit.yaml` and is the same on every machine; do not declare the Kit by its id (`scan-<baseId>`), which differs from machine to machine. Declaring a scan Kit, by name or id, needs a HagiCode server built from hagicode-core `0d158fa0` (2026-12-21) or later; an older server ignores the entry.
 
 Do not install these skills on the machine separately, with `npx skills add`, by copying folders into an agent's skill directory, or in any other way: a second copy of a skill with the same name ends up in conflict and does not load, and it no longer follows the version paperflow pins. The Kit provides:
 
