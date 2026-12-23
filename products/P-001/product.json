@@ -14,18 +14,24 @@
   "inputs": [
     {
       "ref": "D-002",
-      "sha256": "cf6f1a0e7f29204d7273073667e299078d13a65afde5243170508bfdfab36eb9"
+      "sha256": "9f2f14d17ce00bc9eb9a382c915a0d8af0c35e1870f20a3ad71a5503ddb25dac"
     },
     {
       "ref": "D-003",
       "sha256": "1540161ba460c5e30929891f7a96f652fe2a1f10a4879c610a4feb0de908fe63"
     }
   ],
-  "rules": [],
+  "rules": [
+    {
+      "name": "bootstrap-interval",
+      "version": 1,
+      "sha256": "cca521c48d9af95016bb53be115d48b8370f6995a0e6224482ebfedcbee0b5aa"
+    }
+  ],
   "code": {
     "path": "tools/build_products.py",
     "commit": null,
-    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+    "sha256": "e215f079a89b4d030abb702abdd4f3ff0eeea6ab9198c1ca302c3c2e69e785f5"
   },
   "params": {
     "speeds": [
@@ -38,13 +44,15 @@
       "3.0"
     ],
     "wer_pooling": "total errors / total reference words over 3 recordings",
-    "time_saved": "1 - total_s(speed) / total_s(1.0)"
+    "time_saved": "1 - total_s(speed) / total_s(1.0)",
+    "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples), seed 20261222; rules/bootstrap-interval.yaml",
+    "interval_pairing": "one draw of blocks per resample is used for every speed factor, so wer_rel_increase gets its interval from the same words at 1.0x and at the factor"
   },
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "20d121229bfc24c6f6eaff086011bb1a94ba4f8e5ec4588e3aa8b3bce0b2bb52"
+      "sha256": "545fe14662ba3ca3812c45ccdcd3bf5e6bb60c6a0aa1533301a22e64cbd85024"
     }
   ],
   "key": [
@@ -66,10 +74,42 @@
       "format": "0.0%"
     },
     {
+      "name": "wer_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER, lower 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER, upper 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
       "name": "wer_rel_increase",
       "role": "measure",
       "type": "float",
       "label": "Relative WER increase over 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over 1.0x, lower 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over 1.0x, upper 95% bound",
       "unit": "ratio",
       "format": "0.0%"
     },
@@ -124,7 +164,7 @@
       "type": "line",
       "intent": "trend",
       "title": "Relative WER increase by speed factor",
-      "alt": "Line of the pooled relative WER increase over 1.0x at each speed factor from 1.0x to 3.0x, with the H-001 limit of +10% as a dashed line; the line crosses the limit between 1.25x and 1.5x.",
+      "alt": "Line of the pooled relative WER increase over 1.0x at each speed factor from 1.0x to 3.0x with its 95% interval as a band, and the H-001 limit of +10% as a dashed line; the interval at 1.25x reaches across the limit, and from 1.5x on the whole interval lies above it.",
       "x": {
         "column": "speed",
         "scale": "linear",
@@ -132,7 +172,9 @@
       },
       "y": [
         {
-          "column": "wer_rel_increase"
+          "column": "wer_rel_increase",
+          "low": "wer_rel_increase_low",
+          "high": "wer_rel_increase_high"
         }
       ],
       "axes": {
@@ -147,7 +189,8 @@
           "value": 0.1,
           "label": "H-001 limit +10%"
         }
-      ]
+      ],
+      "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples)"
     },
     {
       "id": "time-vs-wer",
@@ -161,7 +204,9 @@
       },
       "y": [
         {
-          "column": "wer_rel_increase"
+          "column": "wer_rel_increase",
+          "low": "wer_rel_increase_low",
+          "high": "wer_rel_increase_high"
         }
       ],
       "references": [
@@ -175,12 +220,17 @@
           "value": 0.3,
           "label": "H-001 needs 30% saved"
         }
-      ]
+      ],
+      "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples); time saved has no interval (one run)"
     }
   ],
   "limits": [
     {
-      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from one domain (U.S. Supreme Court oral arguments); a demo-sized sample with no confidence intervals, so small differences such as the +9.2% at 1.25x are not shown to be stable.",
+      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from one domain (U.S. Supreme Court oral arguments). The 95% intervals resample 200-word blocks within these recordings: they cover which words were sampled, not other recordings, speakers or domains, and three recordings are too few for an interval across recordings.",
+      "severity": "warn"
+    },
+    {
+      "text": "time_saved has no interval: each recording and speed ran once, so there is nothing to resample. The H-001 time test reads the value.",
       "severity": "warn"
     },
     {
@@ -207,7 +257,7 @@
   "status": "ok",
   "status_note": "",
   "built_by": "kun-yu",
-  "built_at": "2026-12-21T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",

@@ -12,6 +12,11 @@
       "bytes": 316
     },
     {
+      "path": "derived/wer_blocks.csv",
+      "sha256": "a6a4fe8100c24d206a857f6650ee7166eef6f0d1e83040b0be65183c09742465",
+      "bytes": 16930
+    },
+    {
       "path": "derived/wer_by_recording.csv",
       "sha256": "e2c4048e29c6fc4fbf989d369e3329bde01690ae3d4cd543733465417a5b7da8",
       "bytes": 580
@@ -117,5 +122,5 @@
       "bytes": 1634
     }
   ],
-  "dir_sha256": "8f3e6d194ee93ca7eba91659c8516d27fe9cf1740fe87ea6cb62fb1461e7b489"
+  "dir_sha256": "a7a883a5bd81529ae14a421703da16e240d6136e57f9d563d550d5b2f2510551"
 }

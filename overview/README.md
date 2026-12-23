@@ -14,7 +14,7 @@ Measure how much faster and cheaper automatic speech recognition becomes when th
 | Hypothesis | 3 |
 | Question | 5 |
 | Dataset | 7 |
-| Rule | 0 |
+| Rule | 1 |
 | Product | 4 |
 | Report section | 3 |
 
@@ -63,7 +63,9 @@ The complete graph of every reference, including rules and report links, is in [
 
 ## Rules
 
-None.
+| Name | Version | Used by |
+| --- | --- | --- |
+| bootstrap-interval | 1 | P-001, P-003, P-004 |
 
 ## Sources
 

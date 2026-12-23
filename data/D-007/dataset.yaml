@@ -98,3 +98,15 @@ tables:
       - {name: total_s, type: float, role: measure, unit: s}
       - {name: rtf_orig, type: float, role: measure}
       - {name: time_saved, type: float, role: measure, label: "1 - total_s / total_s at 1.0x"}
+  - name: wer_blocks
+    file: derived/wer_blocks.csv
+    key: [docket, speed, block]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: block, type: int, role: key, label: "index of the block of 200 normalized reference words within the recording, from 0"}
+      - {name: n_ref_words, type: int, role: measure, label: "reference words in the block (200, fewer in the last block)"}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure, label: "insertions before a reference word of the block (after the last word: the last block)"}
+      - {name: errors, type: int, role: measure}

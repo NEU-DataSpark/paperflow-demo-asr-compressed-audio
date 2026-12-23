@@ -71,7 +71,7 @@ paperflow graph --format gantt --out overview/schedule.mmd --check
 
 ## Rebuilding
 
-- `python3 tools/build_products.py` - rebuilds `products/P-001` to `P-004` `data.csv` from the derived tables (standard library only).
+- `python3 tools/build_products.py` - rebuilds `products/P-001` to `P-004` `data.csv` from the derived tables (standard library only), with the bootstrap intervals set by `rules/bootstrap-interval.yaml`. The intervals resample `derived/wer_blocks.csv` (errors per 200-word block, from `tools/wer_blocks.py`) and the timing repetitions.
 - `uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py` and `... tools/score_followup.py` - rebuild the derived tables of D-002, D-003, D-005, D-006 and D-007 from the raw runs. Use the exact command in each `data/D-00N/dataset.yaml` (`derive.command`).
 - `paperflow seal P-00N` - fills the hash fields of a product envelope after its files change.
 - `paperflow readme --out-dir overview` and `paperflow graph --format gantt --out overview/schedule.mmd` - regenerate the overview (without `--check`, these write).

@@ -12,9 +12,11 @@ D-005  derived/tempo_by_recording.csv  median wall time over the repetitions per
        derived/tempo_by_config.csv     per speed and segments: the medians summed over the recordings
                                        (prep_wall_s), prep_saved = 1 - prep_wall_s / prep_wall_s with 1 segment,
                                        and extra_out_ms = output length minus the 1-segment output length, summed
-D-006  derived/wer_by_recording.csv, derived/wer_by_segments.csv
+wer_blocks.csv (D-006, D-007): word errors per block of 200 reference words (tools/wer_blocks.py), for the
+       intervals of rules/wer-interval.yaml
+D-006  derived/wer_by_recording.csv, derived/wer_by_segments.csv, derived/wer_blocks.csv
        wer_abs_diff_points = |pooled WER - pooled WER with 1 segment| x 100 (percentage points)
-D-007  derived/wer_by_recording.csv, derived/wer_by_speed.csv (wer_rel_increase against 1.0x),
+D-007  derived/wer_by_recording.csv, derived/wer_by_speed.csv (wer_rel_increase against 1.0x), derived/wer_blocks.csv,
        derived/time_by_recording.csv, derived/time_by_speed.csv (time_saved = 1 - total_s / total_s at 1.0x)
 """
 from __future__ import annotations
@@ -26,6 +28,7 @@ from pathlib import Path
 
 import jiwer
 from transformers.models.whisper.english_normalizer import EnglishTextNormalizer
+from wer_blocks import HEADER as BLOCK_HEADER, block_counts
 
 D001 = Path("data/D-001/raw")
 RECORDINGS = ["23-1345", "23-146", "23-824"]
@@ -73,25 +76,27 @@ def d005() -> None:
           ["speed", "segments", "n_recordings", "prep_wall_s", "prep_saved", "extra_out_ms"], rows)
 
 
-def score(norm, hyp_dir: Path, run_id: str, docket: str) -> list[int]:
+def score(norm, hyp_dir: Path, run_id: str, docket: str) -> tuple[list[int], list[list[int]]]:
     ref = norm((D001 / "ref" / f"{docket}.txt").read_text(encoding="utf-8"))
     hyp = norm((hyp_dir / f"{run_id}.txt").read_text(encoding="utf-8"))
     o = jiwer.process_words(ref, hyp)
     n = o.hits + o.substitutions + o.deletions
-    return [n, o.substitutions, o.deletions, o.insertions, o.substitutions + o.deletions + o.insertions]
+    return [n, o.substitutions, o.deletions, o.insertions, o.substitutions + o.deletions + o.insertions], block_counts(o, n)
 
 
 def wer_tables(norm, base: Path, by: str) -> dict:
     runs = read(base / "raw" / "runs.csv")
-    rec_rows, pooled = [], {}
+    rec_rows, pooled, blocks = [], {}, []
     for r in sorted(runs, key=lambda r: (RECORDINGS.index(r["docket"]), float(r[by]))):
-        c = score(norm, base / "raw" / "hyp", r["run_id"], r["docket"])
+        c, bl = score(norm, base / "raw" / "hyp", r["run_id"], r["docket"])
+        blocks += [[r["docket"], r[by]] + b for b in bl]
         rec_rows.append([r["docket"], r[by]] + c + [f"{c[4] / c[0]:.6f}"])
         p = pooled.setdefault(r[by], [0] * 5)
         for i, v in enumerate(c):
             p[i] += v
     write(base / "derived" / "wer_by_recording.csv",
           ["docket", by, "n_ref_words", "substitutions", "deletions", "insertions", "errors", "wer"], rec_rows)
+    write(base / "derived" / "wer_blocks.csv", ["docket", by] + BLOCK_HEADER, blocks)
     return pooled
 
 

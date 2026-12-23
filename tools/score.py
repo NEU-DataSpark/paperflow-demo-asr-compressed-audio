@@ -5,7 +5,8 @@ Run from the study root:
   uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py
 
 Reads   data/D-001/raw/runs.csv, raw/hyp/<docket>_<speed>.txt, raw/ref/<docket>.txt, raw/model/normalizer.json
-Writes  data/D-002/derived/wer_by_recording.csv, data/D-002/derived/wer_by_speed.csv
+Writes  data/D-002/derived/wer_by_recording.csv, data/D-002/derived/wer_by_speed.csv,
+        data/D-002/derived/wer_blocks.csv (errors per block of 200 reference words, tools/wer_blocks.py)
         data/D-003/derived/time_by_recording.csv, data/D-003/derived/time_by_speed.csv
 
 WER: reference and hypothesis are normalized with the Whisper English text normalizer (the spelling map is the
@@ -22,6 +23,7 @@ from pathlib import Path
 
 import jiwer
 from transformers.models.whisper.english_normalizer import EnglishTextNormalizer
+from wer_blocks import HEADER as BLOCK_HEADER, block_counts
 
 RAW = Path("data/D-001/raw")
 SPEEDS = ["1.0", "1.25", "1.5", "1.75", "2.0", "2.5", "3.0"]
@@ -42,7 +44,7 @@ def main() -> None:
     dockets = sorted({r["docket"] for r in runs}, key=lambda d: [r["docket"] for r in runs].index(d))
     refs = {d: norm((RAW / "ref" / f"{d}.txt").read_text(encoding="utf-8")) for d in dockets}
 
-    wer_rec, pooled = [], {}
+    wer_rec, pooled, blocks = [], {}, []
     time_rec, times = [], {}
     for r in runs:
         d, s = r["docket"], r["speed"]
@@ -51,6 +53,7 @@ def main() -> None:
         n = o.hits + o.substitutions + o.deletions
         e = o.substitutions + o.deletions + o.insertions
         wer_rec.append([d, s, n, o.substitutions, o.deletions, o.insertions, e, f"{e / n:.6f}"])
+        blocks += [[d, s] + b for b in block_counts(o, n)]
         p = pooled.setdefault(s, [0, 0, 0, 0, 0])
         for i, v in enumerate([n, o.substitutions, o.deletions, o.insertions, e]):
             p[i] += v
@@ -72,6 +75,8 @@ def main() -> None:
         rows.append([s, len(dockets), n, sub, dele, ins, e, f"{w:.6f}", f"{w / base_wer - 1:.6f}"])
     write(Path("data/D-002/derived/wer_by_recording.csv"),
           ["docket", "speed", "n_ref_words", "substitutions", "deletions", "insertions", "errors", "wer"], wer_rec)
+    blocks.sort(key=lambda r: (dockets.index(r[0]), float(r[1]), r[2]))
+    write(Path("data/D-002/derived/wer_blocks.csv"), ["docket", "speed"] + BLOCK_HEADER, blocks)
     write(Path("data/D-002/derived/wer_by_speed.csv"),
           ["speed", "n_recordings", "n_ref_words", "substitutions", "deletions", "insertions", "errors", "wer",
            "wer_rel_increase"], rows)

@@ -1,0 +1,24 @@
+name: bootstrap-interval
+schema_version: "1.0"
+version: 1
+params:
+  confidence_level: 0.95
+  resamples: 10000
+  seed: 20261222
+  block_words: 200
+  interval: percentile
+definitions:
+  wer_block: "a run of block_words consecutive normalized reference words of one recording (the last block of a recording is shorter), with the substitutions and deletions of those words and the insertions placed before them, as written to derived/wer_blocks.csv by tools/wer_blocks.py"
+  wer_resample: "stratified block bootstrap: for each recording, draw as many blocks as it has, with replacement; the pooled WER of a resample is its total errors divided by its total reference words"
+  wer_pairing: "conditions that recognize the same reference words (speed factors, segment counts) are resampled together: one draw of blocks is used for every condition, so a ratio or difference between two conditions gets its interval from the same blocks"
+  wer_rel_increase_interval: "the percentiles of pooled WER at the factor divided by pooled WER at 1.0x, minus one, over the paired resamples"
+  wer_diff_interval: "the percentiles of (pooled WER with the segment count minus pooled WER with one segment) times 100, in percentage points, over the paired resamples"
+  timing_resample: "for each recording, speed and segment count, draw its timing repetitions with replacement and take their median; sum the medians over the recordings; configurations are timed in separate runs and are resampled independently of each other"
+  prep_saved_interval: "the percentiles of 1 minus the summed median wall time with the segment count divided by the summed median wall time with one segment, over the resamples"
+  interval: "the 2.5th and 97.5th percentiles of the resampled statistic (confidence_level 0.95), from resamples draws of a Python random.Random seeded with seed"
+  scope: "the interval covers sampling variation of words within the three recordings and of timing repetitions; it does not cover other recordings, other domains, other recognition runs or other hardware"
+changes:
+  - version: 1
+    date: 2026-12-22
+    what: "Created: stratified paired block bootstrap for pooled WER (200-word blocks), bootstrap of timing repetitions for prep_saved, 10,000 resamples, 95% percentile interval, seed 20261222"
+    why: "Version 2 of the decision rules of H-001, H-002 and H-003 reads interval bounds instead of point estimates; this rule fixes how the bounds are computed. It is written after the data of all three hypotheses was collected and judged once, which version 2 of each rule states."

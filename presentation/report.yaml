@@ -3,11 +3,11 @@ language: en
 sections:
   - id: R-1
     title: Accuracy and time from 1.0x to 3.0x with sequential decoding
-    opening: "With sequential decoding, time compression raises WER beyond the tolerance already at moderate speeds and saves little time, so H-001 is refuted."
+    opening: "With sequential decoding, time compression raises WER beyond the tolerance already at moderate speeds, by more than its interval can explain, and saves little time, so H-001 is refuted."
     answers: [H-001]
     uses: [P-001, P-002]
     written_by: kun-yu
-    written_at: 2026-12-21
+    written_at: 2026-12-22
     blocks:
       - {text: "text.md#r-1"}
       - {product: P-001, as: chart, chart: wer-rel-by-speed}
@@ -16,14 +16,15 @@ sections:
       - {product: P-002, as: table}
   - id: R-2
     title: Splitting the audio to speed up time compression
-    opening: "Splitting the audio into four parallel segments shortens time compression without changing WER, but by less than the registered threshold, so H-002 is refuted."
+    opening: "Splitting the audio into four parallel segments shortens time compression, but even the upper end of its interval stays below the registered threshold, so H-002 is refuted; whether the joins keep WER within the registered limit cannot be told from this data."
     answers: [H-002]
     uses: [P-003, P-001]
     written_by: kun-yu
-    written_at: 2026-12-21
+    written_at: 2026-12-22
     blocks:
       - {text: "text.md#r-2"}
       - {product: P-003, as: chart, chart: prep-saved-by-segments}
+      - {product: P-003, as: chart, chart: wer-diff-by-segments}
       - {product: P-003, as: table}
   - id: R-3
     title: Time compression with chunked batched decoding
@@ -31,8 +32,9 @@ sections:
     answers: [H-003]
     uses: [P-004]
     written_by: kun-yu
-    written_at: 2026-12-21
+    written_at: 2026-12-22
     blocks:
       - {text: "text.md#r-3"}
       - {product: P-004, as: chart, chart: wer-batched-vs-sequential}
+      - {product: P-004, as: chart, chart: time-vs-wer}
       - {product: P-004, as: table}

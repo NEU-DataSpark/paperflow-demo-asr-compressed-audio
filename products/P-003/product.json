@@ -18,14 +18,20 @@
     },
     {
       "ref": "D-006",
-      "sha256": "638b6a0ba77ae160a379edc9d6657ed12610c13d8c9ad052c35b7d4706cba4a6"
+      "sha256": "53f56e961cf3c2e0fd04bc3e1c523e25ea79484749c71fc3aaffb6d77bf0573a"
     }
   ],
-  "rules": [],
+  "rules": [
+    {
+      "name": "bootstrap-interval",
+      "version": 1,
+      "sha256": "cca521c48d9af95016bb53be115d48b8370f6995a0e6224482ebfedcbee0b5aa"
+    }
+  ],
   "code": {
     "path": "tools/build_products.py",
     "commit": null,
-    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+    "sha256": "e215f079a89b4d030abb702abdd4f3ff0eeea6ab9198c1ca302c3c2e69e785f5"
   },
   "params": {
     "speeds": [
@@ -42,13 +48,15 @@
     "prep_wall_s": "median over 5 repetitions per recording, summed over 3 recordings (D-005 tempo_by_config)",
     "prep_saved": "1 - prep_wall_s(segments) / prep_wall_s(1 segment) at the same speed",
     "wer": "measured only at 2.0x with 1, 4 and 8 segments (D-006); blank elsewhere",
-    "wer_abs_diff_points": "|WER - WER with 1 segment| x 100"
+    "wer_abs_diff_points": "|WER - WER with 1 segment| x 100",
+    "wer_diff_points": "(WER - WER with 1 segment) x 100, signed; negative means fewer errors than with 1 segment",
+    "interval": "prep_saved: 95% percentile interval, bootstrap of the 5 timing repetitions per recording (10,000 resamples); wer_diff_points: 95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples); seed 20261222; rules/bootstrap-interval.yaml"
   },
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "fb3ae535aea3645bb29c9b33957a4d9a51c8573a6fd27f5772b2081170dfab03"
+      "sha256": "0b93416c48fdbd2e24f7e71d4e9708a7d87107e8a5aa689b8119970cd4f359ab"
     }
   ],
   "key": [
@@ -85,6 +93,22 @@
       "format": "0.0%"
     },
     {
+      "name": "prep_saved_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Time-compression wall time saved, lower 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "prep_saved_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Time-compression wall time saved, upper 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
       "name": "extra_out_ms",
       "role": "measure",
       "type": "float",
@@ -107,6 +131,30 @@
       "label": "WER difference from 1 segment",
       "unit": "percentage points",
       "format": "0.00"
+    },
+    {
+      "name": "wer_diff_points",
+      "role": "measure",
+      "type": "float",
+      "label": "WER minus WER with 1 segment",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "wer_diff_points_low",
+      "role": "measure",
+      "type": "float",
+      "label": "WER minus WER with 1 segment, lower 95% bound",
+      "unit": "percentage points",
+      "format": "0.00"
+    },
+    {
+      "name": "wer_diff_points_high",
+      "role": "measure",
+      "type": "float",
+      "label": "WER minus WER with 1 segment, upper 95% bound",
+      "unit": "percentage points",
+      "format": "0.00"
     }
   ],
   "charts": [
@@ -115,7 +163,7 @@
       "type": "line",
       "intent": "trend",
       "title": "Preparation time saved by number of segments",
-      "alt": "One line per speed factor (1.5x, 2.0x, 3.0x): the fraction of time-compression wall time saved over one segment at 1, 2, 4 and 8 parallel segments, with the H-002 threshold of 40% as a dashed line; at 4 segments every speed stays below 40%.",
+      "alt": "One line per speed factor (1.5x, 2.0x, 3.0x): the fraction of time-compression wall time saved over one segment at 1, 2, 4 and 8 parallel segments with its 95% interval as a band, and the H-002 threshold of 40% as a dashed line; at 4 segments the whole interval of every speed stays below 40%.",
       "x": {
         "column": "segments",
         "scale": "linear",
@@ -123,7 +171,9 @@
       },
       "y": [
         {
-          "column": "prep_saved"
+          "column": "prep_saved",
+          "low": "prep_saved_low",
+          "high": "prep_saved_high"
         }
       ],
       "series": "speed",
@@ -139,7 +189,8 @@
           "value": 0.4,
           "label": "H-002 needs 40% saved"
         }
-      ]
+      ],
+      "interval": "95% percentile interval, bootstrap of the 5 timing repetitions per recording (10,000 resamples)"
     },
     {
       "id": "extra-audio-by-segments",
@@ -168,8 +219,8 @@
       "id": "wer-diff-by-segments",
       "type": "line",
       "intent": "comparison",
-      "title": "WER difference from one segment at 2.0x",
-      "alt": "WER difference from the 1-segment transcript at 2.0x, in percentage points, for 1, 4 and 8 segments (the only settings transcribed), with the H-002 limit of 0.5 points as a dashed line; both 4 and 8 segments stay below it.",
+      "title": "WER change from one segment at 2.0x",
+      "alt": "WER at 2.0x with 4 and 8 segments minus the WER with 1 segment, in percentage points, with its 95% interval and the H-002 limits of plus and minus 0.5 points as dashed lines; both estimates are slightly negative (fewer errors), and both intervals reach below -0.5 points while staying below +0.5.",
       "x": {
         "column": "segments",
         "scale": "linear",
@@ -177,22 +228,29 @@
       },
       "y": [
         {
-          "column": "wer_abs_diff_points"
+          "column": "wer_diff_points",
+          "low": "wer_diff_points_low",
+          "high": "wer_diff_points_high"
         }
       ],
       "axes": {
         "y": {
-          "label": "WER difference (percentage points)",
-          "zero": true
+          "label": "WER minus WER with 1 segment (percentage points)"
         }
       },
       "references": [
         {
           "axis": "y",
           "value": 0.5,
-          "label": "H-002 limit 0.5 points"
+          "label": "H-002 limit +0.5 points"
+        },
+        {
+          "axis": "y",
+          "value": -0.5,
+          "label": "H-002 limit -0.5 points"
         }
-      ]
+      ],
+      "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples)"
     }
   ],
   "limits": [
@@ -209,14 +267,14 @@
       "severity": "info"
     },
     {
-      "text": "Three recordings, 5 repetitions each, medians; WER from one recognition run per file on one L40S (job 12781416), no confidence intervals.",
+      "text": "Three recordings, 5 timing repetitions each, medians; the prep_saved interval resamples those repetitions and covers run-to-run variation on this node only. WER comes from one recognition run per file on one L40S (job 12781416); its interval resamples 200-word blocks of the same three recordings and covers which words were sampled, not other recordings or other runs.",
       "severity": "warn"
     }
   ],
   "status": "ok",
   "status_note": "",
   "built_by": "kun-yu",
-  "built_at": "2026-12-21T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",

@@ -32,3 +32,12 @@ hpc-operator run report, Slurm log (the user's scratch path is replaced by `$HPC
 
 Scripts: `tools/asr_followup.py` (sha256 `07f72051...`, matches the env file), `tools/hpc/asr_followup.sbatch`
 (sha256 `5092cb03...`).
+
+## Errors per block (`derived/wer_blocks.csv`)
+
+For the intervals of `rules/bootstrap-interval.yaml`, the derive script also writes the errors of each alignment per
+block of 200 consecutive normalized reference words (`tools/wer_blocks.py`). Substitutions and deletions count in the
+block of the reference word they concern; an insertion counts in the block of the reference word it is inserted
+before, or in the last block when it follows the last word. Summed over the blocks of a recording and segments, the
+counts equal the row of `derived/wer_by_recording.csv`; the script stops if they do not. The block table was added on
+2026-12-22 from the same raw files; the other derived tables did not change.

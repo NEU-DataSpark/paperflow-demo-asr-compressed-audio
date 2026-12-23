@@ -13,24 +13,25 @@ basis:
   - {source: S-002, role: defines_method, locator: Model details, claim: "whisper-large-v3-turbo is Whisper large-v3 with the decoder pruned from 32 to 4 layers and fine-tuned, the model this study uses.", quote: "it's the exact same model, except that the number of decoding layers have reduced from 32 to 4."}
 expects: [P-004]
 decision_rule:
-  version: 1
-  frozen_at: 2026-12-21
-  frozen_sha256: 1428df6cd710d4cbdc17ee70ad66b1a1bb85df5b9b4f4f2599973524019399b0
+  version: 2
+  frozen_at: 2026-12-22T17:52:00-08:00
+  frozen_sha256: 5398f61d5c33e726ab25fe4acfc8658e53579e2dc2ff6450082e1a42a7a693a3
   frozen_by: kun-yu
-  frozen_version: 1
+  frozen_version: 2
   questions: [Q-005]
   tests:
-    - {id: T1, question: Q-005, product: P-004, where: {speed: "2.0"}, field: time_saved, op: ">=", value: 0.30}
-    - {id: T2, question: Q-005, product: P-004, where: {speed: "1.25"}, field: wer_rel_increase, op: "<=", value: 0.10}
-    - {id: T3, question: Q-005, product: P-004, where: {speed: "2.0"}, field: time_saved, op: "<", value: 0.30}
-    - {id: T4, question: Q-005, product: P-004, where: {speed: "1.25"}, field: wer_rel_increase, op: ">", value: 0.10}
+    - {id: T1, question: Q-005, product: P-004, where: {speed: "2.0"}, field: time_saved, op: ">=", value: 0.3}
+    - {id: T2, question: Q-005, product: P-004, where: {speed: "1.25"}, field: wer_rel_increase_high, op: "<=", value: 0.1}
+    - {id: T3, question: Q-005, product: P-004, where: {speed: "2.0"}, field: time_saved, op: "<", value: 0.3}
+    - {id: T4, question: Q-005, product: P-004, where: {speed: "1.25"}, field: wer_rel_increase_low, op: ">", value: 0.1}
   support_if: {all: [T1, T2]}
   refute_if: {any: [T3, T4]}
 changes:
   - {date: 2026-12-21, version: 1, what: "Created: under chunked batched decoding (chunk_length_s=30, batch_size=16), time_saved at 2.0x >= 0.30 and wer_rel_increase at 1.25x <= 0.10 (Q-005); P-004 columns: speed (key), wer, wer_rel_increase, time_saved", why: "Approved by the person on 2026-12-21 and frozen before any D-007 data was collected; written after the H-001 result, which showed that sequential decoding saves only 6% at 2.0x."}
+  - {date: 2026-12-22, version: 2, what: "The accuracy tests read the 95% interval of wer_rel_increase at 1.25x (upper bound at or below +10% to support, lower bound above +10% to refute) instead of the point estimate. The time tests are unchanged; time_saved has no interval because each setting ran once. The interval method is rules/bootstrap-interval.yaml (P-004 links it).", why: "A point estimate from three recordings let noise decide the accuracy test. Frozen again after the data was collected and judged under version 1, so it is a revision of the analysis, not a pre-registration; the person approved updating the demo to the current Paperflow guidance."}
 verdict:
   status: refuted
   judged_by: kun-yu
-  judged_at: 2026-12-21
+  judged_at: 2026-12-22
   evidence: [P-004]
-  reasons: "Refute test T3 holds: under chunked batched decoding the total time at 2.0x is 25.2% lower than at 1.0x (needed 30%). T2 holds (the pooled WER at 1.25x is 13.3% lower than at 1.0x, limit +10%). The chunked 1.0x baseline is itself weaker than sequential decoding (WER 8.1% against 5.2%, mostly insertions at chunk joins), so the negative WER change says the compressed audio has fewer join errors, not that it is recognized better. Chunked decoding at 1.0x already takes about half the time of sequential decoding. One run per recording and speed on one L40S, three recordings, no confidence intervals. The person confirmed the verdict on 2026-12-21."
+  reasons: "Judged under rule version 2, which reads the 95% interval of the relative WER increase (rules/bootstrap-interval.yaml) and was frozen on 2026-12-22, after the data was collected and judged under version 1 (W-RULE-LATE); version 1 gave the same verdict. Refute test T3 holds: under chunked batched decoding the total time at 2.0x is 25.2% lower than at 1.0x (needed 30%; one run per setting, no interval). T2 holds: at 1.25x the relative WER change is -13.3% with an interval of -25.4% to +0.8%, entirely below the +10% limit. The chunked 1.0x baseline is itself weaker than sequential decoding (WER 8.1% against 5.2%, mostly insertions at chunk joins), so the negative change says the compressed audio has fewer join errors, not that it is recognized better. Three recordings, one run per recording and speed on one L40S. The person approved updating the demo to rule version 2 on 2026-12-22."

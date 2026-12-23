@@ -13,13 +13,13 @@ The repository root is the root of the study. The study structure follows the Pa
 
 ## Results
 
-Each hypothesis had a decision rule that was frozen before its data was collected. All three are refuted:
+Each hypothesis had a decision rule that was frozen before its data was collected. On 2026-12-22 the rules were moved to version 2, which reads the bounds of a 95% bootstrap interval (`rules/bootstrap-interval.yaml`: 200-word blocks within each recording, resampled 10,000 times) instead of the point estimate. Version 2 was frozen after the data was seen, so `paperflow validate` reports it as `W-RULE-LATE`; version 1 gave the same verdicts. All three are refuted:
 
 | Hypothesis | Claim | What the data showed |
 | --- | --- | --- |
-| H-001 | With sequential decoding, WER stays within +10% relative up to 2.0x, and 2.0x saves at least 30% of the total time | WER rises 19.4% at 1.5x and 70.0% at 2.0x, and 2.0x saves only 6.0% of the time |
-| H-002 | Splitting the audio into 4 segments processed in parallel saves at least 40% of the ffmpeg time at 2.0x without changing WER | It saves 33.6% and leaves WER within 0.24 points; 8 segments save 46.5% (an observation outside the rule) |
-| H-003 | With chunked batched decoding, 2.0x saves at least 30% of the total time | It saves 25.2%. Chunked decoding alone is about twice as fast as sequential decoding, but its WER at 1.0x is higher (8.1% against 5.2%) |
+| H-001 | With sequential decoding, WER stays within +10% relative up to 2.0x, and 2.0x saves at least 30% of the total time | WER rises 19.4% at 1.5x (interval 15.6% to 23.6%) and 70.0% at 2.0x (60.9% to 80.8%), and 2.0x saves only 6.0% of the time (one run, no interval). At 1.25x the interval (5.9% to 12.7%) crosses the +10% limit, so that speed is undecided |
+| H-002 | Splitting the audio into 4 segments processed in parallel saves at least 40% of the ffmpeg time at 2.0x without changing WER | It saves 33.6% (interval 17.6% to 39.7%, entirely below 40%). The WER change is -0.24 points, but its interval (-0.65 to +0.11) reaches below -0.5, so the WER question is undecided. 8 segments save 46.5% (33.4% to 49.6%; an observation outside the rule) |
+| H-003 | With chunked batched decoding, 2.0x saves at least 30% of the total time | It saves 25.2% (one run, no interval). Chunked decoding alone is about twice as fast as sequential decoding, but its WER at 1.0x is higher (8.1% against 5.2%) |
 
 The report is in [`presentation/`](presentation/): `report.yaml` holds the sections and `text.md` the prose. Every number in the prose is a reference to a product cell. The generated overview of all objects is in [`overview/README.md`](overview/README.md), with the full graph in `overview/graph.mmd`. To read the study in a browser, run `docker compose up -d --build` and open http://localhost:8081 (see `docker-compose.yml`), or run `paperflow viewer`.
 
@@ -28,12 +28,12 @@ This table is a hand-written summary. The values of record are the products in `
 ## Rebuilding
 
 - `tools/score.py` and `tools/score_followup.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
-- `python3 tools/build_products.py` rebuilds the product tables. `paperflow seal P-00N` fills in their hashes.
+- `python3 tools/build_products.py` rebuilds the product tables, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `paperflow seal P-00N` fills in their hashes.
 - `paperflow validate` and `paperflow readme --out-dir overview --check` check the study. `paperflow graph --format gantt --out overview/schedule.mmd --check` checks the schedule chart.
 
 ## Team and schedule
 
-The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. It has one member, Kun Yu (`kun-yu`): name, role and period only. Every actor recorded in this study is him: `kun-yu` drafted, verified the sources, froze the rules, collected the data, built the products, judged the verdicts and wrote the report, all on 2026-12-21. Every stage is therefore finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
+The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. It has one member, Kun Yu (`kun-yu`): name, role and period only. Every actor recorded in this study is him: `kun-yu` drafted, verified the sources, froze the rules, collected the data, built the products, judged the verdicts and wrote the report on 2026-12-21, and on 2026-12-22 refroze the rules as version 2, rebuilt the products with intervals, judged again and revised the report. Every stage is therefore finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
 
 The audio files are not stored here. Their sources and SHA-256 hashes are recorded in `sources/` and in `data/D-001/raw/`.
 

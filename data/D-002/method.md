@@ -13,3 +13,12 @@ Derived from D-001 with `tools/score.py` (command in `dataset.yaml`, `derive.com
 
 The normalizer differs from the `whisper_english+aicr_v3` normalizer of the D-004 baseline, so the reference word
 counts differ slightly between the two (for example 9652 here and 9617 there for 23-1345).
+
+## Errors per block (`derived/wer_blocks.csv`)
+
+For the intervals of `rules/bootstrap-interval.yaml`, the derive script also writes the errors of each alignment per
+block of 200 consecutive normalized reference words (`tools/wer_blocks.py`). Substitutions and deletions count in the
+block of the reference word they concern; an insertion counts in the block of the reference word it is inserted
+before, or in the last block when it follows the last word. Summed over the blocks of a recording and speed, the
+counts equal the row of `derived/wer_by_recording.csv`; the script stops if they do not. The block table was added on
+2026-12-22 from the same raw files; the other derived tables did not change.

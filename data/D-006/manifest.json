@@ -2,6 +2,11 @@
   "schema_version": "1.0",
   "files": [
     {
+      "path": "derived/wer_blocks.csv",
+      "sha256": "ec9cc5423d67ae4b85ef0fd18ed122c3cf7c8ac0a528ad053d1928295450d36c",
+      "bytes": 11810
+    },
+    {
       "path": "derived/wer_by_recording.csv",
       "sha256": "8305851e406f320b0c19568d16ac594ee074e610c03a9ef573bf8ea819879280",
       "bytes": 434
@@ -92,5 +97,5 @@
       "bytes": 1211
     }
   ],
-  "dir_sha256": "638b6a0ba77ae160a379edc9d6657ed12610c13d8c9ad052c35b7d4706cba4a6"
+  "dir_sha256": "53f56e961cf3c2e0fd04bc3e1c523e25ea79484749c71fc3aaffb6d77bf0573a"
 }

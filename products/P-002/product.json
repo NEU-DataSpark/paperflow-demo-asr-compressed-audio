@@ -10,7 +10,7 @@
   "inputs": [
     {
       "ref": "D-002",
-      "sha256": "cf6f1a0e7f29204d7273073667e299078d13a65afde5243170508bfdfab36eb9"
+      "sha256": "9f2f14d17ce00bc9eb9a382c915a0d8af0c35e1870f20a3ad71a5503ddb25dac"
     },
     {
       "ref": "D-004",
@@ -21,7 +21,7 @@
   "code": {
     "path": "tools/build_products.py",
     "commit": null,
-    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+    "sha256": "e215f079a89b4d030abb702abdd4f3ff0eeea6ab9198c1ca302c3c2e69e785f5"
   },
   "params": {
     "speed": "1.0",
@@ -124,7 +124,7 @@
   "status": "ok",
   "status_note": "",
   "built_by": "kun-yu",
-  "built_at": "2026-12-21T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",

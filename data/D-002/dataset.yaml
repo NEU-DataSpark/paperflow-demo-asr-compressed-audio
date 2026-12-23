@@ -40,4 +40,16 @@ tables:
       - {name: insertions, type: int, role: measure}
       - {name: errors, type: int, role: measure}
       - {name: wer, type: float, role: measure}
+  - name: wer_blocks
+    file: derived/wer_blocks.csv
+    key: [docket, speed, block]
+    columns:
+      - {name: docket, type: string, role: key}
+      - {name: speed, type: string, role: key}
+      - {name: block, type: int, role: key, label: "index of the block of 200 normalized reference words within the recording, from 0"}
+      - {name: n_ref_words, type: int, role: measure, label: "reference words in the block (200, fewer in the last block)"}
+      - {name: substitutions, type: int, role: measure}
+      - {name: deletions, type: int, role: measure}
+      - {name: insertions, type: int, role: measure, label: "insertions before a reference word of the block (after the last word: the last block)"}
+      - {name: errors, type: int, role: measure}
 derive: {command: "uv run --no-project --with transformers==5.19.0 --with jiwer==4.0.0 python tools/score.py"}

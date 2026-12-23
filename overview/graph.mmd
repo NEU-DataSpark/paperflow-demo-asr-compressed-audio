@@ -33,6 +33,9 @@ flowchart LR
     D_006["D-006<br/>Recognition of spli…"]
     D_007["D-007<br/>Recognition under c…"]
   end
+  subgraph grp_rule["Rules"]
+    rule_bootstrap_interval["rule bootstrap-interval"]
+  end
   subgraph grp_P["Products"]
     P_001["P-001<br/>Pooled WER and tota…"]
     P_002["P-002<br/>1.0x WER against an…"]
@@ -66,14 +69,17 @@ flowchart LR
   P_001 -->|"input"| D_003
   P_001 -->|"answers"| Q_001
   P_001 -->|"answers"| Q_002
+  P_001 -->|"rule"| rule_bootstrap_interval
   P_002 -->|"input"| D_002
   P_002 -->|"input"| D_004
   P_003 -->|"input"| D_005
   P_003 -->|"input"| D_006
   P_003 -->|"answers"| Q_003
   P_003 -->|"answers"| Q_004
+  P_003 -->|"rule"| rule_bootstrap_interval
   P_004 -->|"input"| D_007
   P_004 -->|"answers"| Q_005
+  P_004 -->|"rule"| rule_bootstrap_interval
   Q_001 -->|"needs"| D_002
   Q_001 -->|"needs"| D_004
   Q_001 -->|"part of"| H_001
@@ -97,11 +103,13 @@ flowchart LR
   classDef c_H stroke-width:1px
   classDef c_Q stroke-width:1px
   classDef c_D stroke-width:1px
+  classDef c_rule stroke-width:1px
   classDef c_P stroke-width:1px
   classDef c_R stroke-width:1px
   class S_001,S_002,S_004,S_005,S_006,S_007,S_008,S_009,S_010,S_011,S_012 c_S
   class H_001,H_002,H_003 c_H
   class Q_001,Q_002,Q_003,Q_004,Q_005 c_Q
   class D_001,D_002,D_003,D_004,D_005,D_006,D_007 c_D
+  class rule_bootstrap_interval c_rule
   class P_001,P_002,P_003,P_004 c_P
   class R_1,R_2,R_3 c_R

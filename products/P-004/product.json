@@ -13,14 +13,20 @@
   "inputs": [
     {
       "ref": "D-007",
-      "sha256": "8f3e6d194ee93ca7eba91659c8516d27fe9cf1740fe87ea6cb62fb1461e7b489"
+      "sha256": "a7a883a5bd81529ae14a421703da16e240d6136e57f9d563d550d5b2f2510551"
     }
   ],
-  "rules": [],
+  "rules": [
+    {
+      "name": "bootstrap-interval",
+      "version": 1,
+      "sha256": "cca521c48d9af95016bb53be115d48b8370f6995a0e6224482ebfedcbee0b5aa"
+    }
+  ],
   "code": {
     "path": "tools/build_products.py",
     "commit": null,
-    "sha256": "7725afadd3eef3199acdcf4f20b0bc9eeaeab28f05a82b878efd7bbe286f8bea"
+    "sha256": "e215f079a89b4d030abb702abdd4f3ff0eeea6ab9198c1ca302c3c2e69e785f5"
   },
   "params": {
     "speeds": [
@@ -33,13 +39,14 @@
     "wer_pooling": "total errors / total reference words over 3 recordings",
     "time_saved": "1 - total_s(speed) / total_s(1.0), both chunked",
     "wer_sequential": "pooled WER of the sequential decoding in D-002, for comparison",
-    "total_s_sequential": "total time of the sequential decoding in D-003, for comparison"
+    "total_s_sequential": "total time of the sequential decoding in D-003, for comparison",
+    "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples), seed 20261222; rules/bootstrap-interval.yaml"
   },
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "f05ba7774f1551932efca32b990b88563cd5c3df37afafb961d9a37c1c5304f8"
+      "sha256": "9cde157ab9da01ebe799d4506d9bd1f9ae36862064b665d3ce49b53eea7cdaf9"
     }
   ],
   "key": [
@@ -61,10 +68,42 @@
       "format": "0.0%"
     },
     {
+      "name": "wer_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER (chunked batched), lower 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Pooled WER (chunked batched), upper 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
       "name": "wer_rel_increase",
       "role": "measure",
       "type": "float",
       "label": "Relative WER increase over chunked 1.0x",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase_low",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over chunked 1.0x, lower 95% bound",
+      "unit": "ratio",
+      "format": "0.0%"
+    },
+    {
+      "name": "wer_rel_increase_high",
+      "role": "measure",
+      "type": "float",
+      "label": "Relative WER increase over chunked 1.0x, upper 95% bound",
       "unit": "ratio",
       "format": "0.0%"
     },
@@ -132,7 +171,9 @@
       "y": [
         {
           "column": "wer",
-          "label": "Chunked batched"
+          "label": "Chunked batched",
+          "low": "wer_low",
+          "high": "wer_high"
         },
         {
           "column": "wer_sequential",
@@ -144,7 +185,8 @@
           "label": "Pooled WER",
           "zero": true
         }
-      }
+      },
+      "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples); drawn for chunked batched decoding only (the sequential interval is in P-001)"
     },
     {
       "id": "time-batched-vs-sequential",
@@ -179,14 +221,16 @@
       "type": "scatter",
       "intent": "tradeoff",
       "title": "Time saved against relative WER increase (chunked batched)",
-      "alt": "One point per speed factor with chunked batched decoding: total time saved vs chunked 1.0x on the x axis and relative WER increase on the y axis, with the H-003 thresholds of 30% time saved and +10% WER as dashed lines; no point reaches 30% saved, and at 2.0x the WER rises above +10%.",
+      "alt": "One point per speed factor with chunked batched decoding: total time saved vs chunked 1.0x on the x axis and relative WER increase with its 95% interval on the y axis, with the H-003 thresholds of 30% time saved and +10% WER as dashed lines; no point reaches 30% saved, the interval at 1.25x stays below +10%, and at 2.0x the whole interval lies above it.",
       "x": {
         "column": "time_saved",
         "scale": "linear"
       },
       "y": [
         {
-          "column": "wer_rel_increase"
+          "column": "wer_rel_increase",
+          "low": "wer_rel_increase_low",
+          "high": "wer_rel_increase_high"
         }
       ],
       "references": [
@@ -200,7 +244,8 @@
           "value": 0.3,
           "label": "H-003 needs 30% saved"
         }
-      ]
+      ],
+      "interval": "95% percentile interval, stratified paired block bootstrap over 200-word blocks of the three recordings (10,000 resamples); time saved has no interval (one run)"
     }
   ],
   "limits": [
@@ -217,7 +262,7 @@
       "severity": "warn"
     },
     {
-      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from U.S. Supreme Court oral arguments; no confidence intervals.",
+      "text": "Three recordings (about 2.65 hours, 30,369 reference words) from U.S. Supreme Court oral arguments. The 95% WER intervals resample 200-word blocks within these recordings and cover which words were sampled, not other recordings or domains; time_saved has no interval (one run per setting), and the H-003 time test reads the value.",
       "severity": "warn"
     },
     {
@@ -228,7 +273,7 @@
   "status": "ok",
   "status_note": "",
   "built_by": "kun-yu",
-  "built_at": "2026-12-21T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",
