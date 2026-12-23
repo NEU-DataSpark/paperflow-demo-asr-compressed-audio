@@ -6,11 +6,9 @@ reviewer: ai
 agent: claude
 model: claude-opus-5-5
 effort: max
-gist: "Main claim overreaches for chunked decoding: at 1.25x–1.5x, WER falls below chunked 1.0x (T2 passes), so no accuracy is lost; report their time_saved and judge all settings on one time–WER frontier."
+gist: Decoding ran without temperature fallback (D-001), Whisper's guard against the repetition loops S-007 ties to time stretch; report S/D/I per factor and rerun key factors with it on.
 concerns:
-  - PS-2
-  - PS-6
-  - PS-9
-  - asr:H-003
-  - asr:P-004
+  - PS-3
+  - asr:D-001
+  - asr:H-001
 disposition: pending

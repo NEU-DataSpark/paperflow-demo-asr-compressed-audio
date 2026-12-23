@@ -6,10 +6,10 @@ reviewer: ai
 agent: claude
 model: claude-opus-5-5
 effort: max
-gist: Times are single-file latency in the HF pipeline, not GPU throughput; the saving rose from 6.0% to 25.2% once chunks were batched, so measure throughput with many files batched or scope the claim.
+gist: The 2.0x saving rose from 6.0% (sequential) to 25.2% (batch-16 chunks); larger batches may pass 30%, and 'token generation dominates' is unmeasured. Time encoder vs decoder before generalizing.
 concerns:
+  - PS-6
   - PS-7
   - PS-9
-  - asr:H-001
   - asr:H-003
 disposition: pending

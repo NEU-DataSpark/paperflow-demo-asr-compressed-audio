@@ -6,10 +6,10 @@ reviewer: ai
 agent: claude
 model: claude-opus-5-5
 effort: high
-gist: "'Token generation dominates' is asserted, not measured, and may be HF-pipeline overhead (batch 1); report the encoder/decoder time split, or scope the title from 'Whisper' to this pipeline."
+gist: Nothing measures the claim that token generation dominates. Extra or hallucinated tokens at high speeds could also cancel the saving. Report n_hyp_words and encoder vs decoder time per factor.
 concerns:
   - PS-4
   - PS-7
-  - asr:D-003
-  - asr:H-001
+  - asr:D-001
+  - asr:P-001
 disposition: pending

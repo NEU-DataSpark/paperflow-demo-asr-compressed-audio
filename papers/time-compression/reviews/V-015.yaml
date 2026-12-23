@@ -6,9 +6,9 @@ reviewer: ai
 agent: claude
 model: claude-opus-5-5
 effort: high
-gist: H-003 is refuted on one unreplicated timing (25.2% vs 30%), the same noise problem the rules were revised to avoid for WER; repeat the timings or report the time test as undecided.
+gist: The abstract says it tests the tip, but the tip (S-004) is about per-minute API cost, which compression cuts by design. Reframe the paper as a test of local processing time only.
 concerns:
-  - PS-6
-  - asr:H-003
-  - asr:P-004
+  - PS-1
+  - PS-2
+  - asr:S-004
 disposition: pending

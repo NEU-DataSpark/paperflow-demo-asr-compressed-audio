@@ -6,11 +6,11 @@ reviewer: ai
 agent: claude
 model: claude-opus-5-5
 effort: high
-gist: Main claim says chunked decoding doesn't change the verdict, yet under it 1.25x/1.5x compression lowers WER and still saves time; H-003 failed only the 30% bar at 2.0x. Narrow the claim.
+gist: "The claim that chunked decoding does not change the picture goes too far: H-003's accuracy test passed and compression lowered chunked WER while saving time. Narrow the claim; report 1.5x."
 concerns:
-  - PS-1
   - PS-6
   - PS-9
+  - PS-1
   - asr:H-003
   - asr:P-004
 disposition: pending
