@@ -25,10 +25,12 @@ The report is in [`presentation/`](presentation/): `report.yaml` holds the secti
 
 This table is a hand-written summary. The values of record are the products in `products/`.
 
+Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions of the paper in [`papers/`](papers/) and came after these verdicts. They are exploratory: they answer no question and test no hypothesis, so they do not change the table above.
+
 ## Rebuilding
 
-- `tools/score.py` and `tools/score_followup.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
-- `python3 tools/build_products.py` rebuilds the product tables, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `paperflow seal P-00N` fills in their hashes.
+- `tools/score.py`, `tools/score_followup.py`, `tools/score_revision.py` and `tools/score_diag.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
+- `python3 tools/build_products.py` rebuilds products P-001 to P-004, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `tools/revision_products.py` rebuilds the exploratory products P-005 to P-015. `paperflow seal P-00N` fills in their hashes.
 - `paperflow validate` and `paperflow readme --out-dir overview --check` check the study. `paperflow graph --format gantt --out overview/schedule.mmd --check` checks the schedule chart.
 
 ## Team and schedule
