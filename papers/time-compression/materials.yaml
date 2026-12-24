@@ -43,3 +43,5 @@ items:
   - {ref: asr:D-014, role: method, note: "Encoder calls and rows, added after the verdicts"}
   - {ref: asr:D-013, role: method, note: "Parallel-segment timing with a node load record, added after the verdicts"}
   - {ref: asr:D-012, role: method, note: "Temperature fallback counted and timed against greedy decoding, added after the verdicts"}
+  - {ref: asr:S-013, role: dropped, note: "Baseline source added to H-002 after the verdicts; not cited in the paper"}
+  - {ref: asr:S-014, role: dropped, note: "Counterexample source added to H-003 after the verdicts; not cited in the paper"}

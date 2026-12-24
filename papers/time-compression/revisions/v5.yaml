@@ -1,0 +1,18 @@
+schema_version: "1.0"
+version: v5
+from: v4
+items:
+  - id: A-1
+    comments: []
+    reason: Added a baseline source to H-002 (S-013) and a counterexample source to
+      H-003 (S-014) after the verdicts, so that each basis holds material
+      against its hypothesis. Rules, verdicts and paper text did not change, and
+      the paper does not cite the two sources.
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - asr:H-002
+      - asr:H-003
+      - asr:S-013
+      - asr:S-014
