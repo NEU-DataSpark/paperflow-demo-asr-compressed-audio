@@ -1,0 +1,34 @@
+schema_version: "1.0"
+version: v3
+based_on: v2
+studies:
+  asr:
+    commit: 4442669fc9bb903fe0aec8b6bb9ab13a008c6252
+objects:
+  - ref: asr:H-001
+    sha256: 14dc0d2a3c71ffe0b11d7240160efcdd97277b8c765eb4711771b8f472cfb056
+  - ref: asr:H-002
+    sha256: d072829f16e197edb38b6770455afd71a8bd2bf5517b3c5a1cbe06d5181c39c6
+  - ref: asr:H-003
+    sha256: 4eb534a7a953ea41df45504674a91956ffa0b8aebf18283f61ddd6dd770badd0
+  - ref: asr:P-001
+    sha256: 9b8845c2c588927999e3becaa6f7e8f865818b343407bca20a3078b4500d0419
+  - ref: asr:P-003
+    sha256: 5b7dce27b135853971e6a4bc0898bab32eb102fa1417b0a6b3c3d7324bc36be9
+  - ref: asr:P-004
+    sha256: 3e82343df39b87c945670eb637f6e847796a50f852f587c8b198c8e9875d81f1
+  - ref: asr:P-005
+    sha256: 8576f5da0e4ce3d48f78f98caeb3751c60603ac36b89c9e7d10e0550c0d66fb8
+  - ref: asr:P-008
+    sha256: 07c1f18943722ef82e9a48b62bc914c1bd8802eea8c40708116cd33904ebbfa6
+  - ref: asr:S-004
+    sha256: a773b8e23be4ecb258c228de74622c1b22dfc9186ce0f7c98f8ed4ea7127e650
+files:
+  - path: POSTER.yaml
+    sha256: 0084626ba85bcac0b7fcf1a98bc59e248e91024a790cc664d58cfd8ce6a07ebf
+  - path: assets/pipeline.svg
+    sha256: 5a1fe464d88dc564c20441e50c03c4588732640f028917fdb48728178314e2ea
+  - path: panels.yaml
+    sha256: 10afc8c5af50a6b80d87f4fd0f7c0e66df3dc36a6cba6448b958854461db94ff
+  - path: text.md
+    sha256: 6d5955494eb3ac882589e180f7d6a33864254ab65c5f741553ea132ecc9a453d
