@@ -11,6 +11,11 @@ lifecycle: registered
 registered_at: 2026-12-21
 basis:
   - {source: S-002, role: defines_method, locator: Model details, claim: "whisper-large-v3-turbo is Whisper large-v3 with the decoder pruned from 32 to 4 layers and fine-tuned, the model this study uses.", quote: "it's the exact same model, except that the number of decoding layers have reduced from 32 to 4."}
+  - source: S-014
+    role: counterexample
+    locator: Model Details
+    claim: "The model card says that in Distil-Whisper, which keeps Whisper's encoder-decoder design, the decoder runs once per generated token and accounts for over 90% of inference time. Reading for this hypothesis: time compression does not reduce the tokens to generate, which puts a 30% total saving in doubt; the card does not measure time compression. Added on 2026-12-23, after the verdict."
+    quote: the decoder accounts for over 90% of total inference time
 expects: [P-004]
 decision_rule:
   version: 2

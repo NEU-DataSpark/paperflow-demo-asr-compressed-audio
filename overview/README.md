@@ -10,7 +10,7 @@ Measure how much faster and cheaper automatic speech recognition becomes when th
 
 | Kind | Count |
 | --- | --- |
-| Source | 11 |
+| Source | 13 |
 | Hypothesis | 3 |
 | Question | 5 |
 | Dataset | 14 |
@@ -27,8 +27,8 @@ The complete graph of every reference, including rules and report links, is in [
 | ID | Title | Recorded verdict | Basis | Questions | Products |
 | --- | --- | --- | --- | --- | --- |
 | H-001 | ASR accuracy holds up to a knee speed factor, then drops sharply | refuted | S-001, S-002, S-004, S-005, S-006, S-007, S-008, S-009 | Q-001, Q-002 | P-001 |
-| H-002 | Splitting the audio and changing its tempo in parallel cuts the time-compression step without changing WER | refuted | S-009 | Q-003, Q-004 | P-003 |
-| H-003 | With chunked batched decoding, time compression saves at least 30% of the total time at 2.0x | refuted | S-002 | Q-005 | P-004 |
+| H-002 | Splitting the audio and changing its tempo in parallel cuts the time-compression step without changing WER | refuted | S-009, S-013 | Q-003, Q-004 | P-003 |
+| H-003 | With chunked batched decoding, time compression saves at least 30% of the total time at 2.0x | refuted | S-002, S-014 | Q-005 | P-004 |
 
 ## Questions
 
@@ -101,6 +101,8 @@ The complete graph of every reference, including rules and report links, is in [
 | S-010 | Oral argument in Rivers v. Guerrero, No. 23-1345 | other | unverified | - |
 | S-011 | Oral argument in Connelly v. United States, No. 23-146 | other | unverified | - |
 | S-012 | Oral argument in United States v. Miller, No. 23-824 | other | unverified | - |
+| S-013 | FFmpeg Changelog, version 7.0 | web | verified | H-002 |
+| S-014 | distil-whisper/distil-large-v3 model card | web | verified | H-003 |
 
 ## Report sections
 

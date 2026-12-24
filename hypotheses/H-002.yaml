@@ -11,6 +11,11 @@ lifecycle: registered
 registered_at: 2026-12-21
 basis:
   - {source: S-009, role: defines_method, locator: section 8.65 atempo, claim: "atempo changes tempo without changing pitch; above 2x a single instance skips samples, so factors above 2.0x are built by chaining two instances.", quote: Note that tempo greater than 2 will skip some samples rather than blend them in.}
+  - source: S-013
+    role: baseline
+    locator: version 7.0
+    claim: "From FFmpeg 7.0 the ffmpeg command-line tool runs demuxing, decoding, filtering, encoding and muxing in parallel. Reading for this hypothesis: the one-process baseline (FFmpeg 7.1.1 here) can already use more than one core, so splitting may gain less than the segment count suggests. Added on 2026-12-23, after the verdict."
+    quote: demuxing, decoding, filtering, encoding, and muxing in the ffmpeg CLI now all run in parallel
 expects: [P-003]
 decision_rule:
   version: 2

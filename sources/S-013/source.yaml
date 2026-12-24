@@ -1,0 +1,18 @@
+id: S-013
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: FFmpeg Changelog, version 7.0
+  container-title: "FFmpeg"
+url: https://github.com/FFmpeg/FFmpeg/blob/n7.0/Changelog
+accessed: 2026-12-23
+copy: {file: original.txt, sha256: 4827055f1d0d3780255582d6e61780e7031932b013c682f8dec6f3fe796d5511, text: text.txt, text_sha256: 4827055f1d0d3780255582d6e61780e7031932b013c682f8dec6f3fe796d5511}
+license_note: "Changelog of the FFmpeg source tree at tag n7.0, by the FFmpeg developers; FFmpeg is licensed under LGPL v2.1 or later (LICENSE.md of the same tag). text.txt is an identical plain-text copy"
+verified:
+  status: verified
+  by: kun-yu
+  date: 2026-12-23
+  method: read
+tags: [ffmpeg, baseline, added-after-verdict]

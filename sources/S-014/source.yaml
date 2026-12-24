@@ -1,0 +1,18 @@
+id: S-014
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: distil-whisper/distil-large-v3 model card
+  container-title: "Hugging Face"
+url: https://huggingface.co/distil-whisper/distil-large-v3
+accessed: 2026-12-23
+copy: {file: original.md, sha256: 5b9efbb5f4c3d41cd6db4ce50e4721b0b95be21c4c1b1b1609d75f4225cb3b0c, text: text.txt, text_sha256: 5b9efbb5f4c3d41cd6db4ce50e4721b0b95be21c4c1b1b1609d75f4225cb3b0c}
+license_note: "README.md of the distil-whisper/distil-large-v3 repository on Hugging Face at revision 8d451f7dd78e428d06b6b2f4ee2b2b43f24932f5, licensed MIT; text.txt is an identical plain-text copy"
+verified:
+  status: verified
+  by: kun-yu
+  date: 2026-12-23
+  method: read
+tags: [whisper, latency, counter, added-after-verdict]
