@@ -37,4 +37,4 @@ One model, three recordings from one domain. Times are from one run per setting.
 
 ## study
 
-Every number and verdict on this sheet is read from the records of the study: `github.com/paperflow-org/paperflow-demo-asr-compressed-audio`
+Every number and verdict on this sheet is read from the records of the study: `github.com/paperflow-org/research-asr-compressed-audio`
