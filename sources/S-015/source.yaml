@@ -12,7 +12,7 @@ csl:
   issued: {date-parts: [[2023]]}
 url: https://arxiv.org/abs/2403.02938
 accessed: 2026-12-24
-license_note: "Authors hold the copyright; the arXiv page was read through a web fetch tool and no copy is stored (link-only)"
+license_note: "arXiv non-exclusive distribution licence, ACM copyright: no redistribution; the PDF was read and no copy is stored (link-only)"
 verified:
   status: unverified
   by: kun-yu

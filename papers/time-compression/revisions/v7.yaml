@@ -1,0 +1,19 @@
+schema_version: "1.0"
+version: v7
+from: v6
+items:
+  - id: A-1
+    comments: []
+    reason: "Corrected the description of two related works after reading them: the
+      robustness benchmark (S-018) reports tempo results only averaged over the
+      factors, and AIx Speed (S-015) varies speed per phoneme using a recognizer
+      score. Dropped S-018 from the Discussion sentence on errors at mild
+      factors."
+    visibility: internal
+    status: done
+    changes:
+      - PS-11
+      - PS-7
+      - asr:S-015
+      - asr:S-018
+      - asr:I-001

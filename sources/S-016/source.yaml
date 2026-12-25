@@ -14,10 +14,15 @@ csl:
   issued: {date-parts: [[2023]]}
 url: https://arxiv.org/abs/2303.00747
 accessed: 2026-12-24
-license_note: "Authors hold the copyright; the arXiv page was read through a web fetch tool and no copy is stored (link-only)"
+copy:
+  file: original.pdf
+  sha256: 796e7f6c47c4bf98dbfec88cd73abe07dc546e3a96550964d7b910a9e0c7a85c
+  text: text.txt
+  text_sha256: 01edcc7fe0657304d0a19f7e7a3f4698a143b23b0b0b08df22639eb964608a05
+license_note: "arXiv 2303.00747v2, CC BY 4.0 (Bain, Huh, Han, Zisserman); text.txt is a plain-text extract made with pdftotext"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
   date: 2026-12-24
-  method: quote-check
+  method: read
 tags: [batched-decoding, prior-work]

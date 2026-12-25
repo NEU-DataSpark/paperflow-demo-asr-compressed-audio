@@ -14,10 +14,15 @@ csl:
   DOI: "10.1186/s13636-026-00458-1"
 url: https://doi.org/10.1186/s13636-026-00458-1
 accessed: 2026-12-24
-license_note: "Authors hold the copyright; a PDF copy was read and no copy is stored (link-only)"
+copy:
+  file: original.pdf
+  sha256: 02d76adc9c192339415a6ea245d8ea723e2d544696d6ce1544a95b71459c6af2
+  text: text.txt
+  text_sha256: 9d22c5c355ddd66c7fbd60170cbe2529f42a3e0b0e5c275d7b2ec333ce111da3
+license_note: "CC BY-NC-ND 4.0 (© The Authors 2026); original.pdf is the unmodified article, kept for non-commercial research; text.txt is the same text converted with pdftotext"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
   date: 2026-12-24
-  method: quote-check
+  method: read
 tags: [speech-rate, wer, prior-work]

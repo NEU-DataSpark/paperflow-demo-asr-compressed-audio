@@ -1,0 +1,1545 @@
+Katkov et al.
+Journal on Audio, Speech, and Music Processing
+https://doi.org/10.1186/s13636-026-00458-1
+
+(2026) 2026:28
+
+EMPIRICAL RESEARCH
+
+Journal on Audio,
+Speech, and Music Processing
+
+Open Access
+
+Speech recognition in adverse conditions:
+synthetic transformations and real
+environmental noise
+Sergei Katkov1* , Antonio Liotta1* and Alessandro Vietti1
+
+Abstract
+While automatic speech recognition (ASR) systems have achieved impressive performance under clean conditions,
+their reliability in acoustically challenging environments remains an open concern—particularly in multilingual
+settings. This work presents a comparative evaluation of several modern ASR models, including Whisper variants,
+QuartzNet, and Conformer-based architectures, under a range of controlled synthetic transformations and real-world
+environmental noises. Using the Common Voice 17.0 dataset in English, Italian, and German, we assess recognition
+robustness under additive white noise, pitch shifts, time-stretching, and ecologically valid background recordings
+(office, cafe, traffic) from the DEMAND dataset. Word error rate (WER) is computed across a spectrum of signal-tonoise ratios, with confidence intervals derived via bootstrap resampling to estimate variability. Unlike many studies
+that evaluate complete speech pipelines (enhancement front-ends followed by ASR or task-specific fine-tuning), we
+deliberately focus on off-the-shelf pretrained models without additional front-end processing or adaptation. This design
+isolates the intrinsic robustness of the ASR architectures themselves and provides a clean baseline against which
+future enhancement or fine-tuning strategies can be compared. To support the interpretation of extreme-noise
+regimes, we additionally incorporate a perceptually motivated glimpse proportion analysis, which quantifies
+the amount of locally audible speech under different noise types and signal-to-noise ratios. This auxiliary analysis
+is used to contextualize recognition failures in terms of acoustic masking rather than model performance alone.
+Finally, we include a limited supervised fine-tuning study on English speech for a subset of models, not as a primary
+contribution, but to illustrate how standard adaptation shifts robustness trends relative to the inference-only baseline.
+Our analysis highlights model- and language-specific response patterns to distortion, with larger models generally
+exhibiting greater robustness, yet still susceptible to temporal and spectral changes. Notably, models showed higher
+stability on Italian and German, which we hypothesize may be due to more regular phoneme-to-grapheme mappings in these languages. The findings provide actionable insights into failure modes under distortion, informing
+the design of more robust ASR systems for deployment in diverse auditory scenarios.
+Keywords Automatic speech recognition, Multilingual speech, Acoustic robustness, Whisper, Conformer,
+Environmental noise, Speech distortion
+
+*Correspondence:
+Sergei Katkov
+sergei.katkov@student.unibz.it
+Antonio Liotta
+antonio.liotta@unibz.it
+1
+Free University of Bozen-Bolzano, Bolzano, Italy
+
+1 Introduction
+Automatic speech recognition (ASR) systems have
+achieved remarkable progress in recent years, particularly with the emergence of large-scale transformer-based
+models such as Whisper [1], wav2vec 2.0 [2], and Conformer [3]. These architectures have pushed the limits
+of transcription accuracy on clean and well-controlled
+
+© The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long
+as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if
+you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or
+parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated
+otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not
+permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To
+view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+speech recordings, while also enabling multilingual capabilities without extensive language-specific engineering.
+Despite this progress, ASR models still struggle under
+real-world conditions where speech is often affected by
+environmental noise, reverberation, speech rate variation, and other distortions. This performance drop
+is especially problematic in multilingual applications,
+where phonological and orthographic features interact
+differently with acoustic degradations.
+To develop robust systems—defined here as those
+maintaining low word error rates and stable outputs
+under acoustic distortions—recent studies have explored
+augmentation techniques [4], denoising front-ends [5],
+and architectural enhancements for improved robustness [6, 7]. Large-scale robustness benchmarks such as
+the CHiME challenges [8, 9] and the Speech Robustness Bench (SRB) [10] have further highlighted the gap
+between clean-condition performance and behavior
+under realistic noise. However, these efforts often focus
+on monolingual settings, overlook realistic background
+environments such as cafes or traffic, or apply distortions
+without precise control over signal-to-noise ratio (SNR).
+Furthermore, most evaluations report average word error
+rates (WER) without assessing the statistical variability of
+predictions, which limits insights into prediction stability
+or model uncertainty. The need for comprehensive and
+statistically sound robustness evaluation across diverse
+languages and distortion types remains largely unmet.
+In this work we address this gap by systematically
+benchmarking the robustness of eight off-the-shelf ASR
+models across three languages and seven distortion families. Our goal is not to optimise absolute WER through
+model-specific front-ends or fine-tuning, but rather to
+characterise where and how current architectures fail
+when deployed “as is” in adverse conditions. This baseline perspective is directly relevant for practitioners who
+may not have the resources to adapt large models, yet still
+need to select between Whisper-, Conformer-, or CNNbased systems.
+In this paper, we present a multilingual and statistically-grounded robustness analysis of eight modern ASR
+models, including four Whisper variants, Conformerbased architectures, and QuartzNet. We investigate
+model behavior under both synthetic distortions—white
+noise, pitch shift, time-stretching—and ecologically valid
+background recordings such as office, traffic, and cafe
+noise. Experiments are conducted on the Common Voice
+17.0 test sets for English, Italian, and German, covering a
+wide range of speaker accents and recording conditions.
+We report WER along with confidence intervals to quantify output variability and identify failure modes such as
+hallucinations and insertion bursts. We focus on inference-only evaluation of pretrained checkpoints, leaving
+
+Page 2 of 26
+
+enhancement-based front-ends and fine-tuning with
+noisy data as complementary follow-up directions. Our
+goal is to support robust ASR deployment across languages and environments by highlighting model-specific
+and language-specific vulnerabilities.
+The main contributions of this paper are as follows:
+• We perform a comparative robustness benchmark of
+eight state-of-the-art ASR models (Whisper variants,
+Conformer-based models, QuartzNet) across three
+languages (English, Italian, German) and seven distortion families (three environmental noises and four
+synthetic transformations).
+• We use carefully calibrated SNR-controlled noise
+addition and explicit parameter sweeps for pitch and
+time-stretch, covering both realistic and extreme
+stress-test conditions.
+• We provide statistically grounded results by reporting non-parametric bootstrap confidence intervals
+for WER across all configurations, thereby quantifying prediction variability and stability.
+• We analyse cross-language robustness patterns and
+discuss how phoneme-to-grapheme regularity and
+training regimes may interact with acoustic distortions.
+
+2 Related work
+The Whisper model [1] marked a milestone in ASR by
+demonstrating strong zero-shot multilingual performance, aided by large-scale supervised training and
+exposure to a variety of audio conditions. Its robustness was initially evaluated using the Audio Degradation Toolbox [11], which introduced synthetic noise and
+reverberation. Further work [4] explored augmentations
+such as speed and pitch changes, while Conformer-based
+pipelines were enhanced with denoising modules [5, 6]
+to tackle noisy conditions more explicitly. Despite these
+advances, systematic evaluations across multiple languages and distortion types remain rare.
+Several studies have investigated the limitations of
+Whisper models under adverse acoustic conditions.
+[12] examined multiple ASR architectures in Italian and
+reported that even high-performing models degrade
+substantially in the presence of intense noise and reverberation. A more focused assessment in [13] analyzed
+Whisper’s behavior under transformations such as pitch
+shift, time stretch, and varying input lengths, revealing performance drops especially under chunk-length
+variation and strong distortions. While both works
+highlight important weaknesses, their evaluations are
+either language-specific or centered solely on Whisper. A
+broader multilingual perspective is offered in [14], which
+compares Whisper, Conformer, and QuartzNet across
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+English, Italian, and German. However, that study does
+not cover real-world environmental noise types (e.g., traffic, office), and lacks confidence interval analysis. Our
+work extends these contributions by combining a broader
+set of environmental noises with calibrated SNR control
+and by providing bootstrap-based confidence intervals
+for all model–language–distortion configurations.
+More recent benchmarks attempt to formalize ASR
+robustness testing. The Speech Robustness Bench
+(SRB) [10] evaluates several models under a wide spectrum of distortions—including additive noise, reverberation, time-based transformations, and adversarial
+perturbations—across multiple datasets. While comprehensive in coverage, SRB primarily targets English and
+focuses on architectural variants of wav2vec-style models, leaving multilingual and Whisper-family evaluations
+less explored. Another line of work, Whisper-AT [15],
+demonstrates that Whisper encoders retain background
+noise information rather than filtering it out, enabling
+joint modeling of transcription and audio tagging. However, that study is limited to clean conditions and does
+not evaluate WER under distortion.
+Other directions in the ASR literature have focused
+on constructing noisy datasets [16], developing effective noise augmentation strategies [17], and addressing
+linguistic variation through pitch transformation [18].
+While these techniques have helped improve robustness, they rarely offer direct architectural comparisons or
+insights into model-specific vulnerabilities. By contrast,
+we adopt a model-agnostic, inference-only benchmark
+of off-the-shelf checkpoints, which can serve as a neutral reference point for future work on noise suppression
+front-ends and fine-tuning strategies.
+
+3 Materials and methods
+3.1 Study aim and design
+
+This study aims to systematically evaluate the robustness of state-of-the-art ASR models under a wide range
+of acoustic distortions, both synthetic and real-world.
+The experimental design involves inference-only evaluation of eight pretrained ASR models across three languages—English, Italian, and German—using controlled
+audio transformations. All models are used “as released”,
+without additional fine-tuning or enhancement modules,
+to characterise their intrinsic robustness. Our analysis
+quantifies word recognition performance degradation
+under various distortions and signal-to-noise ratio levels,
+and identifies model-specific and language-specific failure modes.
+The choice of languages is motivated by both practical and linguistic considerations. English, Italian, and
+German are directly relevant to our deployment context
+(Italy and neighbouring German-speaking regions), and
+
+Page 3 of 26
+
+they differ in phoneme-to-grapheme regularity and phonotactics. This allows us to examine whether robustness
+patterns differ between a language with relatively irregular orthography (English) and two languages with more
+regular letter-to-sound mappings (Italian, German).
+3.2 Speech data
+
+We used the test subsets of the Common Voice 17.0 dataset [19] for English, Italian, and German.
+The selected test sets contain 16,393 utterances for
+English, 15,155 utterances for Italian, and 16,183 utterances for German. We use the official Common Voice
+17.0 test split. Utterance durations are highly variable,
+with median lengths around a few seconds and a long tail
+of longer sentences; this variability is one of the motivations for using utterance-level bootstrap when estimating
+confidence intervals. Common Voice recordings are collected through web browsers and mobile devices, resulting in a mixture of microphones, sampling rates, and
+environments (home, office, public spaces). The original
+Common Voice audio is distributed at 48 kHz; we resample all recordings to 16 kHz to ensure compatibility
+across models and to reduce computational cost, as several of the evaluated architectures are specifically trained
+and optimised for 16 kHz input.
+We chose this dataset due to its wide speaker diversity,
+open licensing, and multilingual coverage, which make it
+well-suited for evaluating ASR robustness in realistic and
+cross-linguistic scenarios.
+3.3 ASR models evaluated
+
+We evaluated a diverse set of state-of-the-art ASR models
+differing in architecture, training regimes, and multilingual capabilities. All models were used in inference-only
+mode without additional fine-tuning. When supported,
+we specified the decoding language to reduce ambiguity
+and improve performance in multilingual contexts.
+3.3.1 Whisper family
+
+We included the base, medium, and large-v3 variants
+of the Whisper model [1], all based on the transformer
+architecture and trained on approximately 680,000 h of
+multilingual, supervised audio-text pairs collected from
+web-scale sources. This large-scale cross-domain training includes noisy and accented speech, which implicitly
+contributes to robustness. These models were accessed
+through the Hugging Face Transformers library and evaluated with language conditioning enabled.
+Additionally, we evaluated a Whisper-Turbo variant,
+which is a pruned version of Whisper Large-v3. Specifically, the number of decoder layers has been reduced
+from 32 to 4, resulting in significantly faster inference and
+lower memory consumption, while preserving much of
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+the original recognition quality. It shares the same training data as Whisper Large-v3 and is particularly suitable
+for low-latency or resource-constrained applications.
+We selected Whisper model variants to represent distinct points along the accuracy–capacity trade-off while
+keeping the overall benchmark tractable. Whisper-Base
+serves as a lower-capacity reference, Whisper-Medium
+and Whisper-Large-v3 represent progressively stronger
+models commonly used in practice, and Whisper-Turbo
+provides a latency-optimized variant of a large model.
+Smaller variants such as Whisper-Tiny and WhisperSmall were not included, as their robustness trends
+largely mirror those of Whisper-Base while substantially
+increasing the number of experimental configurations
+without adding qualitatively new insights.
+3.3.2 QuartzNet 15x5
+
+QuartzNet [20] is a convolutional model featuring depthwise separable 1D convolutions and residual connections.
+We used the 15 × 5 variant (79 layers, 18.9 M parameters), originally trained on supervised English corpora
+(LibriSpeech, Fisher, Switchboard, WSJ) and later finetuned on Mozilla Common Voice in multiple languages.
+Unlike Whisper and Conformer models, QuartzNet does
+not leverage large-scale multilingual pretraining and is
+thus expected to be more sensitive to cross-lingual and
+acoustic variability.
+
+Page 4 of 26
+
+additional optimization for sequence length and inference speed, which makes it particularly resilient to variable-length and noisy inputs.
+Table 1 summarizes the architectural class and parameter count for each model.
+3.4 Acoustic distortions
+
+To evaluate ASR robustness under realistic auditory conditions, we applied a range of both synthetic and environmental distortions. The goal was to simulate common
+degradations in real-world audio, such as background
+noise, speech rate variation and pitch mismatch.
+3.4.1 Synthetic distortions
+
+These were designed to represent controlled degradations, facilitating analysis of how specific perturbations
+affect model performance.
+• White noise: additive broadband noise with a flat
+spectral profile. We generate a random signal n(t)
+with zero mean and unit variance, and add it to the
+clean waveform x(t) to obtain the noisy signal:
+where the scaling factor α is computed to match
+a desired signal-to-noise ratio (SNR) in decibels.
+Specifically,
+
+3.3.3 Conformer models (NVIDIA NeMo)
+
+The Conformer architecture [3] integrates convolutional
+modules into the Transformer encoder to enhance local
+feature modeling. Both variants were pretrained in a
+supervised fashion on multilingual datasets including
+Common Voice, Multilingual LibriSpeech [21], and VoxPopuli [22] (approximately 25,000 h combined).
+• Conformer CTC large: trained using the connectionist temporal classification (CTC) loss [23], with separate fine-tuning stages for each target language.
+• Conformer transducer large: utilizes the recurrent
+neural network transducer (RNNT) loss [24] to support streaming recognition, sharing the same training corpora but using joint acoustic–language modeling.
+3.3.4 FastConformer hybrid
+
+FastConformer is a latency-optimized variant designed
+for real-time ASR applications. The evaluated hybrid
+version combines CTC and RNNT objectives and incorporates aggressive 8× downsampling via depthwise
+separable convolutions. It is trained on the same multilingual datasets as standard Conformer models but with
+
+(1)
+
+y(t) = x(t) + α · n(t),
+
+α=
+
+RMSx
+,
+10SNR/20
+
+(2)
+
+where RMSx is the root-mean-square amplitude of
+the clean signal.
+This formulation ensures that the final noise level
+satisfies:
+
+SNR (dB) = 20 · log10
+
+RMSx
+.
+α
+
+(3)
+
+Table 1 Architectural characteristics and parameter counts for
+ASR models
+Model
+
+Architecture
+
+Parameters
+(millions)
+
+Whisper Base
+
+Transformer
+
+74
+
+Whisper Medium
+
+Transformer
+
+769
+
+Whisper Large-v3
+
+Transformer
+
+1550
+
+Whisper-Turbo
+
+Transformer
+
+809
+
+QuartzNet 15x5
+
+CNN
+
+18.9
+
+Conformer-CTC Large
+
+Conformer
+
+120
+
+Conformer-Transducer Large
+
+Conformer
+
+120
+
+FastConformer Hybrid
+
+Conformer
+
+114
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+White noise was applied at SNR levels of – 10, 0, 10, 20,
+30, 40 dB. Lower global SNRs for white noise (below –10
+dB) tend to render the speech almost completely unintelligible for human listeners and therefore were not considered, while the upper bound of 40 dB reflects relatively
+clean but still slightly noisy conditions.
+• Time stretch: simulates variations in speaking rate by
+rescaling the duration of the signal without altering
+pitch:
+
+y(t) = x(a · t),
+
+(4)
+
+where a is the stretch factor. We used values 0.3,
+0.5, 0.7, 0.9, 1.1, 1.3, 1.5, 1.7 where values below
+1.0 simulate slowed speech and above 1.0 simulate
+accelerated speech. Factors up to approximately 1.3
+correspond to speech rates that are still plausible in
+natural conversation, while the more extreme values
+(0.3, 0.5, 1.5, 1.7) should be interpreted as stress tests
+designed to reveal model failure modes rather than
+realistic operating points.
+• Pitch shift: alters the perceived frequency content
+of the signal without changing its duration. Using a
+frequency-domain phase vocoder, the transformation
+is defined as
+
+
+y(t) = F −1 F {x(t)} · ej2π �ft ,
+(5)
+where f corresponds to semitone shifts of – 3, – 2,
+– 1, 1, 2, 3 steps. These steps are directly proportional
+to frequency shift relative to a 12-tone chromatic
+scale.
+3.4.2 Environmental noises
+
+We further evaluated robustness under real-world background environments using samples from the DEMAND
+[25] dataset. These include:
+• Cafe: multiple overlapping speakers simulating
+crowded public space.
+• Traffic: road noise including engines, horns, and city
+ambiance.
+• Office: typing, murmur, HVAC hums representing
+indoor environments.
+All environmental noises were added at SNRs of – 30,
+– 20, – 10, 0, 10, 20, 30, 40 dB, ensuring consistent control across noise types. Compared to white noise, the
+lower SNR bound was extended to – 30 dB because environmental recordings often contain spectral gaps and
+temporal fluctuations, making speech occasionally intelligible even at very low global SNRs. In these regimes,
+however, we treat the results primarily as stress tests
+
+Page 5 of 26
+
+probing the limits of robustness rather than as representative of typical deployment conditions.
+3.5 Evaluation metric
+
+The primary evaluation metric is word error rate (WER),
+computed as
+
+WER =
+
+S+D+I
+N
+
+(6)
+
+where S, D, and I are the counts of substitutions, deletions, and insertions, and N is the number of words in
+the reference transcription. All text was lowercased and
+stripped of punctuation before evaluation.
+3.6 Perceptual masking measure: glimpse proportion
+
+In addition to word error rate, we compute a perceptually motivated auxiliary measure known as glimpse proportion, originally introduced in computational auditory
+scene analysis to quantify local audibility under masking [26]. Glimpse proportion estimates the fraction of
+time–frequency regions in which speech locally dominates background noise energy, and thus reflects how
+much acoustic evidence for speech remains available
+after masking.
+Formally, let X(t, f) and N(t, f) denote the short-time
+spectral energy of speech and noise at time–frequency
+bin (t, f). A bin is considered a glimpse if
+
+
+X(t, f )
+> θ,
+10 log10
+(7)
+N (t, f )
+where θ is a local SNR threshold, set to 0 dB in our analysis. The glimpse proportion is then defined as
+
+
+
+
+X(t, f )
+1
+I 10 log10
+> θ , (8)
+GP =
+|T × F |
+N(t, f )
+t,f
+
+where I[·] is the indicator function and T × F denotes
+the set of all time–frequency bins.
+This measure is used to contextualize ASR performance
+under severe masking and to distinguish between performance degradation caused by limited acoustic availability
+and effects arising from model-level decoding behavior.
+Glimpse proportion is evaluated only for additive noise
+conditions and is used to interpret robustness differences
+across noise types and SNR levels. It is not defined for
+non-additive transformations such as pitch shift or time
+stretch.
+3.7 Statistical analysis
+
+For each model–language–distortion–SNR combination, we computed the word error rate (WER) over the
+full evaluation set. To estimate the variability of model
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+performance, we applied non-parametric bootstrap resampling with 1000 iterations at the utterance level.
+In each bootstrap iteration, we performed utterance-level resampling with replacement and computed
+the WER over the resulting reference and hypothesis
+sequences. Importantly, ASR inference was run only
+once per utterance and condition. That is, for each configuration we first generated a single set of hypotheses
+for all utterances and subsequently applied bootstrap
+resampling to these fixed transcripts. This design isolates variability due to utterance composition and length,
+and avoids confounding the confidence intervals with
+potential variability arising from repeated decoding.
+Each bootstrap resample contains the same number of
+utterances as the original evaluation split (sampling with
+replacement).
+To ensure comparability across models, the same
+sequence of bootstrap resampling indices (i.e., the same
+resampled utterance indices) was used for all models
+within a given language and distortion configuration. As
+a result, differences in confidence interval width reflect
+model behavior rather than differences in the sampled
+evaluation subsets.
+This procedure yields an empirical distribution of WER
+values from which we derived 95% confidence intervals
+using the 2.5th and 97.5th percentiles. We report the bootstrap mean WER together with its corresponding confidence interval in all tables and figures.
+This statistical protocol is particularly appropriate
+given the substantial variability in utterance duration,
+lexical content, and speaker characteristics present in the
+Common Voice dataset, and provides a robust estimate
+of prediction stability under acoustic distortion.
+3.8 Experimental procedure
+
+For each model, language, and noise type, we computed
+WER under clean and distorted conditions. In total, we
+evaluated 1080 distinct model–language–distortion–
+parameter configurations, corresponding to 8 models, 3
+languages, and 45 distortion settings per language. The
+distortion set includes clean speech, six SNR levels for
+white noise, eight time-stretch factors, six pitch-shift
+steps, and eight SNR levels for each environmental noise
+type (office, traffic, cafe).
+3.9 Supervised adaptation for English
+
+In addition to the inference-only evaluation of released
+checkpoints, we complement the benchmark with a
+supervised adaptation experiment for English. We consider three representative architectures: Whisper-Base,
+Whisper-Large-v3, and Conformer-Transducer. This
+experiment is designed to assess how supervised adaptation alters robustness trends and prediction stability
+
+Page 6 of 26
+
+under the same acoustic distortions used throughout the
+study.
+Fine-tuning was performed on the English training split
+of the Common Voice 17.0 dataset using a mixed cleanand-augmented training regime. Specifically, approximately 30% of the training samples were kept clean, while
+the remaining 70% were augmented on-the-fly using a
+randomly sampled combination of real environmental
+noise (office, cafe, traffic from DEMAND, with SNR uniformly sampled between −20 and +40 dB), time stretching (factors uniformly sampled between 0.7× and 1.3×),
+and pitch shifting (uniformly sampled between −2 and
++2 semitones).
+The augmentation ranges used during training were
+intentionally narrower than those used during evaluation, in order to avoid overfitting to extreme distortions
+and to preserve generalization to unseen acoustic conditions. Extreme distortions outside these ranges are therefore treated as stress-test conditions at evaluation time.
+For Whisper models, augmentations were applied dynamically on-the-fly during training, such that each epoch exposed
+the model to fresh stochastic realizations of the distortions
+without pre-generating augmented audio. For NeMo-based
+models, an equivalent dynamic augmentation strategy was
+used, applying the same distortion recipe during training to
+ensure methodological consistency across architectures.
+Early stopping was performed based on word error rate
+computed on a clean validation split only. This choice
+was made to prevent excessive adaptation to the augmented training distribution and to ensure that robustness gains reflect improved acoustic generalization rather
+than over-specialization to specific distortions.
+Evaluation was conducted exclusively on the unchanged
+English test set employed in all other experiments, ensuring
+direct comparability between non-tuned and adapted models. All decoding was deterministic, and confidence intervals
+were computed using the same utterance-level bootstrap
+protocol and resampling indices as in the inference-only
+evaluation.
+3.10 Ethics statement
+
+This study uses publicly available speech datasets (Common Voice 17.0, DEMAND), all of which were collected
+with appropriate user consent and do not include sensitive or personally identifiable information. No human
+subjects or animal data were collected by the authors.
+
+4 Results
+We evaluated eight state-of-the-art ASR models—Whisper
+(four variants), Conformer (CTC and Transducer), FastConformer, and QuartzNet—across three languages (English, German, Italian) and seven distortion families (four
+synthetic, three environmental). WER was measured on the
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+complete test subsets, and 95 % confidence intervals (CI)
+were estimated via 1000-fold non-parametric bootstrap.
+Each figure presents WER as a function of distortion
+parameters, with model-wise performance curves and
+shaded 95 % confidence intervals. The bottom subplot
+summarizes the average CI width per model, providing
+a comparative estimate of uncertainty across bootstrap
+
+Page 7 of 26
+
+replicates. Lower WER indicates better recognition performance, and narrower confidence intervals suggest
+more consistent behavior across noise conditions.
+4.1 Clean‑speech baseline
+
+Table 2 presents WERs on clean speech across English,
+Italian, and German.
+
+Table 2 WER (%, 95 % CI) on clean speech. Best WER in bold
+Model
+
+English
+
+Italian
+
+German
+
+Whisper Base
+
+27.4 (26.0–28.9)
+
+42.0 (38.7–45.9)
+
+31.1 (29.9–32.6)
+
+Whisper Medium
+
+13.4 (12.8–14.2)
+
+12.4 (11.5–13.6)
+
+10.0 (9.7–10.3)
+
+Whisper Large-v3
+
+11.4 (10.9–11.9)
+
+7.0 (6.8–7.3)
+
+6.7 (6.5–6.9)
+
+Whisper Large-v3 Turbo
+
+13.9 (12.6–15.6)
+
+9.0 (8.2–10.3)
+
+8.1 (7.4–9.0)
+
+QuartzNet 15×5
+
+22.4 (22.1–22.9)
+
+18.3 (18.0–18.7)
+
+13.8 (13.5–14.1)
+
+Conformer-CTC Large
+
+9.8 (9.6–10.2)
+
+8.7 (8.5–9.0)
+
+7.7 (7.4–7.9)
+
+Conformer-Transducer Large
+
+7.9 (7.7–8.2)
+
+6.5 (6.3–6.7)
+
+6.2 (6.0–6.4)
+
+Fast-Conformer Hybrid
+
+10.6 (10.2–10.9)
+
+7.0 (6.8–7.3)
+
+5.6 (5.4–5.9)
+
+Fig. 1 Word error rate (%) for various models for English language under white noise
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+The best results are achieved by large Conformer models (CTC, Transducer, Fast-Conformer), each fine-tuned
+per language. Conformer-Transducer performs best in
+English (7.9%) and Italian (6.5%), while Fast-Conformer
+leads in German (5.6%).
+Whisper-Large-v3, evaluated in zero-shot multilingual mode, also shows strong performance (11.4%, 7.0%,
+6.7%). This is notable given that it was not fine-tuned for
+any target language. Smaller Whisper variants, such as
+Whisper-Base, degrade sharply on Italian and German,
+indicating limited multilingual robustness at lower model
+capacities.
+Whisper-Turbo, which is closer in size to WhisperMedium, achieves WERs competitive with WhisperLarge-v3 in some cases, highlighting an improved
+trade-off between size and accuracy.
+QuartzNet, though fine-tuned per language, performs
+worse than both Conformer models and Whisper-Largev3, suggesting architectural or capacity limitations.
+
+Page 8 of 26
+
+Overall, fine-tuned large Conformer models achieve
+the lowest WERs, but Whisper-Large-v3 provides
+strong multilingual generalisation without task-specific
+adaptation.
+4.2 English evaluation
+
+Distortion analyses follow a consistent visualization format: each line plot shows word error rate (WER, in %)
+as a function of distortion level, with individual models distinguished by color and marker shape. For every
+model, the mean WER is reported as a point estimate,
+and the lower subplot shows the width of the 95% confidence interval (CI), expressed in percentage points. This
+two-panel layout allows readers to assess both average
+accuracy and prediction stability across varying conditions. The upper plot uses a logarithmic scale to emphasize relative differences in WER, while the lower subplot
+employs a linear scale to make absolute CI widths visually interpretable.
+
+Fig. 2 Word error rate (%) for various models for English language under office noise
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+4.2.1 White noise
+
+Figure 1 reports WER trends across decreasing SNR from
+40 to −10 dB.
+Most models remain below 20% WER down to 20 dB.
+However, performance deteriorates rapidly below
+10 dB: Whisper-Base already exceeds 50% at 10 dB and
+surpasses 100% after 0 dB, likely due to hallucinated
+insertions. CI widths for Whisper-Base grow sharply—
+reaching up to 4 percentage points—suggesting unstable predictions under extreme noise. In contrast, larger
+models such as Whisper-Large-v3 and Conformer-Transducer only begin to show notable degradation at 0 dB,
+reflecting more consistent quality even at lower SNRs.
+Fast-Conformer and Conformer-Transducer maintain
+WERs around 40% at 0 dB, demonstrating their relative
+robustness in challenging acoustic conditions.
+4.2.2 Office noise
+
+Figure 2 depicts WER under recordings from a
+small office with three people working at computers
+
+Page 9 of 26
+
+(keyboard clicks, screen interaction, low-level conversation). All large-capacity models—Fast-Conformer, Conformer-Transducer, and Whisper-Large-v3—stay below
+25 % WER down to 10 dB and hover around 30–35 %
+even at 0 dB. A marked quality cliff appears only after
+the SNR drops past –10 dB: Conformer-CTC and
+QuartzNet surge above 60 % WER, while Whisper-Base
+surpasses 80 %.
+Most confidence-interval bands remain tight (about 2
+pp) from 40 to 0 dB and widen only moderately (3–4 pp)
+below – 10 dB, signalling that the degradation is systematic rather than driven by a few volatile utterances. Compared to the white-noise condition, the knee of the curve
+occurs approximately 10 dB later under office noise, indicating that ASR performance degrades more gradually in
+this setting. One possible explanation is that office noise
+tends to be concentrated in limited spectral regions and
+may have temporal gaps, resulting in less overlap with the
+speech signal. Additionally, models may be more robust
+
+Fig. 3 Word error rate (%) for various models for English language under traffic noise
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 10 of 26
+
+to this type of noise if similar acoustic conditions were
+present during training.
+
+every model, consistent with the onset of random insertions and deletions in extremely adverse SNR.
+
+4.2.3 Traffic noise
+
+4.2.4 Cafe noise
+
+Figure 3 depicts recognition accuracy when road-traffic
+recordings (idling engines, accelerating cars, distant
+horns) are added to the test utterances. The degradation pattern is sharper than for office noise. Fast-Conformer, Conformer-Transducer, and Whisper-Large-v3
+stay below 35% WER down to 0 dB, and still outperform
+Whisper-Medium at −10 dB (approximately 55% WER
+versus 65%).
+Whisper-Base and QuartzNet deteriorate earliest,
+crossing 60% WER already at 0 dB and reaching the
+100% range by – 10 dB. Confidence-interval widths for
+most robust models grow by only 1–2 percentage points
+between 20 dB and −10 dB, indicating relatively stable
+predictions; a sharper widening appears at −20 dB for
+
+Figure 4 illustrates performance under background noise
+from a busy office cafeteria (multiple people speaking simultaneously, clinking dishes, ambient chatter).
+This type of babble noise—rich in overlapping speech—
+induces a steeper decline than traffic or office conditions.
+Fast-Conformer and Whisper-Large-v3 are the most
+resilient, staying under 35 % WER at 0 dB, while Whisper-Base already reaches approximately 50% WER at this
+SNR. Conformer-CTC and QuartzNet degrade more
+quickly, both exceeding 60% by 0 dB and approaching
+100 % by −10 dB.
+Confidence interval widths increase gradually as the
+SNR decreases from 20 to −10 dB, but remain within a
+2–3 percentage point range for most models, suggesting
+
+Fig. 4 Word error rate (%) for various models for English language under cafe noise
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+relatively stable—though degraded—predictions. The
+only exception is Whisper-Base, which shows a sharp
+increase in CI width starting around 10 dB. Unlike in
+the white-noise condition, no abrupt expansions in CI
+are observed here, indicating more consistent error
+behavior in this type of structured background noise.
+At very low SNRs (e.g., −20 dB), sudden increases in
+confidence interval width reflect near-complete recognition failure, where only a negligible fraction of utterances produce non-empty hypotheses, leading to high
+bootstrap uncertainty rather than improved robustness.
+Analyzing the results of different noise transformations, several consistent patterns can be observed:
+1. Whisper-Base and QuartzNet demonstrate overall
+lower performance compared to other models, which
+is expected. Notably, QuartzNet shows greater stability under high noise levels, even though Whisper-
+
+Page 11 of 26
+
+Base has more parameters. This may be attributed to
+Whisper-Base being multilingual, potentially reducing its robustness compared to language-specific
+models.
+2. Whisper-Turbo and Whisper-Medium yield nearly
+identical results. Despite having a similar number
+of parameters, Whisper-Turbo incorporates a lightweight decoder, enabling faster generation due to the
+autoregressive nature of decoding, where the decoder
+significantly affects inference time.
+3. Recognition performance is influenced not only by
+the SNR level but also by the nature of the noise. For
+instance, office noise has relatively little effect on recognition quality, while white noise and cafe noise lead
+to a much more rapid degradation in performance.
+4. At extreme noise levels (e.g., −30 dB), WER values
+often saturate near or above 100%, but confidence
+intervals exhibit markedly different behavior across
+
+Fig. 5 Word error rate (%) for various models for English language under time stretch
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+models and noise types. This is explained by distinct
+failure modes rather than by residual recognition
+capability. For Conformer-Transducer, predictions
+collapse almost uniformly to empty outputs, yielding
+WER values close to 1.0 for nearly all utterances. This
+consistent failure results in very narrow confidence
+intervals, despite poor absolute performance. In contrast, Whisper-Base frequently enters a hallucination regime, producing excessively long and repetitive hypotheses with WER far exceeding 100%. The
+coexistence of empty outputs, partial recognition,
+and extreme hallucinations leads to high variance
+across utterances and consequently very wide confidence intervals. These effects are consistent with the
+perceptual analysis based on glimpse proportion: at
+−30 dB, the amount of locally audible speech drops
+below 1% for traffic and cafe noise, indicating neartotal acoustic masking. In this regime, differences
+in WER and confidence intervals primarily reflect
+
+Page 12 of 26
+
+decoding behavior and language-model priors rather
+than access to acoustic evidence.
+4.2.5 Time‑stretch
+
+Figure 5 shows model robustness to time stretching from
+0.3× to 1.7×. All models perform similarly around natural rates (0.9×–1.1×), but diverge beyond: Whisper-Large
+handles slow speech best, while Conformer-Transducer
+better tolerates acceleration. Whisper-Base fails beyond
+1.3×, often hallucinating word repetitions (reflected in
+CI widening). We did not conduct a formal perceptual
+listening test; factors above 1.3 are treated as stress-test
+conditions rather than realistic conversational speech.
+4.2.6 Pitch shift
+
+Figure 6 illustrates symmetric degradation from −2 to
++2 semitones. Fast-Conformer consistently performs
+best, with WER < 30%, while Whisper-Medium and
+
+Fig. 6 Word error rate (%) for various models for English language under pitch shift
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Whisper-Turbo outperform Whisper-Base across all
+shifts. CI bands remain narrow, indicating systematic
+sensitivity rather than stochastic variance. Generally
+speaking, it is somewhat unexpected that pitch shift has
+such a strong impact on recognition quality, as the transformation is not perceived as particularly drastic by a
+human listener.
+4.3 Perceptual interpretation via glimpse proportion
+
+Figure 7 shows the mean glimpse proportion as a function of SNR for different noise types on the English test
+set. While global SNR decreases monotonically for all
+conditions, the amount of acoustically available speech
+differs substantially between noise types. Environmental
+noises (office, traffic, cafe) preserve a significantly higher
+glimpse proportion than white noise at identical SNR
+levels, explaining the smoother degradation patterns
+observed in word error rate under these conditions.
+In contrast, white noise causes a rapid collapse of
+acoustic availability: at – 10 dB the mean glimpse proportion drops to approximately 2%, and falls below 0.1% at
+– 30 dB, indicating near-total masking. In this regime,
+meaningful speech cues are largely absent, and differences in ASR performance primarily reflect decoding
+behavior and language-model priors rather than access to
+
+Page 13 of 26
+
+acoustic evidence. This observation is consistent with the
+sharp increase in insertion errors, hallucinated content,
+and widening confidence intervals observed for all models under extreme white-noise conditions.
+4.4 Cross‑language overview
+
+We evaluate model performance on three languages:
+English, Italian, and German. To keep the visualizations
+interpretable and avoid clutter, we restrict the plots to
+three representative models. Whisper Large-v3 and
+Conformer Transducer Large are included as the strongest performers overall, while Whisper Base is shown as
+a lower-bound reference, having demonstrated the least
+robustness in earlier tests.
+Models are color-coded, and languages are distinguished by line style: solid for Whisper Large-v3, dashed
+for Conformer Transducer Large, and dotted for Whisper
+Base.
+4.4.1 White noise
+
+The Conformer model demonstrates strong robustness for Italian and German, while Whisper Large-v3
+achieves better results for English. As shown in Fig. 8,
+both top-performing models perform well overall, particularly on Italian and German, which may benefit
+
+Fig. 7 Mean glimpse proportion as a function of SNR for different noise types on the English test set (logarithmic scale)
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 14 of 26
+
+Fig. 8 Word error rate (%) for various models and languages under white noise
+
+from phonetic regularities that facilitate recognition. In
+contrast, Whisper Base performs significantly worse in
+Italian, although it achieves relatively lower error rates
+in English compared to the other two languages.
+Another noteworthy observation is that, while Conformer initially outperforms Whisper Large-v3 at high
+SNR levels (e.g., 40 dB), the WER of Whisper Large-v3
+increases more slowly as noise intensifies. As a result,
+it surpasses Conformer between approximately 25 and
+−5 dB. Beyond this point, all models exhibit WERs
+exceeding 100%, indicating that meaningful recognition is no longer feasible under such extreme noise
+conditions.
+4.4.2 Office noise
+
+For office noise (see Fig. 9), Whisper-Base demonstrates the best performance on English data across
+other languages. Interestingly, Whisper Large-v3 performs noticeably worse in English, despite being the
+
+more advanced model overall. Notably, up to an SNR
+of −10 dB, the Conformer Transducer model consistently outperforms Whisper Large-v3 across all three
+languages. Beyond this point, however, Whisper Largev3 surpasses Conformer, likely due to increased robustness under more severe noise conditions.
+Furthermore, the confidence interval (CI) plots indicate that starting from −10 dB, both Whisper-based
+models show a widening of the CI range, suggesting
+reduced prediction stability and increased uncertainty
+in high-noise settings.
+4.4.3 Traffic noise
+
+For traffic noise (see Fig. 10), similar tendencies are
+observed as in the office noise condition. However, in this
+case, Whisper Large-v3 outperforms Conformer in the
+SNR range between 10 and −10 dB. This advantage may
+be related to the specific spectral characteristics of traffic noise or to noise conditions better represented during
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 15 of 26
+
+Fig. 9 Word error rate (%) for various models and languages under office noise
+
+Whisper’s training. Notably, this behavior is evident only
+in the English experiments: for Italian and German, both
+Whisper Large-v3 and Conformer Transducer models yield
+comparable performance across the entire SNR range.
+4.4.4 Pitch shift
+
+As shown in Fig. 11, the Whisper Large-v3 model performs comparably for German and Italian, while the
+Conformer model shows slightly better results in Italian.
+It is important to note that even a one-step pitch shift
+results in a noticeable increase in WER, indicating high
+sensitivity to this type of transformation. For German
+and Italian, Whisper Large-v3 and Conformer perform
+similarly, with a slight advantage for Conformer. In the
+case of English, consistent with other transformations,
+Conformer demonstrates superior performance. Additionally, the performance gap between the models tends
+to widen with larger upward pitch shifts.
+
+4.4.5 Time stretch
+
+For time stretch (see Fig. 12), similar trends are observed
+across models. A particularly notable effect is that Whisper Large-v3 demonstrates significantly improved performance on slowed-down audio. This effect is most
+pronounced for Italian and German at all stretch factors below 1.0, and becomes apparent for English as well
+when the factor drops below 0.6.
+Another interesting observation is that, although Italian and German models (both Whisper and Conformer)
+generally outperform their English counterparts, their
+performance deteriorates more rapidly at higher stretch
+factors above 1.4—eventually falling below that of the
+English models. This may point to reduced robustness to
+accelerated speech or to a lack of such examples in the
+training data.
+It is also noteworthy that even small deviations from the
+original speech rate—both increases and decreases—can
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 16 of 26
+
+Fig. 10 Word error rate (%) for various models and languages under traffic noise
+
+lead to a substantial rise in WER, highlighting the sensitivity of these models to temporal distortions.
+4.5 Effect of supervised fine‑tuning
+
+We further examine how supervised adaptation affects
+robustness under the same acoustic distortions considered in the inference-only benchmark. In contrast to the
+earlier experiments, which evaluate released checkpoints
+“as is”, this section investigates whether additional supervised training alters degradation patterns and prediction
+stability under adverse conditions.
+We focus on English and consider three representative architectures: Whisper-Base, Whisper-Large-v3, and
+Conformer-Transducer. Fine-tuning is performed using
+the English training split of Common Voice 17.0, while
+evaluation is conducted exclusively on the unchanged
+English test set used throughout the study. This ensures
+direct comparability between non-tuned and adapted
+
+models. Confidence intervals are computed using the
+same utterance-level bootstrap protocol and resampling
+indices as in the inference-only evaluation.
+4.5.1 White noise
+
+Figure 13 shows that supervised adaptation yields a clear
+robustness gain for Whisper-Base across the entire SNR
+sweep. The largest improvements occur in the mid-tolow SNR regime (10 to 0 dB), where fine-tuning delays
+the transition into insertion-heavy failure modes. While
+confidence intervals for Whisper-Base still widen substantially at very low SNRs, indicating residual utterance-level variability, the overall degradation curve is
+consistently shifted downward.
+For Conformer-Transducer, the effect is more nuanced.
+Fine-tuning slightly degrades performance at high SNRs
+but improves robustness as noise increases, particularly
+around 10, 0 and −10 dB. By contrast, Whisper-Large-v3
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 17 of 26
+
+Fig. 11 Word error rate (%) for various models and languages under pitch shift
+
+does not exhibit a consistent benefit from supervised adaptation under white noise. At high SNRs, the fine-tuned
+checkpoint is often slightly worse than the non-tuned
+model, whereas at more adverse noise levels (around 0 and
+−10 dB) a small robustness gain becomes visible.
+
+Conformer-Transducer exhibits modest but systematic
+gains at lower SNRs (around 0 and −10 dB), while Whisper-Large-v3 shows no clear benefit and is slightly worse
+than the non-tuned model across most of the sweep.
+4.5.3 Traffic noise
+
+4.5.2 Office noise
+
+As shown in Fig. 14, Whisper-Base again benefits consistently from adaptation, achieving lower WER across
+nearly all SNRs and reducing the gap between moderate
+and adverse regimes. CI widths remain moderate across
+most of the evaluated range, indicating that the observed
+improvements are not driven by a small subset of volatile
+utterances. At the most extreme noise levels, however,
+CI widths increase noticeably, reflecting higher utterance-level variability as the model approaches high-error
+regimes.
+
+Under traffic noise (Fig. 15), fine-tuned Whisper-Base
+improves substantially in the critical region where the
+non-tuned model begins to degrade rapidly (approximately 10 to −10 dB). This indicates that supervised
+adaptation strengthens acoustic–lexical alignment sufficiently to delay the onset of deletion bursts and insertion
+cascades.
+For Conformer-Transducer, fine-tuning provides a
+clear advantage at low SNRs while leaving high-SNR
+performance largely unchanged. CI widths remain
+comparatively tight across the full range, indicating
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 18 of 26
+
+Fig. 12 Word error rate (%) for various models and languages under time stretch
+
+systematic rather than unstable behavior. WhisperLarge-v3 does not benefit from fine-tuning and shows
+slight degradation in parts of the mid-SNR range,
+although differences are generally modest.
+4.5.4 Cafe noise
+
+Under cafe noise (Fig. 16), fine-tuned Whisper-Base
+reduces WER in the moderate-noise region (10 to 0 dB),
+but at −10 dB CI widths expand sharply. This expansion
+coincides with a transition into very high-error regimes
+rather than reflecting smooth variance growth, indicating unstable decoding behavior under strong competing-speech interference. In other words, supervised
+adaptation improves average error rates in moderate
+conditions but does not fully stabilise predictions once
+the model enters severe interference regimes.
+
+Conformer-Transducer shows partial gains near
+moderate SNRs, while Whisper-Large-v3 again does
+not exhibit consistent improvements.
+4.5.5 Pitch shift
+
+Figure 17 shows that supervised adaptation leads to a
+clear and consistent improvement in robustness to pitch
+shifts for Whisper-Base across the entire evaluated range.
+Fine-tuning substantially reduces WER for both positive and negative semitone shifts, with the largest gains
+observed for moderate pitch deviations. This indicates
+that supervised adaptation effectively enhances spectral
+robustness in smaller-capacity models.
+For Whisper-Large-v3, the effect of fine-tuning is
+more modest and uneven. Small improvements are visible for negative pitch shifts, while performance around
+the original pitch and for positive shifts remains largely
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 19 of 26
+
+Fig. 13 English WER under white noise. Comparison between non-tuned and fine-tuned models. Shaded areas indicate 95% confidence intervals
+computed via utterance-level bootstrap resampling
+
+unchanged. Conformer-Transducer exhibits only minor
+variations between the base and fine-tuned checkpoints,
+suggesting that pitch robustness in this architecture is
+largely unaffected by supervised adaptation.
+While fine-tuning reduces the average error rates of Whisper-Base, pitch-shift perturbations are generally handled
+in a stable manner, with instability arising only in isolated
+cases. Increases in confidence-interval width are driven by
+a small number of rare but severe failure cases, in which
+the model enters repetitive generation loops and produces
+
+excessively long, highly redundant hypotheses. The majority
+of utterances remain stable under pitch shifting.
+4.5.6 Time stretch
+
+Figure 18 illustrates the impact of supervised adaptation under temporal distortions. Whisper-Base benefits
+from fine-tuning across most of the evaluated range, with
+notably lower WER for moderate speaking rate changes
+(approximately 0.7–1.7×). These gains indicate improved
+robustness to realistic variations in speech rate.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 20 of 26
+
+Fig. 14 English WER under office noise. Comparison between non-tuned and fine-tuned models
+
+However, at the most extreme slowdown (0.3×), the
+fine-tuned Whisper-Base model degrades sharply,
+often exhibiting higher WER and increased confidence
+interval widths relative to the non-tuned checkpoint.
+This behavior indicates a transition to unstable recognition regimes under extreme temporal mismatch,
+where clean-speech adaptation is insufficient to preserve reliable decoding.
+Whisper-Large-v3 exhibits a similar but less pronounced trend: fine-tuning leads to modest WER
+
+improvements for moderate time-stretch factors but
+offers no benefit—and occasionally degrades performance—under slowing. In contrast, the ConformerTransducer shows selective WER gains within a
+moderate time-stretch range (approximately 0.7–1.7).
+Across all models, confidence intervals tend to
+widen under extreme stretch factors after fine-tuning,
+indicating increased utterance-level variability and
+highlighting the limitations of clean-only supervised
+adaptation for severe temporal distortions.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 21 of 26
+
+Fig. 15 English WER under traffic noise. Comparison between non-tuned and fine-tuned models
+
+4.5.7 Summary
+
+Supervised adaptation yields substantial robustness
+improvements for Whisper-Base under both pitch and
+time-scale perturbations, particularly within ranges that
+remain plausible in natural speech. For larger pretrained
+models such as Whisper-Large-v3 and ConformerTransducer, the benefits of fine-tuning are smaller, distortion-dependent, and often marginal, although the
+Conformer-Transducer generally exhibits slightly more
+consistent gains than Whisper-Large-v3.
+
+Importantly, analysis of confidence interval widths
+and generated hypotheses reveals that fine-tuning can
+amplify failure-mode variability once models enter
+high-error regimes, even when average WER improves
+under moderate distortions. This effect is especially pronounced for Whisper models under extreme pitch shifts
+and time stretching, where fine-tuned checkpoints more
+frequently exhibit unstable or insertion-heavy decoding
+behavior, whereas the Conformer-Transducer tends to
+remain comparatively more stable.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 22 of 26
+
+Fig. 16 English WER under cafe (babble) noise. Comparison between non-tuned and fine-tuned models
+
+Overall, these findings indicate that while supervised
+adaptation can improve average robustness—especially for
+smaller models—achieving both accuracy and stability under
+severe acoustic distortions likely requires distortion-aware
+training strategies rather than clean-only fine-tuning.
+
+5 Conclusion
+This work presented a comprehensive robustness analysis of eight modern ASR systems—including multiple
+Whisper variants, Conformer-based architectures, and
+
+QuartzNet—under a broad range of acoustic distortions. Our multilingual evaluation covered English, Italian, and German, and combined synthetic perturbations
+(white noise, pitch shift, time stretch) with ecologically
+valid environmental noises (office, cafe, traffic), evaluated
+across controlled signal-to-noise ratio ranges. Crucially,
+all primary experiments were conducted in an inferenceonly setting, using released pretrained checkpoints without additional front-end enhancement or task-specific
+adaptation. Word error rates were reported together
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 23 of 26
+
+Fig. 17 English WER under pitch shift. Comparison between non-tuned and fine-tuned models
+
+with 95% confidence intervals derived via utterance-level
+bootstrap resampling, enabling a systematic assessment
+of both accuracy and prediction stability.
+Across languages and distortion types, ConformerTransducer and Whisper Large-v3 consistently emerged
+as the strongest models, albeit with complementary
+strengths. Conformer-based systems achieved the lowest
+WERs under clean and high-SNR conditions and showed
+particularly stable behavior under moderate noise and
+accelerated speech. Whisper Large-v3, despite having
+
+an order of magnitude more parameters, demonstrated
+greater resilience under severe noise and slowed speech,
+likely reflecting the diversity of its large-scale multilingual training data. Notably, Conformer-Transducer often
+outperformed Whisper Large-v3 in English despite its
+smaller size, suggesting that supervised, language-specific training can translate into both higher accuracy and
+narrower confidence intervals.
+Smaller-capacity models such as Whisper Base and
+QuartzNet degraded earlier and more abruptly under
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Page 24 of 26
+
+Fig. 18 English WER under time stretch. Comparison between non-tuned and fine-tuned models
+
+most distortions. In extreme noise regimes, Whisper
+Base frequently entered hallucination-dominated failure
+modes, producing excessively long and repetitive hypotheses, whereas Conformer-based models tended to fail
+more consistently through empty or near-empty outputs.
+These distinct failure behaviors were reflected in markedly different confidence interval widths at low SNRs,
+underscoring the importance of reporting uncertainty
+alongside average WER.
+
+Cross-linguistic analysis revealed that Italian and
+German generally achieved lower error rates under
+moderate distortions, plausibly due to more regular
+phoneme-to-grapheme mappings, but exhibited faster
+degradation under pitch shifts and accelerated speech.
+English models, in contrast, showed greater tolerance
+to tempo changes but higher variability under noise,
+likely reflecting greater accentual and lexical diversity
+in the data.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+(2026) 2026:28
+
+Environmental noise effects were strongly shaped by
+spectral and temporal structure. Office noise caused
+relatively gradual degradation, whereas cafe babble and
+white noise led to steeper performance drops. These
+trends were further contextualized using a perceptually
+motivated analysis based on glimpse proportion, which
+showed that at very low SNRs the amount of locally
+audible speech collapses to near zero, explaining why
+model behavior in this regime is dominated by decoding
+dynamics and language-model priors rather than acoustic evidence.
+In addition to the inference-only benchmark, we
+included a targeted supervised adaptation study for
+English to probe how additional training alters robustness trends. This experiment was intentionally limited in scope and should be interpreted as a diagnostic
+extension rather than a change in the core evaluation
+paradigm. The results show that supervised adaptation can substantially improve robustness for smaller
+models such as Whisper Base, delaying the onset of
+catastrophic failure modes under noise and temporal
+distortions. For larger pretrained models, however, the
+effects were mixed and distortion-dependent, and in
+several cases fine-tuning degraded robustness. These
+findings reinforce the view that clean or lightly augmented supervised adaptation alone is insufficient to
+guarantee systematic robustness gains.
+This study has several limitations. First, we consider
+only three languages; extending the benchmark to typologically more distant languages (e.g., Slavic or Asian
+languages) is an important direction for future work.
+Second, while we deliberately focus on off-the-shelf pretrained models to isolate intrinsic robustness, this choice
+implies that the reported WERs are conservative relative
+to what could be achieved in full production pipelines
+that combine enhancement, adaptation, and decoding
+strategies. Third, although we incorporate a perceptually motivated analysis via global glimpse proportion, our
+use of this measure is limited to aggregate trends; more
+fine-grained perceptual analyses could further clarify
+how specific noise characteristics interact with different
+model architectures.
+Future work should therefore explore robustnessenhancing strategies in a more systematic and modular
+fashion, including (i) the integration of modern real-time
+speech enhancement front-ends; (ii) distortion-aware and
+curriculum-based fine-tuning regimes; and (iii) parameter-efficient adaptation methods such as Low-Rank
+Adaptation (LoRA) [27] and related parameter-efficient
+fine-tuning (PEFT) techniques [28, 29]. These approaches
+offer a promising trade-off between robustness gains and
+
+Page 25 of 26
+
+computational cost, and are particularly attractive for
+large pretrained ASR models where full fine-tuning may
+be impractical. We view the present study as a baseline
+map of intrinsic ASR robustness, providing a stable reference point against which such advanced interventions
+can be meaningfully evaluated.
+Abbreviations
+ASR	Automatic speech recognition
+WER	Word error rate
+CI	Confidence interval
+SNR	Signal-to-noise ratio
+CTC​	Connectionist temporal classification
+RNNT	Recurrent neural network transducer
+PEFT	Parameter-efficient fine-tuning
+LoRA	Low-rank adaptation
+GP	Glimpse proportion
+SRB	Speech robustness bench
+Acknowledgements
+Not applicable.
+Authors’ contributions
+SK designed and implemented the experimental framework, ran the evaluations, and performed the statistical analysis. AV and AL supervised the
+research, contributed to methodological design, and provided critical feedback on the manuscript. All authors read and approved the final version.
+Funding
+This research was conducted within the scope of two projects. The first is the
+RATTLE project (Voice Recognizer based on Artificial Intelligence), funded by
+Fondazione Pfizer. The second is the COMMON-WEARS project (CommunityOriented Wearable Computing Systems), funded by the Italian Ministry of
+Research under the PRIN 2020 program, grant number I53C21000210001.
+This work was supported by the Open Access Publishing Fund of the Free
+University of Bozen-Bolzano.
+Data availability
+All datasets used in this study are publicly available. The Common Voice 17.0
+corpus used for multilingual ASR evaluation can be accessed at https://​huggi​
+ngface.​co/​datas​ets/​mozil​la-​found​ation/​common_​voice_​17_0. The DEMAND
+noise dataset used for environmental audio augmentation is available at
+https://​zenodo.​org/​record/​12271​21.
+
+Declarations
+Competing interests
+The authors declare that they have no competing interests.
+Received: 17 June 2025 Accepted: 5 March 2026
+
+References
+1. A. Radford, J.W. Kim, T. Xu, G. Brockman, C. McLeavey, I. Sutskever, Robust
+Speech Recognition via Large-Scale Weak Supervision. arXiv preprint
+arXiv:2212.04356 (2022). https://​doi.​org/​10.​48550/​arXiv.​2212.​04356
+2. A. Baevski, H. Zhou, A. Mohamed, M. Auli, in Proceedings of the 34th International Conference on Neural Information Processing Systems. Wav2vec
+2.0: A framework for self-supervised learning of speech representations,
+NIPS’20 (Curran Associates Inc., Red Hook, 2020)
+3. A. Gulati, J. Qin, C.-C. Chiu, N. Parmar, Y. Zhang, J. Yu, W. Han, S. Wang, Z.
+Zhang, Y. Wu, R. Pang, Conformer: Convolution-augmented Transformer
+for Speech Recognition, in: Proceedings of Interspeech 2020, 2020, pp.
+5036–5040. https://​doi.​org/​10.​21437/​Inter​speech.​2020-​3015.
+
+Katkov et al. Journal on Audio, Speech, and Music Processing
+
+4.
+5.
+
+6.
+7.
+
+8.
+
+9.
+
+10.
+
+11.
+
+12.
+
+13.
+14.
+
+15.
+
+16.
+
+17.
+
+18.
+
+19.
+
+20.
+
+(2026) 2026:28
+
+F. Adolfi, J.S. Bowers, D. Poeppel, Successes and critical failures of neural
+networks in capturing human-like speech recognition. Neural Netw.
+162(C), 199–211 (2023). https://​doi.​org/​10.​1016/j.​neunet.​2023.​02.​032
+P. Eickhoff, M. Möller, T. Pekarek-Rosin, J. Twiefel, S. Wermter, Bring the
+Noise: Introducing Noise Robustness to Pretrained Automatic Speech
+Recognition, in: Artificial Neural Networks and Machine Learning – ICANN
+2023, LNCS 14260, Springer, Cham, 2023, pp. 376–388. https://​doi.​org/​10.​
+1007/​978-3-​031-​44195-0_​31
+G.W. Lee, H.K. Kim, Two-step joint optimization with auxiliary loss function
+for noise-robust speech recognition. Sensors (2022). https://​doi.​org/​10.​
+3390/​s2214​5381
+J. Caroselli, A. Narayanan, N. Howard, T. O’Malley, Cleanformer: A multichannel array configuration-invariant neural enhancement frontend for
+ASR in smart speakers, arXiv preprint arXiv:2204.11933, 2023. Accessed 20
+Jun 2025.
+J. Barker, S. Watanabe, E. Vincent, J. Trmal, in Proceedings of the Annual
+Conference of the International Speech Communication Association, INTERSPEECH. The fifth ‘chime’ speech separation and recognition challenge
+(2018), pp. 1561–1565. https://​doi.​org/​10.​21437/​Inter​speech.​2018-​1768
+S. Watanabe, M. Mandel, J. Barker, E. Vincent, A. Arora, X. Chang, S.
+Khudanpur, V. Manohar, D. Povey, D. Raj, D. Snyder, A.S. Subramanian, J.
+Trmal, B. Ben Yair, C. Boeddeker, Z. Ni, Y. Fujita, S. Horiguchi, N. Kanda, T.
+Yoshioka, N. Ryant, in Proc. 6th International Workshop on Speech Processing in Everyday Environments (CHiME 2020). Chime-6 challenge: Tackling
+multispeaker speech recognition for unsegmented recordings (2020), pp.
+1–7. https://​doi.​org/​10.​21437/​CHiME.​2020-1
+M.A. Shah, D. Solans Noguero, M.A. Heikkila, B. Raj, N. Kourtellis, Speech
+Robust Bench: A Robustness Benchmark for Speech Recognition. arXiv
+preprint arXiv:2403.07937 (2024). https://​doi.​org/​10.​48550/​arXiv.​2403.​
+07937.
+M. Mauch, S. Ewert, The audio degradation toolbox and its application to
+robustness evaluation, in: Proceedings of the 14th International Society
+for Music Information Retrieval Conference (ISMIR 2013), Curitiba, Brazil,
+2013, pp. 83–88.
+S. Katkov, A. Liotta, A. Vietti, in 2024 Fifth International Conference on
+Intelligent Data Science Technologies and Applications (IDSTA). Evaluating
+the robustness of asr systems in adverse acoustic conditions (2024), pp.
+76–80. https://​doi.​org/​10.​1109/​IDSTA​62194.​2024.​10746​999
+S. Katkov, A. Liotta, A. Vietti, in Speech and Computer, ed. by A. Karpov, V.
+Delić. Benchmarking whisper under diverse audio transformations and
+real-time constraints (Springer Nature Switzerland, Cham, 2025), pp. 82–91
+S. Katkov, A. Liotta, A. Vietti, in AIxIA 2024 – Advances in Artificial Intelligence,
+ed. by A. Artale, G. Cortellessa, M. Montali. Asr systems under acoustic
+challenges: A multilingual study (Springer Nature Switzerland, Cham,
+2025), pp. 200–213
+Y. Gong, S. Khurana, L. Karlinsky, J. Glass, in Proceedings of Interspeech 2023.
+Whisper-at: Noise-robust automatic speech recognizers are also strong
+general audio event taggers (2023), pp. 2798–2802. https://​doi.​org/​10.​
+21437/​Inter​speech.​2023-​2193
+J.C. Duarte, S. Colcher, Building a noisy audio dataset to evaluate machine
+learning approaches for automatic speech recognition systems. arXiv
+preprint arXiv:2110.01425 (2021). https://​doi.​org/​10.​48550/​arXiv.​2110.​
+01425
+J. Balam, J. Huang, V. Lavrukhin, S. Deng, S. Majumdar, B. Ginsburg,
+Improving Noise Robustness of an End-to-End Neural Model for
+Automatic Speech Recognition. arXiv preprint arXiv:2010.12715 (2020).
+https://​doi.​org/​10.​48550/​arXiv.​2010.​12715.
+D. Fucci, M. Gaido, M. Negri, M. Cettolo, L. Bentivogli, No Pitch Left
+Behind: Addressing Gender Unbalance in Automatic Speech Recognition
+through Pitch Manipulation, in: 2023 IEEE Automatic Speech Recognition
+and Understanding Workshop (ASRU), 2023, pp. 1–8.
+R. Ardila, M. Branson, K. Davis, M. Kohler, J. Meyer, M. Henretty, R. Morais, L.
+Saunders, F.M. Tyers, G. Weber, Common Voice: A Massively-Multilingual
+Speech Corpus, in: Proceedings of the Twelfth Language Resources and
+Evaluation Conference, Marseille, France, European Language Resources
+Association, 2020, pp. 4218–4222.
+S. Kriman, S. Beliaev, B. Ginsburg, J. Huang, O. Kuchaiev, V. Lavrukhin, R.
+Leary, J. Li, Y. Zhang, in ICASSP 2020–2020 IEEE International Conference on
+Acoustics, Speech and Signal Processing (ICASSP). Quartznet: Deep automatic
+speech recognition with 1d time-channel separable convolutions (2020),
+pp. 6124–6128. https://​doi.​org/​10.​1109/​ICASS​P40776.​2020.​90538​89
+
+Page 26 of 26
+
+21. V. Pratap, Q. Xu, A. Sriram, G. Synnaeve, R. Collobert, in Interspeech 2020.
+Mls: A large-scale multilingual dataset for speech research (ISCA, 2020).
+https://​doi.​org/​10.​21437/​inter​speech.​2020-​2826
+22. C. Wang, M. Rivière, A. Lee, A. Wu, C. Talnikar, D. Haziza, M. Williamson, J.M.
+Pino, E. Dupoux, VoxPopuli: A Large-Scale Multilingual Speech Corpus for
+Representation Learning, Semi-Supervised Learning and Interpretation.
+CoRR abs/2101.00390 (2021). https://​doi.​org/​10.​48550/​arXiv.​2101.​00390
+23. A. Graves, S. Fernández, F. Gomez, J. Schmidhuber, Connectionist temporal classification: Labelling unsegmented sequence data with recurrent
+neural networks (2006), pp. 369–376. https://​doi.​org/​10.​1145/​11438​44.​
+11438​91
+24. Q. Zhang, H. Lu, H. Sak, A. Tripathi, E. McDermott, S. Koo, S. Kumar, in
+ICASSP 2020–2020 IEEE International Conference on Acoustics, Speech and
+Signal Processing (ICASSP). Transformer transducer: A streamable speech
+recognition model with transformer encoders and rnn-t loss (2020), pp.
+7829–7833. https://​doi.​org/​10.​1109/​ICASS​P40776.​2020.​90538​96
+25. J. Thiemann, N. Ito, E. Vincent. DEMAND: a collection of multi-channel
+recordings of acoustic noise in diverse environments. Zenodo (2013).
+https://​doi.​org/​10.​5281/​zenodo.​12271​21
+26. J. Barker, M. Cooke, Modelling speaker intelligibility in noise. Speech Commun. 49(5), 402–417 (2007). https://​doi.​org/​10.​1016/j.​specom.​2006.​11.​
+003
+27. E.J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen,
+LoRA: Low-Rank Adaptation of Large Language Models, in: The Tenth
+International Conference on Learning Representations (ICLR 2022), Virtual
+Event, OpenReview.net, 2022.
+28. E. Ben Zaken, S. Ravfogel, Y. Goldberg, BitFit: Simple Parameter-Efficient
+Fine-Tuning for Transformer-Based Masked Language-Models, in: Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), Association for Computational
+Linguistics, Dublin, Ireland, 2022, pp. 1–9.
+29. J. He, C. Zhou, X. Ma, T. Berg-Kirkpatrick, G. Neubig, Towards a Unified
+View of Parameter-Efficient Transfer Learning, in: International Conference
+on Learning Representations (ICLR 2022), OpenReview.net, 2022.
+
+Publisher’s Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+

@@ -1,0 +1,1197 @@
+US011437052B2
+
+( 12 ) Kim
+United
+States Patent
+et al .
+
+( 10 ) Patent No.: US 11,437,052 B2
+Sep. 6, 2022
+(45 ) Date of Patent :
+
+( 54 ) METHOD AND SYSTEM FOR PARALLEL
+
+( 58 ) Field of Classification Search
+
+AUDIO TRANSCODING
+
+CPC
+
+( 71 ) Applicant: NAVER CORPORATION ,
+Seongnam - si ( KR)
+
+( 56 )
+
+( 72 ) Inventors: Jae Hoon Kim , Seongnam - si ( KR) ;
+Keunbaek Park , Seongnam -si ( JP );
+Bong Sub Kim , Seongnam - si ( KR) ;
+Seungjin Kim , Seongnam -si (KR) ;
+
+References Cited
+U.S. PATENT DOCUMENTS
+9,338,467 B1 *
+
+10,236,008 B2 *
+
+Seokjin Hong, Seongnam - si ( KR ) ;
+
+Seongcheol Jo , Seongnam - si (KR)
+KR
+
+Audio Priming - Handling Encoder Delay i AAC https ://developer.
+aaple.com/library/archive/documentation/quickTime/QTTFAppenG/
+QTTFAprnG.htmal, Sep. 3 , 2016. *
+( Continued )
+Primary Examiner Melur Ramakrishnaiah
+(74 ) Attorney, Agent, or Firm Greer Burns & Crain
+
+No.
+
+A parallel audio transcoding method includes splitting audio
+into segments of a certain length ; performing parallel
+transcoding by allocating the split segments to a plurality of
+encoders; and concatenating the segments encoded through
+the parallel transcoding and merging the same into a single
+encoded file . Performing parallel transcoding includes
+
+Foreign Application Priority Data
+
+( 52 ) U.S. Cl .
+CPC
+
+ABSTRACT
+
+( 57 )
+
+PCT/KR2019 /007614, filed on Jun . 25 , 2019 .
+
+GIOL 19/008
+GIOL 19/16
+G06F 3/16
+
+10-2018-0072718
+
+inserting additional regions , which overlap and neighbor
+each of the split segments , and sending the same to the
+encoders, and merging includes cutting out the additional
+regions from the encoded stream to create a stream corre
+sponding to the split segments .
+10 Claims , 9 Drawing Sheets
+
+(2013.01)
+
+( 2013.01 )
+(2006.01 )
+
+GIOL 19/173 ( 2013.01 ) ; G06F 3/165
+
+( 2013.01 ) ; GIOL 19/008 (2013.01 ) ; GIOL
+19/167 ( 2013.01 )
+
+Overlapped Encoding
+
+Segment.N -1
+
+-Segment N
+
+811 812
+
+813
+
+Segment N+ 1
+
+814
+
+without the party
+priming
+samples
+
+Previous
+overlap
+samples
+
+7/2012
+
+Ltd.
+
+Related U.S. Application Data
+( 63 ) Continuation
+of
+application
+
+(51 ) Int. Ci.
+
+9/2005
+
+OTHER PUBLICATIONS
+
+Apr. 22 , 2021
+
+Jun . 25 , 2018 ( KR )
+
+HO4N 19/184
+GIOL 19/008
+
+( Continued )
+
+Prior Publication Data
+
+(30)
+
+10-2005-0091369
+10-2012-0074306
+
+KR
+
+Seongnam - si ( KR)
+( * ) Notice: Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+U.S.C. 154 (b ) by 7 days.
+( 21 ) Appl. No .: 17/134,003
+Dec. 24 , 2020
+(22) Filed:
+US 2021/0118458 A1
+
+5/2016 Gadepalli
+
+3/2019 Helmrich
+
+FOREIGN PATENT DOCUMENTS
+
+( 73 ) Assignee : NAVER CORPORATION ,
+
+( 65 )
+
+G06F 3/165 ; GIOL 19/167 ; GIOL 19/173
+( Continued )
+
+actual segment
+
+next
+
+overlap
+samples
+
+US 11,437,052 B2
+Page 2
+
+( 58 ) Field of Classification Search
+USPC
+
+700/94
+
+See application file for complete search history.
+( 56 )
+
+References Cited
+
+FOREIGN PATENT DOCUMENTS
+KR
+KR
+KR
+
+10-2012-0128127
+10-2013-0014561
+10-2017-0133378
+
+11/2012
+
+2/2013
+
+12/2017
+
+OTHER PUBLICATIONS
+Marina Bosi , et al . , ISO/ IEC MPEG - 2 advanced audio coding,
+
+Journal of the Audio engineering society, 1997 , vol . 45. No. 10 , pp .
+789-814 .
+
+Yasuo Sambe, et al . , High - speed distributed video transcoding for
+multiple rates and formats , IEICE Transactions on Information and
+Systems, 2005 .
+
+Audio Priming Handling Encoder Delay in AAC . https : //developer.
+apple.com/library/archive/documentation/QuickTime/QTFF/
+QTFFAppenG / QTFFAppenG.html, Sep. 13 , 2016 .
+Int’.1 Search Report issued in Int'l. App. No. PCT/KR2019 /007614 ,
+
+dated Oct. 1 , 2019 .
+
+* cited by examiner
+
+U.S. Patent
+
+Sep. 6, 2022
+
+US 11,437,052 B2
+
+Sheet 1 of 9
+
+FIG . 1
+
+100
+
+160
+
+OO
+
+.. 1
+
+1908
+
+170
+
+-150
+
+OO
+
+110
+
+Network
+
+120
+
+140
+
+-130
+
+U.S. Patent
+
+Sep. 6, 2022
+
+US 11,437,052 B2
+
+Sheet 2 of 9
+
+FIG . 2
+110
+
+150
+
+Electronic device
+211
+
+Server
+
+Memory
+
+214
+
+221
+
+Memory
+
+I / O interface
+
+Processor
+
+224
+
+I/O interface
+
+Processor
+
+212
+
+222
+
+Communication
+213
+
+I/O apparatus
+
+223
+
+Network
+170
+
+215
+
+Communication
+
+module
+
+module
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 3 of 9
+
+US 11,437,052 B2
+
+FIG . 3
+150
+
+.
+S301
+
+S302
+
+S303
+
+Split
+
+Transcoding
+
+Merge
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 4 of 9
+
+US 11,437,052 B2
+
+431
+
+diesntcroibdeuitnmeg
+disptlri(b&
+merget)utor
+420
+
+0
+ceaonlmcpobldaeictnkeg
+
+distribute encode
+
+FIG
+4
+.
+
+400
+
+410
+
+000
+
+controller esnicnogdle
+
+430
+
+DODGOCO
+
+Workers Snloadve
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 5 of 9
+
+US 11,437,052 B2
+
+FIG . 5
+420
+
+distributor(splitter & merge)
+Concatenator
+Segment Receiver
+(503 )
+( 501 )
+
+encoded
+
+segments
+
+Worker # 0
+Worker # 1
+Worker # 2
+
+Segment Files
+
+Concatented File
+
+Worker #M
+
+OOOOOOOOO
+Local Storage
+( 502)
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 6 of 9
+
+US 11,437,052 B2
+
+FIG . 6
+600
+
+3 www. *****??????* *
+
+? ? ? '?
+
+Segment N- 1
+
+?? ? ? ?? ? ? ?
+
+Segment N
+
+Segiment N + 1
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 7 of 9
+
+US 11,437,052 B2
+
+FIG . 7
+
+online parandalon taken we??????met
+Segment N -1
+
+Segment N
+
+Segment 1 +1
+
+Overlapped Encoding
+
+Ampartir
+
+$
+f
+
+Segment N -1
+
+Segment N
+
+Segment N + 1
+
+U.S. Patent
+
+Sep. 6, 2022
+
+US 11,437,052 B2
+
+Sheet 8 of 9
+
+FIG . 8
+
+Overlapped Encoding
+
+?? ? ?? ? ?
+
+Segment.N -1
+
+Segment N
+
+811 812
+
+813
+
+?egment N + 1 —
+
+814
+
+7? ?
+priming
+samples
+
+? ? Previous
+overlap
+samples
+
+actual segment
+
+,
+
+?next| ??
+
+overlap
+samples
+
+U.S. Patent
+
+Sep. 6, 2022
+
+Sheet 9 of 9
+
+US 11,437,052 B2
+
+FIG . 9
+811 812
+
+priming
+samples
+
+|
+
+Previous
+
+813
+
+actual segment
+
+overlap
+
+aligned
+
+start
+
+next
+
+overlap
+samples
+
+samples
+
+frame
+
+814
+
+encoded segment
+
+frame
+
+aligned
+end
+
+US 11,437,052 B2
+1
+METHOD AND SYSTEM FOR PARALLEL
+AUDIO TRANSCODING
+
+2
+
+step of merging includes a step of cutting out the additional
+regions from the encoded stream to create a stream corre
+sponding to the split segments .
+CROSS - REFERENCES TO RELATED
+In one aspect , the length of each split segment and the
+5 length of each additional region may be determined as a
+APPLICATIONS
+multiple of the number of samples encoded at a time by an
+This is a continuation of International Application No. encoder.
+PCT/KR2019 /007614 , filed Jun . 25 , 2019 , which claims the
+In another aspect , the step of performing parallel
+benefit of Korean Patent Application No. 10-2018-0072718 , transcoding may include adding a previous overlap region to
+10 the front of each split segment as an additional region .
+filed Jun . 25 , 2018 .
+
+In a still another aspect, the step of performing parallel
+transcoding may include adding priming samples in front of
+
+BACKGROUND OF INVENTION
+
+the previous overlap region by an encoder.
+In a further aspect , the step of performing parallel
+
+Field of Invention
+
+15 transcoding may include adding a next overlap region to the
+The following description relates to a technology for back of each split segment as an additional region .
+performing audio transcoding .
+Another embodiment of the present disclosure provides a
+computer - readable recording medium with a program
+Description of Related Art
+recorded therein for a computer to execute the parallel audio
+20 transcoding method .
+With the recent expansion of on -demand video systems
+A still another embodiment of the present disclosure
+and a variety of video services offered by portals, there is an provides a parallel audio transcoding system in a server
+increasing need for transcoding ( encoding ) video con nt
+implemented by a computer, the system including least
+make it compatible with a service provider's system .
+one processor configured to execute computer -readable
+In general, video service providers have their own encod- 25 instructions included in a memory, wherein the at least one
+ing servers to perform encoding and transcoding through a processor executes a process of splitting audio into segments
+compression algorithm ( e.g. , MPEG2 or H.264 ).
+of a certain length ; a process of performing parallel
+For instance, Korean Laid - Open Patent Publication No. transcoding by allocating the split segments to a plurality of
+10-2005-0091369 (published on Sep. 15 , 2005 ) discloses a encoders, and a process of concatenating the segments
+technology for converting video coded in one format into 30 encoded through the parallel transcoding and merging the
+another video coding format.
+same into a single encoded file. The process of performing
+Since video encoding, especially of high - quality video , parallel transcoding includes a process of inserting addi
+takes tremendous CPU load , encoding systems perform tional regions , which overlap and neighbor each of the split
+encoding in such a manner that only one video file is segments, and sending the same to the encoders . The process
+encoded in one encoding server.
+35 of merging includes a process of cutting out the additional
+This configuration hinders the need for fast service when regions from the encoded stream to create a stream corre
+
+delivering on -demand video service for real- time broadcast
+content. The existing video service providers are not able to
+provide seamless service due to the increase in time taken
+for encoding and transcoding.
+
+BRIEF SUMMARY OF THE INVENTION
+
+This summary is provided to introduce a selection of
+
+sponding to the split segments .
+According to various embodiments of the present disclo
+sure, when each segment of audio is encoded , the encoding
+40 is done for longer than the original duration , and then an
+encoded stream is precisely cut along the boundaries of the
+
+concepts in a simplified form that are further described 45
+below in the Detailed Description.
+
+segments. Therefore, it is possible to minimize side effects
+of encoding techniques based on temporal models while
+removing priming samples from the encoded bitstream .
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+An object of the present disclosure is to provide a
+transcoding technology that splits audio into segments of a
+The foregoing aspects and many of the attendant advan
+certain length and performs parallel transcoding.
+tages of this invention will become more readily appreciated
+Another object of the present disclosure is to provide a 50 as the same become better understood by reference to the
+transcoding technology capable of precisely cutting an following detailed description, when taken in conjunction
+encoded bitstream along the boundaries of the split seg- with the accompanying drawings , wherein :
+ments .
+FIG . 1 is a diagram illustrating an example of a network
+
+Another object of the present disclosure is to provide a environment according to an embodiment of the present
+transcoding technology capable of minimizing acoustic side 55 disclosure .
+effects of encoding techniques based on temporal models .
+FIG . 2 is a block diagram for describing internal configu
+An embodiment of the present disclosure provides a
+parallel audio transcoding method, which is performed in a
+server implemented by a computer, including steps of:
+
+rations of an electronic device and a server according to an
+embodiment of the present disclosure .
+FIG . 3 is aa flow diagram illustrating a parallel transcoding
+
+splitting audio into segments of a certain length; performing 60 method according to an embodiment of the present disclo
+parallel transcoding by allocating the split segments to a sure .
+plurality of encoders; and concatenating the segments
+FIG . 4 is a diagram of components that may be included
+encoded through the parallel transcoding and merging the in a parallel transcoding system according to an embodiment
+same into a single encoded file , wherein the step of per- of the present disclosure.
+forming parallel transcoding includes a step of inserting 65 FIG . 5 is an exemplary diagram for describing a process
+additional regions , which overlap and neighbor each of the of merging encoded segments into one file according to an
+split segments, and sending the same to the encoders, and the embodiment of the present disclosure.
+
+US 11,437,052 B2
+3
+
+4
+
+FIGS . 6 to 9 are exemplary illustrations for describing a
+process of splitting and encoding audio according to an
+
+devices 110 , 120 , 130 , 140 over the network 170. For
+example, the server 150 may be a system that provides a first
+service to the plurality of electronic devices 110 , 120 , 130 ,
+
+embodiment of the present disclosure .
+DETAILED DESCRIPTION OF THE
+INVENTION
+
+2
+
+140 over the network 170 , and the server 160 may be a
+electronic devices 110 , 120 , 130 , 140 over the network 170 .
+In a more concrete example, the server 150 may provide , as
+the first service , a service (e.g. , video service ) targeted by an
+
+5 system that provides a second service to the plurality of
+
+While exemplary embodiments are illustrated and
+described, it will be appreciated that various changes can be application, which is a computer program installed and run
+made therein without departing from the spirit and scope of 10 on the plurality of electronic devices 110 , 120 , 130 , 140. In
+the invention .
+another example, the server 160 may provide , as the second
+Hereinafter, embodiments of the present disclosure will service , a service for distributing a file for installing and
+be described in detail with reference to the accompanying running the above application to the plurality of electronic
+drawings.
+devices 110 , 120 , 130 , 140 .
+The embodiments of the present disclosure relate to a 15 FIG . 2 is a block diagram for describing internal configu
+technique for splitting an original file into a number of rations of an electronic device and a server according to an
+segments and performing parallel transcoding, and more embodiment of the present disclosure . FIG . 2 illustrates
+particularly , to a method and a system for performing internal configurations of the first electronic device 110 and
+parallel audio transcoding.
+server 150 as an example of the electronic device and server.
+The embodiments including what is disclosed in specific 20 The internal configurations of the other electronic devices
+details in the present specification achieve considerable 120 , 130 , 140 and the server 160 may be the same as or
+benefits in terms of time , cost savings , restorability, effi- similar to the internal configurations of the above - described
+ciency, and rationality through parallel audio transcoding.
+first electronic device 110 and the server 150 .
+FIG . 1 is a diagram illustrating an example of a network
+The first electronic device 110 may include a memory
+environment according to an embodiment of the present 25 211 , a processor 212 , a communication module 213 , and an
+disclosure . FIG . 1 shows an example in which the network
+environment includes a plurality of electronic devices 110 ,
+120 , 130 , 140 , aa plurality of servers 150 , 160 , and aa network
+
+input /output interface 214 , and the server 150 may include
+a memory 221 , a processor 222 , a communication module
+223 , and an input/output interface 224. The memories 211
+
+170. FIG . is only an example for describing the present and 221 are non -transitory computer readable recording
+disclosure, and the number of electronic devices or the 30 media, and may include a permanent mass storage device
+number of servers is not limited to what is shown in FIG . 1 .
+such as random access memory (RAM ), read only memory
+The plurality of electronic devices 110 , 120 , 130 , 140 may (ROM ) , a disk drive, a solid state drive ( SSD ) , and flash
+
+be stationary terminals or mobile terminals that are imple- memory. The permanent mass storage device, such as ROM ,
+mented by a computer device . Examples of the plurality of SSD , flash memory, and aa disk drive, may also be included
+electronic devices 110 , 120 , 130 , 140 include a smart phone, 35 in the first electronic device 110 or the server 150 separate
+
+a cellular phone, a navigation device , a computer, a laptop, from the memories 211 and 221. Also , an operating system
+a digital broadcasting terminal, a personal digital assistant and at least one program code (e.g. , code for a browser
+( PDA) , a portable multimedia player (PMP ) , a tablet PC , a installed and run on the first electronic device 110 , or code
+game console , a wearable device, an Internet -of - Things for an application installed and run on the first electronic
+( IoT ) device, a virtual reality (VR) device, an augmented 40 device 110 to provide a particular service ) may be stored in
+reality (AR) device, etc. Although FIG . 1 shows an image of the memories 211 and 221. Such software components may
+a smartphone as an example of a first electronic device 110 , be loaded from another computer -readable recording
+the first electronic device 110 in the embodiments of the medium separate from the memories 211 and 221. A separate
+present disclosure may refer to one of various physical computer- readable recording medium may include, for
+
+computer systems capable of substantially communicating 45 example, a floppy drive, a disk, a tape , a DVD/CD - ROM
+
+with the other electronic devices 120 , 130 , 140 , and / or the
+
+drive , a memory card , etc. According to other embodiments ,
+
+servers 150 , 160 over the network 170 , by using a wireless
+or wired communication method .
+The method of communication is not particularly limited ,
+
+software components may be loaded to the memories 211
+and 221 , not through a computer- readable recording
+medium , but through the communication modules 213 and
+
+communication between devices as well as a communication
+
+above -described application ) may be loaded to the memories
+
+and may include a communication method using near field 50 223. For example, at least one computer program (e.g. , the
+
+method using a communication network (e.g. , a mobile 211 and 221 by developers or a file distribution system ( e.g. ,
+communication network, wired Internet, wireless Internet, a the above -described server 160 ) for distributing the appli
+broadcasting network , and aa satellite network ) which may be cation's installation file over the network 170 .
+included in the network 170. For example , the network 170 55 The processors 212 and 222 may be configured to process
+may include one or more networks, including a personal area computer program instructions by performing basic arith
+network ( PAN ), a local area network (LAN) , a campus area metic operations, logic operations, and input /output opera
+network (CAN ), a metropolitan area network (MAN ), a tions . The instructions may be provided to the processors
+wide area network (WAN ), a broadband network ( BBN) , 212 and 222 by the memories 211 and 221 or the commu
+and the Internet. Also , the network 170 may include , but not 60 nication modules 213 and 223. For example, the processors
+limited to , one or more network topologies , including a bus 212 and 222 may be configured to execute received instruc
+network , a star network , a ring network, a mesh network, a tions according to a program code stored in a storage device
+star -bus network , a tree or hierarchical network , and the like.
+such as the memories 211 and 221 .
+Each of the servers 150 , 160 may be configured as a
+The communication modules 213 and 223 may provide a
+computer device or a plurality of computer devices that 65 function for communication between the first electronic
+provide instructions, codes , files, content, services , and the device 110 and the server 150 over the network 170 , and
+like through communication with the plurality of electronic may provide a function for communication between the first
+
+US 11,437,052 B2
+5
+electronic device 110 and / or server 150 and another elec-
+
+6
+
+server 150 may provide a video service in conjunction with
+
+tronic device (e.g. , the second electronic device 120 ) or an application installed on the electronic devices 110 , 120 ,
+another sever ( e.g. , the server 160 ) . As an example, a request 130 , 140 .
+created by the processor 212 of the first electronic device
+In the server 150 , the processor 222 functions as a
+110 according to a program code stored in a recording device 5 component for performing the parallel transcoding method
+such as the memory 211 may be transmitted to the server 150 of FIG . 3. In some embodiments, the processor 222 may be
+over the network 170 under the control of the communica-
+
+divided into two or more components to represent its parallel
+
+tion module 213. Inversely, a control signal , an instruction , transcoding functions.
+content, a file , etc. , provided under control of the processor
+The processor 222 may control the server 150 to perform
+222 of the server 150 may be received by the first electronic 10 the steps S301 through S303 included in the parallel
+device 110 through the communication module 213 of the transcoding method of FIG . 3. For example, the processor
+first electronic device 110 after passing through the com- 222 may be implemented to execute instructions according
+munication module 223 and the network 170. For example, to the operating system's code and at least one program code
+a control signal, an instruction , content, a file, etc. , of the 15 that are included in the memory 221 .
+server 150 received through the communication module 213
+The parallel transcoding method performed by the server
+may be transmitted to the processor 212 or the memory 211 , 150 may basically include the step S301 of splitting an
+and content, a file, etc., may be stored in a recording medium original input file into segments of a certain length , the step
+( the above -described permanent storage device ) that the first S302 of performing parallel transcoding on each segment,
+20 and the step S303 of concatenating the transcoded segments
+electronic device 110 may further include.
+The input /output interface 214 may be a means used for and merging them into a single encoded file.
+interfacing with an I /O apparatus 215. For example, input
+FIG . 4 is a diagram illustrating an example of components
+devices of the I /O apparatus 215 may include, for example, that may be included in a parallel transcoding system
+a keyboard , a mouse , a microphone, and a camera, and according to an embodiment of the present disclosure .
+output devices of the I/O apparatus 215 may include , for 25 As illustrated in FIG . 4 , the parallel transcoding system
+example , a display, a speaker, and a haptic feedback device . 400 may include a controller 410 , a splitter and merger
+As another example, the input /output interface 214 may (distributor) 420 , and an encoding performer 430 as the
+for parallel transcoding. In an example, the
+interface with a device in which an input function and an components
+410 and the splitter and merger 420 may be
+output function are integrated into a single function , such as 30 controller
+included in the processor 222 of the server 150 explained
+a touchscreen . The I /O apparatus 215 may be configured as with
+to FIGS . 1 and 2. Also , the encoding per
+a single device integrated with the first electronic device formerreference
+430
+consists
+workers 431 which are unit transcod
+110. Also , the input/output interface 224 of the server 150 ers for performing anofencoding
+task , and each of the workers
+may interface with an input or an output device (not shown ) 431 is a separate computer device
+connected to the server
+that may be connected to the server 150 or included in the 35 150 which serves as an encoding server
+performs a task
+server 150. In a more concrete example, when processing assigned by the splitter and merger 420that
+.
+computer program instructions loaded to the memory 211 ,
+controller 410 serves to manage the overall status of
+the processor 212 of the first electronic device 110 may an The
+encoding
+task . The controller 410 may control an encod
+display content or a service screen configured using data ing task required
+to provide aa video service in response to a
+provided from the server 150 or second electronic device 40 request from the electronic devices 110 , 120 , 130 , 140. The
+120 on a display through the input/output interface 214 .
+splitter and merger 420 is a distributing entity which is in
+According to other embodiments, the first electronic charge of parallel transcoding operation. Specifically , the
+device 110 and the server 150 may include more compo- splitter and merger 420 serves to split an original input file
+nents than those shown in FIG . 2. For example, the first into segments of an appropriate length for an encoding task
+electronic device 110 may include at least some of the 45 requested by the controller 410 , distributes the segments to
+above -mentioned input and output devices of the I /O appa- the corresponding workers 431 in the encoding performer
+ratus 215 , or may further include other components, such as 430 , and merges the segments encoded by the workers 431
+a transceiver, a global positioning system (GPS ) module, a into one encoded file . One or more segments may be
+camera, a variety of sensors , a database (DB ) , etc. In a more distributed to one worker 431 , and distribution may be
+concrete example , if the first electronic device 110 is a 50 determined based on the length ( size ) of the segment or the
+smartphone, the first electronic device 110 may be config- load of the worker. Various known techniques may be used
+9
+
+ured to further include a variety of components, such as an
+acceleration sensor, a gyro sensor, a camera module, various
+physical buttons, a button using a touch panel, an I /O port ,
+
+for distribution logic .
+Each of the workers 431 serves to encode a segment
+distributed by the splitter and merger 420 and forwards the
+
+a vibrator for vibration , etc. , which are generally included in 55 encoded segment to the splitter and merger 420 .
+Therefore, the parallel transcoding system 400 may split
+As a method for increasing video encoding speed , a the original file and perform parallel transcoding, thereby
+technology for splitting an original input file into a number improving the overall encoding time and distributed encod
+of segments, performing parallel encoding, and then merg- ing performance for video service.
+60
+FIG . 5 is an exemplary diagram for describing a process
+ing the encoded segments into one file may be used .
+FIG . 3 is a flowchart illustrating a basic process for of merging encoded segments into one encoded file accord
+parallel transcoding according to an embodiment of the ing to an embodiment of the present disclosure .
+present disclosure.
+The splitter and merger 420 is a component for merging,
+The server 150 according to this embodiment serves as a and may include a segment receiver 501 , a local storage 502 ,
+platform that provides a video service for providing video 65 and a concatenator 503. While the local storage 502 is shown
+content including audio and video to the plurality of elec- in FIG . 5 to be provided within the splitter and merger 420
+tronic devices 110 , 120 , 130 , 140 , which are clients. The and, thus within the processor 222 of the server 150 , it may
+the smartphone.
+
+US 11,437,052 B2
+7
+
+8
+
+also be provided separately from the processor 222 and Accordingly, when a specific segment is cut and encoded ,
+accessible by the splitter and merger 420 when needed .
+there is no information generated in the process of encoding
+The segment receiver 501 serves to receive encoded preceding and subsequent segments, thereby causing acous
+segments from the workers 431 (Worker_0, Worker_1, tic differences in output between these encoding techniques
+Worker_2, ... , Worker_M ) to which the segments of the 5 and the existing sequential encoding method .
+
+original file are assigned .
+
+To concatenate the segments encoded by the workers 431
+( Worker_0, Worker_1, Worker_2, . . Worker_M ) by the
+9
+
+To overcome the above - described problems , the present
+disclosure proposes a method in which, when each segment
+is encoded , the encoding is done for longer than the original
+
+concatenator 503 , they need to be gathered in one storage duration , and then an encoded stream is precisely cut along
+502 .
+10 the boundaries of the segments.
+The segment receiver 501 stores the encoded segment
+FIGS . 6 to 9 are exemplary views for describing a process
+
+files received from the workers 431 ( Worker_0, Worker_1, of splitting and encoding audio according to an embodiment
+Worker_2, ... , Worker_M ) in the local storage 502. For a of the present disclosure .
+data packet corresponding to video, distributed encoding
+Referring to FIG . 6 , when PCM samples of an original file
+may be performed on a video stream V and an audio stream 15 600 are inputted, the splitter and merger 420 may split the
+A , separately, and segment files for the video stream and original file 600 into a plurality of segments ( ... , Segment
+segment files for the audio stream may be stored separately N - 1 , Segment N , Segment N + 1 , ... ) .
+in the local storage 502 .
+The splitter and merger 420 determines the length of a
+The concatenator 503 may create an encoded packet (i.e. , segment during which the segment is originally intended to
+a concatenated file ) by sequentially concatenating the seg- 20 be encoded as a multiple of the number of samples ( called
+ment files stored in the local storage 502 in segment order a frame) encoded at a time by an encoder. The reason why
+based on segmentation information . In this case , the con- the length of a segment is determined as a multiple of the
+catenator 503 may create one encoded file by temporally frame length is to cut and extract only the original segment.
+interleaving the segment files for the video stream and the
+
+Another reason is that an encoded audio stream can be cut
+
+segment files for the audio stream , and store the encoded file 25 only in frames.
+The length of each segment may be defined by Equation
+as an output in the local storage 502 .
+Accordingly, the present disclosure may further improve 1 :
+
+the problems with transcoding time by splitting an original
+segment_length = frame_lengthxn ,
+[Equation 1 ]
+file into a number of segments and performing parallel
+transcoding by using a plurality of workers (i.e. , encoders ). 30 wherein segment_length is the length of a segment to be
+Hereinafter, a concrete embodiment of a method and a encoded ( the number of samples ), frame_length is the num
+system for parallel audio transcoding will be described .
+ber of samples to be encoded at a time by an encoder, and
+A general encoding technology involves sequential n is an integer.
+decoding and encoding of an input audio stream and, thereReferring to FIG . 7 , the splitter and merger 420 sets
+fore, the overall transcoding time is proportional to the 35 additional overlap regions at the front and the back of each
+of the segments ( ... , Segment N - 1, Segment N , Segment
+playback time of the original audio stream .
+Therefore , in order to reduce the audio encoding time , an N + 1 , ... ) to include a region (i.e. , at least one frame) of the
+input audio stream may be split into segments of an appro- segments immediately neighboring each of the segments
+priate length , then parallel transcoding may be performed by being set with the overlap regions. This is to avoid side
+two or more encoders, and then the transcoded segments 40 effects relating to lowering of acoustic performance that may
+may be merged into one stream .
+occur in segmented encoding, by ensuring that there is
+However, the following problems may occur depending previous and next data to be used in techniques based on
+on the characteristics of an audio encoding algorithm .
+temporal models of audio encoding algorithms.
+An MDCT (modified discrete cosine transform ) -based
+A previous overlap region added to the front of each
+audio encoding algorithm requires adding a bundle of 45 segment may be defined as in Equation 2 , and a next overlap
+samples called “ priming samples ” over a certain duration so region added to the back of each segment may be defined as
+that original PCM ( pulse code modulation ) samples at the Equation 3 :
+front are decoded properly. The length of the priming
+previous_overlap_length =priming_length % frame
+samples may differ depending on the implementation of an
+_length + frame_lengthxa,
+[ Equation 2 ]
+audio encoder. Once parallel-encoded segments are merged 50
+into one stream , a clicking sound such as a tick may be heard where previous_overlap_length is the length of the previous
+due to the priming samples added in the process of perform- overlap region , priming_length is the number of bundled
+ing encoding on each segment. Moreover, the addition of the samples added by an encoder, frame_length is the number of
+priming samples may make the final transcoding result samples encoded at a time by an encoder, and a is an integer.
+longer than the overall playback time of the original file . The 55
+next_overlap_length = frame_lengthx ,
+[Equation 3 ]
+shorter the split segments and the larger the number of split
+segments, the greater the difference . Due to this, when both where next_overlap_length is the length of the next overlap
+audio and video are encoded , the audio and the video may region , frame_length is the number of samples encoded at a
+not be in synchronization .
+time by an encoder, and b is an integer.
+Moreover, in some of the techniques used in audio encod- 60 The length of the previous overlap region and the length
+ing algorithms, information generated in the process of of the next overlap region are also determined as a multiple
+encoding temporally preceding samples may be used . Typi- of the number of samples encoded at a time by an encoder.
+cal examples of these techniques include techniques based
+As illustrated in FIG . 8 , when the splitter and merger 420
+on human psychoacoustic models , such as a continuous splits an original file 600 into a plurality of segments, the
+masking effect, in which , when a loud sound (masker ) is 65 total number of samples ( total_encoding_length ) actually
+generated at a specific time , it will be difficult to hear a encoded by an encoder for each segment includes priming
+sound (maskee ) generated before and after the loud sound. samples ( priming_length ) 811 , a previous overlap region
+
+US 11,437,052 B2
+9
+
+10
+
+( previous_overlap_length ) 812 , an actual segment 813 , and
+a next overlap region (next_overlap_length ) 814 , which can
+
+For example, the processor may include a plurality of
+processors or a single processor and a single controller.
+Furthermore , other processing configurations, such as a
+parallel processor, are also possible .
+5
+Software may include a computer program , code , an
+
+be summarized as in Equation 4 :
+
+total_encoding_length = priming_length + previous_0
+verlap_length + segment_length + n
+
+ext_overlap_length = frame_lengthxc
+
+[ Equation 4]
+
+Accordingly, the total number of samples actually
+
+instruction , or a combination of one or more of these , and
+may configure the processor so that it operates as desired or
+may instruct the processor independently or collectively.
+The software and/ or data may be embodied in a machine , a
+
+encoded by an encoder for each segment equals a multiple
+of the number of samples encoded at a time by an encoder, 10 component, a physical device , a computer storage medium ,
+that is , a multiple of the frame length .
+or a device of any type, in order to be interpreted by the
+The splitter and merger 420 sends the total number of processor or to provide an instruction or data to the proces
+samples (given by Equation 4 ) , including the priming sor. The software may be distributed to computer systems
+samples, previous overlap region , and next overlap region connected over a network , and may be stored or executed in
+for
+each segment, to aa worker 431 of the encoding performer 15 a distributed manner . The software and data may be stored
+430 .
+in one or more computer - readable recording media .
+Afterwards, once the encoding of the samples in each
+The method according to the embodiment may be imple
+segment whose length is defined by Equation 4 is completed, mented in the form of a program instruction executable by
+the splitter and merger 420 may create a final encoding result various computer means and stored in a computer - readable
+for the original file by concatenating the encoded segments 20 recording medium . The medium may be one that continu
+in order.
+ously stores a computer -executable program or temporarily
+Referring to FIG . 9 , in the process of concatenating the stores it for execution or downloading. Further, the medium
+encoded segments, only the bitstream portion corresponding may be a variety of recording means or storage means in the
+to the actual segment 813 is left, but the bitstream portion form of a combination of a single hardware or a plurality of
+corresponding to the priming samples 811 and previous 25 hardware, but is not limited to a medium directly connected
+overlap region 812 and the bitstream portion corresponding to any computer system , but may be dispersed on a network .
+
+Examples of the medium include a magnetic medium such
+In other words, when concatenating the encoded seg- as a hard disk , a floppy disk and a magnetic tape, an optical
+ments, the priming samples 811 and the previous overlap recording medium such as CD - ROM and DVD , a magneto
+region 812 are cut out from the encoded stream , only the 30 optical medium such as a floptical disk , and hardware
+bitstream portion corresponding to the actual segment 813 is devices that are specially configured to store program
+aligned per frame, and then the next overlap region 814 is instructions including ROM , RAM , flash memory, and the
+cut out .
+a recording
+like. As another example of the
+Since the priming samples 811 , the previous overlap medium or a storage medium that is managed by a web site
+region 812 , the actual segment 813 , and the next overlap 35 or a server that supplies or distributes applications or various
+region 814 are all a multiple of the frame length, the priming other software is also enumerated .
+samples 811 , the previous overlap region 812 , and the next
+As described above, although the embodiments have been
+
+to the next overlap region 814 are omitted .
+
+9
+
+overlap region 814 may be precisely cut out from the
+
+described in connection with the limited embodiments and
+
+encoded stream along the boundary of the actual segment the drawings, those skilled in the art may modify and change
+813 .
+40 the embodiments in various ways from the description. For
+As seen from above , according to the embodiments of the example, proper results may be achieved although the afore
+present disclosure , when each segment of audio is encoded , mentioned descriptions are performed in an order different
+the encoding is done for longer than the original duration , from that of the described method , and the aforementioned
+and then an encoded stream is precisely cut along the elements , such as the system , configuration, device, and
+boundaries of the segments. Therefore , it is possible to 45 circuit, are coupled or combined in a form different from that
+minimize side effects of encoding techniques based on of the described elements or replaced or substituted with
+temporal models while removing priming samples from the other elements or equivalents.
+encoded bitstream .
+Accordingly, other implementations, other embodiments,
+The above - described system of the present invention may and the equivalents of the claims fall within the scope of the
+be implemented by hardware elements, software elements , 50 claims .
+and /or a combination of hardware and software elements .
+The invention claimed is :
+For example , the system and components described in the
+1. À parallel audio transcoding method , which is per
+embodiments may be implemented using one or more gen- formed in a server implemented by a computer, the method
+eral -purpose computers or special -purpose computers, for comprising the steps of:
+example, a processor, a controller, an arithmetic logic unit 55 splitting an audio stream into segments of a certain length ;
+(ALU ), a digital signal processor, a microcomputer, a field
+performing parallel transcoding the segments, the step of
+programmable array ( FPA ), a programmable logic unit
+performing parallel transcoding including allocating
+( PLU) , a microprocessor or any other device capable of
+the split segments to a plurality of encoders and encod
+executing or responding to an instruction . A processor may
+ing the segments by the encoders ; and
+run an operating system ( OS ) and one or more software 60 concatenating the segments encoded through the parallel
+applications running on the OS . Furthermore, the processor
+transcoding, and merging the concatenated segments in
+may access , store , manipulate , process , and generate data in
+an encoded stream into a single encoded file,
+response to the execution of software. For ease of underwherein the step of encoding the segments includes a step
+standing, one processor has been illustrated as being used ,
+of inserting additional regions to the split segments,
+but a person having ordinary skill in the art may be aware 65
+each of the additional regions overlapping each of the
+that the processor may include a plurality of processing
+split segments, and sending the split segments with the
+elements and / or a plurality of types of processing elements .
+inserted additional regions to the encoders such that
+
+US 11,437,052 B2
+11
+
+streams including the split segments and the additional
+wherein the step of concatenating includes a step of
+cutting out the additional regions from the encoded
+streams to create a stream corresponding to the split 5
+regions are encoded by the encoders, and
+
+segments as the single encoded file .
+2. The method of claim 1 , wherein a length of each of the
+
+split segments and a length of each additional region are
+determined as a multiple of a number of samples encoded at 10
+a time by a corresponding encoder.
+3. The method of claim 1 , wherein the step of encoding
+comprises adding a previous overlap region to a front of
+each of the split segments as the additional regions .
+4. The method of claim 3 , wherein the step of encoding 15
+
+comprises adding priming samples in front of the previous
+overlap region by a corresponding encoder .
+
+5. The method of claim 3 , wherein the step of encoding
+comprises adding a next overlap region to a back of each of
+the split segments as the additional regions.
+
+12
+
+the split segments to a plurality of encoders and encod
+ing the segments by the encoders ; and
+concatenating the segments encoded through the parallel
+transcoding, and merging the concatenated segments in
+an encoded stream into a single encoded file,
+wherein the step of encoding the segments includes
+inserting additional regions to the split segments, each
+of the additional regions overlapping each of the split
+segments , and sending the split segments with the
+inserted additional regions to the encoders such that
+
+streams including the split segments and the additional
+wherein the step of concatenating includes a process of
+cutting out the additional regions from the encoded
+streams to create a stream corresponding to the split
+segments as the single encoded file .
+8. The system of claim 7 , wherein a length of each of the
+regions are encoded by the encoders , and
+
+9
+
+split segments and a length of each additional region are
+determined as a multiple of aa number of samples encoded at
+6. A non - transitory computer-readable recording medium 20 a time
+by a corresponding encoder.
+9. The system of claim 7 , wherein the process of encoding
+with a program recorded therein for instructing a computer comprises
+process of adding a previous overlap region to
+to execute the parallel audio transcoding method of claim 1 . a front of aeach
+split segments and a next overlap
+7. A parallel audio transcoding system in a server imple region to a backof oftheeach
+of the split segments, as the
+mented by a computer, the system comprising at least one 25 additional regions .
+processor configured to execute computer - readable instruc
+10. The system of claim 9 , wherein the process of
+tions included in a memory ,
+encoding comprises a process of adding priming samples in
+wherein the at least one processor processes :
+front of the previous overlap region by a corresponding
+splitting audio into segments of a certain length ;
+performing parallel transcoding the segments , the step of encoder.
+performing parallel transcoding including allocating
+
+

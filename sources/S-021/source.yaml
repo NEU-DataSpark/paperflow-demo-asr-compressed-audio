@@ -13,10 +13,15 @@ csl:
   issued: {date-parts: [[2022]]}
 url: https://patents.google.com/patent/US11437052B2/en
 accessed: 2026-12-24
-license_note: "Patent text; the page metadata and abstract were read, no copy is stored (link-only)"
+copy:
+  file: original.pdf
+  sha256: 9350d7ff132bef4cd18b6f2d8d545ff8298ee5521372328a5db69e7c80ffff75
+  text: text.txt
+  text_sha256: ef29d50250a26d5df924417ef16f78fa6a2ea94ed74eefb080e5afb27d2f3033
+license_note: "Patent document US11437052B2; no copyright notice found in it; text.txt is a plain-text extract made with pdftotext"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
   date: 2026-12-24
-  method: quote-check
+  method: read
 tags: [parallel, segments, prior-work]
