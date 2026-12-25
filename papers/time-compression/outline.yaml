@@ -17,7 +17,7 @@ sections:
     kind: related_work
     text: text.md#ps-11
     answers: [ asr:H-001, asr:H-002, asr:H-003 ]
-    uses: [ asr:I-001, asr:I-002, asr:I-003, asr:S-005, asr:S-006, asr:S-007, asr:S-008, asr:S-015, asr:S-016, asr:S-017, asr:S-018, asr:S-019, asr:S-020, asr:S-021 ]
+    uses: [ asr:I-001, asr:I-002, asr:I-003, asr:S-005, asr:S-006, asr:S-008, asr:S-015, asr:S-016, asr:S-017, asr:S-018, asr:S-019, asr:S-020, asr:S-021 ]
   - id: PS-3
     title: Method
     kind: methods
@@ -44,7 +44,7 @@ sections:
     kind: discussion
     text: text.md#ps-7
     answers: [ asr:H-001, asr:H-002, asr:H-003 ]
-    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007, asr:P-008, asr:P-010, asr:P-011, asr:P-014, asr:S-004, asr:S-005, asr:S-006, asr:S-007 ]
+    uses: [ asr:P-001, asr:P-004, asr:P-005, asr:P-007, asr:P-008, asr:P-010, asr:P-011, asr:P-014, asr:S-004, asr:S-005, asr:S-006 ]
   - id: PS-8
     title: Limitations
     kind: limitations

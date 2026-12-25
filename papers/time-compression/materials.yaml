@@ -32,7 +32,7 @@ items:
   - {ref: asr:S-004, role: background, note: "The practitioner tip the paper tests"}
   - {ref: asr:S-005, role: background, note: "Informal benchmark scored against the 1.0x transcript"}
   - {ref: asr:S-006, role: background}
-  - {ref: asr:S-007, role: background}
+  - {ref: asr:S-007, role: dropped, note: "No licence to keep a copy, so it cannot be verified; the paper cites S-017 by the same authors instead"}
   - {ref: asr:S-008, role: background}
   - {ref: asr:R-4, role: evidence, note: "Exploratory checks added after review"}
   - {ref: asr:D-008, role: method, note: "Matched timing rounds, added after the verdicts"}

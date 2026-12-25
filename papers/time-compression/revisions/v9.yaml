@@ -1,0 +1,17 @@
+schema_version: "1.0"
+version: v9
+from: v8
+items:
+  - id: A-1
+    comments: []
+    reason: Removed the citation of S-007, which has no licence to keep a copy and
+      so cannot be verified. The related sentences now rest on S-017, by the
+      same authors; the claim that even mild time stretch degrades Whisper is
+      gone.
+    visibility: internal
+    status: done
+    changes:
+      - PS-11
+      - PS-7
+      - asr:S-007
+      - asr:R-1
