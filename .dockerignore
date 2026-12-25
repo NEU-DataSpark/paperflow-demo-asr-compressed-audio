@@ -1,0 +1,3 @@
+# Only files Git does not track: leaving a tracked file out would make the study look modified inside the build.
+.paperflow/
+**/__pycache__/
