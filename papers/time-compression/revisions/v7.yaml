@@ -17,3 +17,13 @@ items:
       - asr:S-015
       - asr:S-018
       - asr:I-001
+  - id: A-2
+    comments: []
+    reason: Stored copies of three related works and recorded them as verified after
+      reading them.
+    visibility: internal
+    status: done
+    changes:
+      - asr:S-016
+      - asr:S-017
+      - asr:S-021
