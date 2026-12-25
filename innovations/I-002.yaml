@@ -3,13 +3,18 @@ schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-24
 title: "Parallel segmented time compression and its effect on WER"
-statement: "Splitting a recording, changing the tempo of the parts in parallel and joining them is measured both for the time it saves and for whether the joins change WER. Processing segments in parallel is ordinary practice; what is new is the measurement of its effect on recognition."
+statement: "The time saved in time compression when the parts of a recording change tempo in parallel, and the WER change the joins cause against compressing the whole file at once, are measured. Splitting audio to encode or transcribe the parts in parallel is existing practice and is not claimed as new."
 hypothesis: H-002
-type: new
+type: advance
 status: active
 search:
   - {where: "web search", query: "parallel ffmpeg atempo split audio into segments concatenate speedup processing time, boundary effect on transcription accuracy", date: 2026-12-24, by: kun-yu, result: "Engineering notes on parallel segment processing and joins (audible artifacts, sample counts); none measures WER."}
   - {where: "web search", query: "parallel atempo processing split audio chunks then time-stretch, does it affect transcription WER", date: 2026-12-24, by: kun-yu, result: "No study of this setup."}
   - {where: "Semantic Scholar", query: "parallel time-scale modification speech recognition segments", date: 2026-12-24, by: kun-yu, result: "Refused (rate limit); not searched there."}
+  - {where: "web search, second round (about 25 queries, including Chinese)", query: "parallel time-scale modification, segmented tempo change with WER, boundary effects, parallel transcoding patents", date: 2026-12-24, by: kun-yu, result: "Parallel split and join without a tempo change (S-021, S-020) and whole-file tempo against WER; no measurement of WER at tempo-change joins."}
+  - {where: "arXiv API, Crossref, OpenAlex, DBLP, GitHub", query: "time-scale modification with speech recognition; segmented compressed audio; audio speed-up transcription", date: 2026-12-24, by: kun-yu, result: "OpenAlex, Semantic Scholar, DBLP and many arXiv API calls were refused (rate limit or connection errors) during the query round; the queries that returned held no match."}
 prior_work:
   - {source: S-013, done: "FFmpeg 7.0 runs the stages of one ffmpeg process in parallel.", difference: "Splits the input into several processes and measures the time saved and the WER change."}
+  - {source: S-021, done: "Splits audio into segments, encodes them in parallel with overlap and joins them; no tempo change and no speech recognition.", difference: "Changes the tempo of the parts and measures the effect of the joins on WER."}
+  - {source: S-020, done: "Splits a file into chunks and transcribes them in parallel processes; notes that words may be lost at the boundaries; no tempo change.", difference: "Parallelises the tempo change, transcribes the joined file and measures the WER change."}
+assessment: {result: not_done, by: kun-yu, date: 2026-12-24, reasons: "Judged on two rounds of search. Splitting and joining for parallel transcoding (S-021) and transcription (S-020) exists without a tempo change and is not claimed. No work found measures the time saved by parallel tempo compression or the effect of its joins on WER. The increment is mainly an engineering measurement. OpenAlex and DBLP could not be used."}

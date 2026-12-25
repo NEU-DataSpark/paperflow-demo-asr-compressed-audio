@@ -2,8 +2,8 @@ id: I-001
 schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-24
-title: "Speed against error rate and total time"
-statement: "For one Whisper model on long recordings with official transcripts, the relative WER increase at several time-compression factors, with 95% intervals, is measured together with the total processing time, not only the accuracy or the billed audio length. That error grows with speed is already reported by others."
+title: "Error rate and total processing time together"
+statement: "On long recordings with official transcripts, the total processing time of time-compressed audio is measured together with the relative WER change at each factor, with 95% intervals. That WER rises with speed, also with bootstrap intervals on short utterances, is already reported by others and is not claimed as new."
 hypothesis: H-001
 type: advance
 status: active
@@ -14,9 +14,15 @@ search:
   - {where: "web search, in Chinese", query: "\u8bed\u97f3\u8bc6\u522b \u97f3\u9891\u500d\u901f \u65f6\u95f4\u538b\u7f29 Whisper \u63a8\u7406\u52a0\u901f \u5b57\u9519\u8bef\u7387 \u5b9e\u9a8c", date: 2026-12-24, by: kun-yu, result: "Only the community benchmark (S-005) and speed-ups that do not change the audio."}
   - {where: "arXiv API", query: "time-stretching, speaking rate, time compression, time-compressed speech, playback speed, with Whisper or speech recognition", date: 2026-12-24, by: kun-yu, result: "No matching study among the titles returned; several queries failed or were rate limited and only some were retried."}
   - {where: "Semantic Scholar, Crossref, GitHub, Hacker News", query: "speed up audio before Whisper transcription", date: 2026-12-24, by: kun-yu, result: "One benchmark script (skl-fusion/whisper-speedbench, used by S-005); no paper with both accuracy and total time. OpenAlex and part of the Semantic Scholar queries were refused (rate limit)."}
+  - {where: "web search, second round (about 30 queries, including Chinese and Japanese)", query: "time-compressed or accelerated speech, speaking-rate robustness, tempo perturbation benchmarks, Whisper with processing time", date: 2026-12-24, by: kun-yu, result: "No work combines WER per factor and total processing time with the compressed audio. New closest works: S-017 and S-018."}
+  - {where: "arXiv API and Crossref", query: "time-compressed, speaking rate, tempo, speed perturbation with Whisper or speech recognition", date: 2026-12-24, by: kun-yu, result: "OpenAlex, Semantic Scholar, DBLP and many arXiv API calls were refused (rate limit or connection errors) during the query round; what returned held no further match."}
+  - {where: "Semantic Scholar citations", query: "titles about speed or rate among citing papers of WhisperX (788), Speech Robust Bench (42) and AIx Speed (1)", date: 2026-12-24, by: kun-yu, result: "No study that speeds up input audio and times it; the citations of PAREDA were not reached."}
 prior_work:
   - {source: S-004, done: "Sped up one recording 2x and 3x before an API transcription and compared cost; accuracy was spot-checked, not measured.", difference: "Measures WER against official transcripts, with intervals, and the total processing time."}
   - {source: S-005, done: "Measured WER from 1.1x to 4.0x on two recordings against the 1.0x transcript; no processing time.", difference: "Uses human transcripts as the reference, gives intervals and measures the total time."}
   - {source: S-006, done: "Measured error rates at 1.5x on an accented research-discussion dataset; no processing time.", difference: "Several factors on long recordings, with intervals and the total time."}
   - {source: S-007, done: "Measured WER of several models under pitch-preserving time stretch; no processing time on stretched audio found in the text.", difference: "Adds the total processing time and intervals on long recordings."}
   - {source: S-015, done: "Chose a playback speed per segment to keep recognition and listening comprehension high; no processing time.", difference: "Fixed factors for the whole file, judged by what they cost in WER and save in time."}
+  - {source: S-017, done: "Measured WER with 95% bootstrap intervals for Whisper models, turbo included, under time stretch up to 1.7x on short Common Voice utterances; no processing time. Its stretch is written as y(t) = x(a*t) and described as keeping pitch.", difference: "Long recordings against official transcripts, factors up to 3x, and the total processing time."}
+  - {source: S-018, done: "Measured ASR errors, Whisper among the models, under pitch-preserving tempo-up from 1.25x to 2x on LibriSpeech as a robustness benchmark; no processing time found in the text.", difference: "Long recordings, intervals per factor and the total processing time."}
+assessment: {result: not_done, by: kun-yu, date: 2026-12-24, reasons: "Judged on two rounds of search. WER against speed is already measured, also with bootstrap intervals on short utterances (S-017) and in a robustness benchmark (S-018), and is not claimed. No work found reports the total processing time of time-compressed long recordings together with WER per factor. OpenAlex and DBLP could not be used."}

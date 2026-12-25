@@ -1,0 +1,18 @@
+id: S-019
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "Add option to speed up the audio tempo by x2 (ggml-org/whisper.cpp pull request 143)"
+  container-title: "GitHub"
+  issued: {date-parts: [[2022]]}
+url: https://github.com/ggml-org/whisper.cpp/pull/143
+accessed: 2026-12-24
+license_note: "Text by the pull request author; read through the GitHub API, no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [speed-up, encoder-cost, prior-work]

@@ -3,7 +3,7 @@ schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-24
 title: "Time compression under chunked batched decoding"
-statement: "Under chunked batched decoding, the total time saved and the WER change from time-compressing the input are measured, to see whether compression still pays once decoding is batched."
+statement: "Under chunked batched decoding, the total processing time saved and the WER change from time-compressing the input are measured on the same runs. Speeding up the audio to save encoder computation has been proposed before, for sequential decoding."
 hypothesis: H-003
 type: advance
 status: active
@@ -11,5 +11,10 @@ search:
   - {where: "web search", query: "faster-whisper WhisperX batched transcription with sped-up audio benchmark throughput atempo github issue", date: 2026-12-24, by: kun-yu, result: "Benchmarks of batched decoding on unchanged audio; none changes the tempo."}
   - {where: "web search", query: "time-stretched OR sped-up audio Whisper WER experiment benchmark real-time factor local GPU 1.5x 2x", date: 2026-12-24, by: kun-yu, result: "Speed and accuracy benchmarks of Whisper on unchanged audio."}
   - {where: "web search", query: "audio temporal compression for efficient speech recognition or speech LLMs: accelerate playback to reduce tokens", date: 2026-12-24, by: kun-yu, result: "Token reduction inside the model (for example arXiv 2506.15912 and 2608.30927), not faster input audio."}
+  - {where: "web search, second round (about 25 queries, including Chinese)", query: "batched or chunked Whisper with sped-up or time-stretched input, speed-up as a baseline in acceleration papers, vendor and community posts", date: 2026-12-24, by: kun-yu, result: "No work measures time and WER for compressed audio under batched decoding. Closest for the mechanism: S-019."}
+  - {where: "GitHub", query: "speed_up and phase vocoder in ggml-org/whisper.cpp", date: 2026-12-24, by: kun-yu, result: "An experimental 2x speed-up option, added in 2022 and removed in 2024 (pull request 2198), with no measured time or WER in pull request 143."}
+  - {where: "Semantic Scholar citations", query: "titles about speed or rate among the 788 papers citing WhisperX", date: 2026-12-24, by: kun-yu, result: "No study that speeds up input audio under batched decoding."}
 prior_work:
   - {source: S-016, done: "Cut audio into chunks by voice activity and decoded them in batches for a large speed-up; the audio tempo is not changed.", difference: "Adds time compression on top of chunked batched decoding and measures total time and WER."}
+  - {source: S-019, done: "Sped up audio 2x inside whisper.cpp with a phase vocoder to halve encoder computation in sequential decoding; accuracy described as degraded, without WER or timing figures.", difference: "Chunked batched decoding, several factors, measured total time and WER."}
+assessment: {result: not_done, by: kun-yu, date: 2026-12-24, reasons: "Judged on two rounds of search. Speeding up audio to save encoder work was tried in sequential decoding without measurements (S-019), and batched decoding exists without a tempo change (S-016). No work found measures time and WER for compressed audio under chunked batched decoding. OpenAlex and DBLP could not be used."}

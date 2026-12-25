@@ -4,9 +4,9 @@ from: v5
 items:
   - id: A-1
     comments: []
-    reason: Added three drafted innovations (I-001 to I-003) and two closest works
-      (S-015, S-016) after the verdicts. Nobody has judged the innovations yet,
-      and the paper text does not change.
+    reason: Added three innovations (I-001 to I-003), judged not done, and seven
+      closest works (S-015 to S-021) after the verdicts. The paper text does not
+      change and does not state the innovations yet.
     visibility: internal
     status: done
     changes:
@@ -15,4 +15,9 @@ items:
       - asr:I-003
       - asr:S-015
       - asr:S-016
+      - asr:S-017
+      - asr:S-018
+      - asr:S-019
+      - asr:S-020
+      - asr:S-021
     owner: kun-yu

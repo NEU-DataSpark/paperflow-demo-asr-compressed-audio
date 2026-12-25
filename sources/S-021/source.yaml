@@ -1,0 +1,22 @@
+id: S-021
+schema_version: "1.0"
+type: other
+status: active
+csl:
+  type: patent
+  title: "Method and system for parallel audio transcoding (US11437052B2)"
+  author:
+    - {family: "Kim", given: "Jae Hoon"}
+    - {family: "Park", given: "Keunbaek"}
+    - {family: "Kim", given: "Bong Sub"}
+    - {family: "Kim", given: "Seungjin"}
+  issued: {date-parts: [[2022]]}
+url: https://patents.google.com/patent/US11437052B2/en
+accessed: 2026-12-24
+license_note: "Patent text; the page metadata and abstract were read, no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [parallel, segments, prior-work]

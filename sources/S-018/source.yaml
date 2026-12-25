@@ -1,0 +1,24 @@
+id: S-018
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article
+  title: "Speech Robust Bench: A Robustness Benchmark for Speech Recognition"
+  author:
+    - {family: "Shah", given: "Muhammad A."}
+    - {family: "Solans", given: "David"}
+    - {family: "Heikkil\u00e4", given: "Mikko A."}
+    - {family: "Raj", given: "Bhiksha"}
+    - {family: "Kourtellis", given: "Nicolas"}
+  container-title: "arXiv"
+  issued: {date-parts: [[2024]]}
+url: https://arxiv.org/abs/2403.07937
+accessed: 2026-12-24
+license_note: "Authors hold the copyright; the arXiv PDF was read and no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [robustness, tempo, prior-work]

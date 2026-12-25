@@ -10,7 +10,7 @@ Measure how much faster and cheaper automatic speech recognition becomes when th
 
 | Kind | Count |
 | --- | --- |
-| Source | 15 |
+| Source | 20 |
 | Hypothesis | 3 |
 | Innovation | 3 |
 | Question | 5 |
@@ -35,9 +35,9 @@ The complete graph of every reference, including rules and report links, is in [
 
 | ID | Hypothesis | Type | What is new | Prior work | Assessed as |
 | --- | --- | --- | --- | --- | --- |
-| I-001 | H-001 | advance | For one Whisper model on long recordings with official transcripts, the relative WER increase at several time-compression factors, with 95% intervals, is measured together with the total processing time, not only the accuracy or the billed audio length. That error grows with speed is already reported by others. | S-004, S-005, S-006, S-007, S-015 | - |
-| I-002 | H-002 | new | Splitting a recording, changing the tempo of the parts in parallel and joining them is measured both for the time it saves and for whether the joins change WER. Processing segments in parallel is ordinary practice; what is new is the measurement of its effect on recognition. | S-013 | - |
-| I-003 | H-003 | advance | Under chunked batched decoding, the total time saved and the WER change from time-compressing the input are measured, to see whether compression still pays once decoding is batched. | S-016 | - |
+| I-001 | H-001 | advance | On long recordings with official transcripts, the total processing time of time-compressed audio is measured together with the relative WER change at each factor, with 95% intervals. That WER rises with speed, also with bootstrap intervals on short utterances, is already reported by others and is not claimed as new. | S-004, S-005, S-006, S-007, S-015, S-017, S-018 | not_done |
+| I-002 | H-002 | advance | The time saved in time compression when the parts of a recording change tempo in parallel, and the WER change the joins cause against compressing the whole file at once, are measured. Splitting audio to encode or transcribe the parts in parallel is existing practice and is not claimed as new. | S-013, S-020, S-021 | not_done |
+| I-003 | H-003 | advance | Under chunked batched decoding, the total processing time saved and the WER change from time-compressing the input are measured on the same runs. Speeding up the audio to save encoder computation has been proposed before, for sequential decoding. | S-016, S-019 | not_done |
 
 ## Questions
 
@@ -114,6 +114,11 @@ The complete graph of every reference, including rules and report links, is in [
 | S-014 | distil-whisper/distil-large-v3 model card | web | verified | H-003 |
 | S-015 | AIx Speed: Playback Speed Optimization Using Listening Comprehension of Speech Recognition Models | paper | unverified | - |
 | S-016 | WhisperX: Time-Accurate Speech Transcription of Long-Form Audio | paper | unverified | - |
+| S-017 | Speech recognition in adverse conditions: synthetic transformations and real environmental noise | paper | unverified | - |
+| S-018 | Speech Robust Bench: A Robustness Benchmark for Speech Recognition | paper | unverified | - |
+| S-019 | Add option to speed up the audio tempo by x2 (ggml-org/whisper.cpp pull request 143) | web | unverified | - |
+| S-020 | WhisperTaskAcceleration: parallel transcription of audio chunks with Whisper | web | unverified | - |
+| S-021 | Method and system for parallel audio transcoding (US11437052B2) | other | unverified | - |
 
 ## Report sections
 

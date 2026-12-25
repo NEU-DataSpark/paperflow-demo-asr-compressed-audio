@@ -15,6 +15,11 @@ flowchart LR
     S_014["S-014<br/>distil-whisper/dist…"]
     S_015["S-015<br/>AIx Speed: Playback…"]
     S_016["S-016<br/>WhisperX: Time-Accu…"]
+    S_017["S-017<br/>Speech recognition …"]
+    S_018["S-018<br/>Speech Robust Bench…"]
+    S_019["S-019<br/>Add option to speed…"]
+    S_020["S-020<br/>WhisperTaskAccelera…"]
+    S_021["S-021<br/>Method and system f…"]
   end
   subgraph grp_H["Hypotheses"]
     H_001["H-001<br/>ASR accuracy holds …"]
@@ -22,7 +27,7 @@ flowchart LR
     H_003["H-003<br/>With chunked batche…"]
   end
   subgraph grp_I["Innovations"]
-    I_001["I-001<br/>Speed against error…"]
+    I_001["I-001<br/>Error rate and tota…"]
     I_002["I-002<br/>Parallel segmented …"]
     I_003["I-003<br/>Time compression un…"]
   end
@@ -107,10 +112,15 @@ flowchart LR
   I_001 -->|"prior work"| S_006
   I_001 -->|"prior work"| S_007
   I_001 -->|"prior work"| S_015
+  I_001 -->|"prior work"| S_017
+  I_001 -->|"prior work"| S_018
   I_002 -->|"new in"| H_002
   I_002 -->|"prior work"| S_013
+  I_002 -->|"prior work"| S_020
+  I_002 -->|"prior work"| S_021
   I_003 -->|"new in"| H_003
   I_003 -->|"prior work"| S_016
+  I_003 -->|"prior work"| S_019
   P_001 -->|"input"| D_002
   P_001 -->|"input"| D_003
   P_001 -->|"answers"| Q_001
@@ -197,7 +207,7 @@ flowchart LR
   classDef c_rule stroke-width:1px
   classDef c_P stroke-width:1px
   classDef c_R stroke-width:1px
-  class S_001,S_002,S_004,S_005,S_006,S_007,S_008,S_009,S_010,S_011,S_012,S_013,S_014,S_015,S_016 c_S
+  class S_001,S_002,S_004,S_005,S_006,S_007,S_008,S_009,S_010,S_011,S_012,S_013,S_014,S_015,S_016,S_017,S_018,S_019,S_020,S_021 c_S
   class H_001,H_002,H_003 c_H
   class I_001,I_002,I_003 c_I
   class Q_001,Q_002,Q_003,Q_004,Q_005 c_Q

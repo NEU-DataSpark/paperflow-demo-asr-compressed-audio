@@ -29,17 +29,17 @@ A poster over the study is in [`posters/time-compression/`](posters/time-compres
 
 Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions of the paper in [`papers/`](papers/) and came after these verdicts. They are exploratory: they answer no question and test no hypothesis, so they do not change the table above.
 
-## What is new (not judged yet)
+## What is new
 
-Three innovations are drafted in [`innovations/`](innovations/), added after the verdicts with a search of existing work. Nobody has judged yet whether they have been done, so none is established and `paperflow validate` reports `W-INNOVATION-OPEN` for each.
+Three innovations are recorded in [`innovations/`](innovations/) with the searches of existing work and the closest works. On 2026-12-24, after the verdicts, `kun-yu` judged each as not done, so they are established. The searches came after the research: they do not show that existing work was surveyed before it started. The paper does not state these contributions yet.
 
 | Innovation | Proposed contribution | Closest work found |
 | --- | --- | --- |
-| I-001 (H-001) | WER against official transcripts at several speeds, with intervals, together with the total processing time | Accuracy against speed has been measured before (S-005, S-006, S-007); none of these reports the total time |
-| I-002 (H-002) | Time saved and WER change when segments change tempo in parallel and are joined | Parallel segment processing is ordinary practice; no measurement of its effect on WER was found |
-| I-003 (H-003) | Time saved and WER change from time compression under chunked batched decoding | WhisperX (S-016) batches chunks without changing the tempo |
+| I-001 (H-001) | Total processing time of time-compressed long recordings, together with WER per factor and its interval | WER against speed is already measured, also with bootstrap intervals on short utterances (S-017) and in a robustness benchmark (S-018); none of the works found measures the processing time |
+| I-002 (H-002) | Time saved and WER change when segments change tempo in parallel and are joined | Parallel splitting and joining exists for transcoding (S-021) and transcription (S-020), without a tempo change |
+| I-003 (H-003) | Time saved and WER change from time compression under chunked batched decoding | whisper.cpp once sped up audio 2x to save encoder work, sequentially and without measurements (S-019); WhisperX (S-016) batches without changing the tempo |
 
-The search was not exhaustive: OpenAlex refused the queries (rate limit), so did some arXiv and Semantic Scholar queries, and citing works were not followed.
+Two rounds of search found no work that covers any of the three as stated. This is not proof that none exists: OpenAlex and DBLP could not be used, the arXiv and Semantic Scholar APIs refused many queries, and citations were followed only for some of the closest works.
 
 ## Rebuilding
 

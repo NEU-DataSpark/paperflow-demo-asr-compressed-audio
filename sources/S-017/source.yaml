@@ -1,0 +1,23 @@
+id: S-017
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Speech recognition in adverse conditions: synthetic transformations and real environmental noise"
+  author:
+    - {family: "Katkov", given: "Sergei"}
+    - {family: "Liotta", given: "Antonio"}
+    - {family: "Vietti", given: "Alessandro"}
+  container-title: "Journal on Audio, Speech, and Music Processing"
+  issued: {date-parts: [[2026]]}
+  DOI: "10.1186/s13636-026-00458-1"
+url: https://doi.org/10.1186/s13636-026-00458-1
+accessed: 2026-12-24
+license_note: "Authors hold the copyright; a PDF copy was read and no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [speech-rate, wer, prior-work]

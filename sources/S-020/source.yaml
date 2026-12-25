@@ -1,0 +1,18 @@
+id: S-020
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "WhisperTaskAcceleration: parallel transcription of audio chunks with Whisper"
+  container-title: "GitHub"
+  issued: {date-parts: [[2022]]}
+url: https://github.com/MrEdwards007/WhisperTaskAcceleration
+accessed: 2026-12-24
+license_note: "The repository states no license; the README was read through the GitHub API, no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [parallel, chunks, prior-work]
