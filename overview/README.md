@@ -99,26 +99,26 @@ The complete graph of every reference, including rules and report links, is in [
 
 | ID | Title | Type | Verified | Cited by |
 | --- | --- | --- | --- | --- |
-| S-001 | Robust Speech Recognition via Large-Scale Weak Supervision | paper | unverified | H-001 |
+| S-001 | Robust Speech Recognition via Large-Scale Weak Supervision | paper | verified | H-001 |
 | S-002 | openai/whisper-large-v3-turbo model card | web | verified | H-001, H-003 |
 | S-004 | OpenAI Charges by the Minute, So Make the Minutes Shorter | web | unverified | H-001 |
 | S-005 | How Audio Speed Affects Transcription Accuracy: Benchmark Insights | web | unverified | H-001 |
 | S-006 | PAREDA: A Multi-Accent Speech Dataset of Natural Language Processing Research Discussions | paper | verified | H-001 |
 | S-007 | ASR Systems Under Acoustic Challenges: A Multilingual Study | paper | unverified | H-001 |
 | S-008 | On the effects of speech rate in large vocabulary speech recognition systems | paper | unverified | H-001 |
-| S-009 | FFmpeg Filters Documentation, section atempo | standard | unverified | H-001, H-002 |
+| S-009 | FFmpeg Filters Documentation, section atempo | standard | verified | H-001, H-002 |
 | S-010 | Oral argument in Rivers v. Guerrero, No. 23-1345 | other | unverified | - |
 | S-011 | Oral argument in Connelly v. United States, No. 23-146 | other | unverified | - |
 | S-012 | Oral argument in United States v. Miller, No. 23-824 | other | unverified | - |
 | S-013 | FFmpeg Changelog, version 7.0 | web | verified | H-002 |
 | S-014 | distil-whisper/distil-large-v3 model card | web | verified | H-003 |
 | S-015 | AIx Speed: Playback Speed Optimization Using Listening Comprehension of Speech Recognition Models | paper | unverified | - |
-| S-016 | WhisperX: Time-Accurate Speech Transcription of Long-Form Audio | paper | unverified | - |
-| S-017 | Speech recognition in adverse conditions: synthetic transformations and real environmental noise | paper | unverified | - |
-| S-018 | Speech Robust Bench: A Robustness Benchmark for Speech Recognition | paper | unverified | - |
+| S-016 | WhisperX: Time-Accurate Speech Transcription of Long-Form Audio | paper | verified | - |
+| S-017 | Speech recognition in adverse conditions: synthetic transformations and real environmental noise | paper | verified | - |
+| S-018 | Speech Robust Bench: A Robustness Benchmark for Speech Recognition | paper | verified | - |
 | S-019 | Add option to speed up the audio tempo by x2 (ggml-org/whisper.cpp pull request 143) | web | unverified | - |
 | S-020 | WhisperTaskAcceleration: parallel transcription of audio chunks with Whisper | web | unverified | - |
-| S-021 | Method and system for parallel audio transcoding (US11437052B2) | other | unverified | - |
+| S-021 | Method and system for parallel audio transcoding (US11437052B2) | other | verified | - |
 
 ## Report sections
 

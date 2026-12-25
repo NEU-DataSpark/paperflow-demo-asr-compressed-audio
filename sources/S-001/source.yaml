@@ -3,7 +3,7 @@ schema_version: "1.0"
 type: paper
 status: active
 csl:
-  type: article
+  type: paper-conference
   title: "Robust Speech Recognition via Large-Scale Weak Supervision"
   author:
     - {family: Radford, given: Alec}
@@ -12,15 +12,19 @@ csl:
     - {family: Brockman, given: Greg}
     - {family: McLeavey, given: Christine}
     - {family: Sutskever, given: Ilya}
-  issued: {date-parts: [[2022]]}
-  container-title: "arXiv"
-  number: "2212.04356"
-url: https://arxiv.org/abs/2212.04356
-accessed: 2026-12-21
-license_note: "arXiv non-exclusive distribution license; no copy is stored (link-only)"
+  issued: {date-parts: [[2023]]}
+  container-title: "Proceedings of the 40th International Conference on Machine Learning (PMLR 202)"
+url: https://proceedings.mlr.press/v202/radford23a.html
+accessed: 2026-12-24
+copy:
+  file: original.pdf
+  sha256: 84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e
+  text: text.txt
+  text_sha256: 2e594eae7cf07ca9d1e7b41969be90dd7b0d830f892f3f074e0ff369ac01b2f3
+license_note: "PMLR 202 version, CC BY 4.0 under the PMLR publication agreement (Radford, Kim, Xu, Brockman, McLeavey, Sutskever); text.txt is a plain-text extract made with pdftotext"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
-  date: 2026-12-21
-  method: quote-check
+  date: 2026-12-24
+  method: read
 tags: [whisper, asr, model]

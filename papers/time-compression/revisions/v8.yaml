@@ -1,0 +1,20 @@
+schema_version: "1.0"
+version: v8
+from: v7
+items:
+  - id: A-1
+    comments: []
+    reason: "Corrected how the informal benchmark (S-005) is reported: its near-flat
+      WER up to about three times speed holds for the English recording, not the
+      Dutch one. Corrected the same in the basis of H-001. S-001 now cites the
+      PMLR version of the Whisper paper; stored it and the FFmpeg documentation
+      source and recorded both as verified."
+    visibility: internal
+    status: done
+    changes:
+      - PS-2
+      - PS-11
+      - PS-7
+      - asr:H-001
+      - asr:S-001
+      - asr:S-009

@@ -8,10 +8,15 @@ csl:
   container-title: "FFmpeg"
 url: https://ffmpeg.org/ffmpeg-filters.html#atempo
 accessed: 2026-12-21
-license_note: "FFmpeg documentation; no copy is stored (link-only)"
+copy:
+  file: original.texi
+  sha256: cf41eaa258d37bce63fc2f2ed52b64589cc546eac84a361f4aa0a75d2859d650
+  text: text.txt
+  text_sha256: e2ea2eb05519d1a9348ca5702811960639a1cf1eb1173ebd89c4c05a755e890c
+license_note: "FFmpeg documentation, LGPL 2.1 or later; original.texi is doc/filters.texi, the source of the page at the url, and text.txt is its atempo section"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
-  date: 2026-12-21
-  method: quote-check
+  date: 2026-12-24
+  method: read
 tags: [ffmpeg, method]
