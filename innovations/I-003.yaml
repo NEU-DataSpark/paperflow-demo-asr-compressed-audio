@@ -1,0 +1,15 @@
+id: I-003
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Time compression under chunked batched decoding"
+statement: "Under chunked batched decoding, the total time saved and the WER change from time-compressing the input are measured, to see whether compression still pays once decoding is batched."
+hypothesis: H-003
+type: advance
+status: active
+search:
+  - {where: "web search", query: "faster-whisper WhisperX batched transcription with sped-up audio benchmark throughput atempo github issue", date: 2026-12-24, by: kun-yu, result: "Benchmarks of batched decoding on unchanged audio; none changes the tempo."}
+  - {where: "web search", query: "time-stretched OR sped-up audio Whisper WER experiment benchmark real-time factor local GPU 1.5x 2x", date: 2026-12-24, by: kun-yu, result: "Speed and accuracy benchmarks of Whisper on unchanged audio."}
+  - {where: "web search", query: "audio temporal compression for efficient speech recognition or speech LLMs: accelerate playback to reduce tokens", date: 2026-12-24, by: kun-yu, result: "Token reduction inside the model (for example arXiv 2506.15912 and 2608.30927), not faster input audio."}
+prior_work:
+  - {source: S-016, done: "Cut audio into chunks by voice activity and decoded them in batches for a large speed-up; the audio tempo is not changed.", difference: "Adds time compression on top of chunked batched decoding and measures total time and WER."}

@@ -1,0 +1,23 @@
+id: S-016
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "WhisperX: Time-Accurate Speech Transcription of Long-Form Audio"
+  author:
+    - {family: Bain, given: Max}
+    - {family: Huh, given: Jaesung}
+    - {family: Han, given: Tengda}
+    - {family: Zisserman, given: Andrew}
+  container-title: "INTERSPEECH 2023"
+  issued: {date-parts: [[2023]]}
+url: https://arxiv.org/abs/2303.00747
+accessed: 2026-12-24
+license_note: "Authors hold the copyright; the arXiv page was read through a web fetch tool and no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [batched-decoding, prior-work]

@@ -1,0 +1,22 @@
+id: I-001
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Speed against error rate and total time"
+statement: "For one Whisper model on long recordings with official transcripts, the relative WER increase at several time-compression factors, with 95% intervals, is measured together with the total processing time, not only the accuracy or the billed audio length. That error grows with speed is already reported by others."
+hypothesis: H-001
+type: advance
+status: active
+search:
+  - {where: "web search", query: "time-compressed audio speech recognition speed up input to reduce ASR inference time and cost, Whisper WER at 1.5x 2x playback speed", date: 2026-12-24, by: kun-yu, result: "Accuracy against speed has been measured informally or for one factor; the only hit with both WER and total time was this study's own public repository."}
+  - {where: "web search", query: "arXiv 2025 2026 speed up input audio Whisper inference time-stretching efficiency WER tradeoff study", date: 2026-12-24, by: kun-yu, result: "No study that time-stretches input audio and measures inference time."}
+  - {where: "web search", query: "time compression OR time-scale modification automatic speech recognition faster decoding word error rate real-time factor", date: 2026-12-24, by: kun-yu, result: "Older time-scale work on accuracy or template matching; nothing with a modern decoder and timing."}
+  - {where: "web search, in Chinese", query: "\u8bed\u97f3\u8bc6\u522b \u97f3\u9891\u500d\u901f \u65f6\u95f4\u538b\u7f29 Whisper \u63a8\u7406\u52a0\u901f \u5b57\u9519\u8bef\u7387 \u5b9e\u9a8c", date: 2026-12-24, by: kun-yu, result: "Only the community benchmark (S-005) and speed-ups that do not change the audio."}
+  - {where: "arXiv API", query: "time-stretching, speaking rate, time compression, time-compressed speech, playback speed, with Whisper or speech recognition", date: 2026-12-24, by: kun-yu, result: "No matching study among the titles returned; several queries failed or were rate limited and only some were retried."}
+  - {where: "Semantic Scholar, Crossref, GitHub, Hacker News", query: "speed up audio before Whisper transcription", date: 2026-12-24, by: kun-yu, result: "One benchmark script (skl-fusion/whisper-speedbench, used by S-005); no paper with both accuracy and total time. OpenAlex and part of the Semantic Scholar queries were refused (rate limit)."}
+prior_work:
+  - {source: S-004, done: "Sped up one recording 2x and 3x before an API transcription and compared cost; accuracy was spot-checked, not measured.", difference: "Measures WER against official transcripts, with intervals, and the total processing time."}
+  - {source: S-005, done: "Measured WER from 1.1x to 4.0x on two recordings against the 1.0x transcript; no processing time.", difference: "Uses human transcripts as the reference, gives intervals and measures the total time."}
+  - {source: S-006, done: "Measured error rates at 1.5x on an accented research-discussion dataset; no processing time.", difference: "Several factors on long recordings, with intervals and the total time."}
+  - {source: S-007, done: "Measured WER of several models under pitch-preserving time stretch; no processing time on stretched audio found in the text.", difference: "Adds the total processing time and intervals on long recordings."}
+  - {source: S-015, done: "Chose a playback speed per segment to keep recognition and listening comprehension high; no processing time.", difference: "Fixed factors for the whole file, judged by what they cost in WER and save in time."}

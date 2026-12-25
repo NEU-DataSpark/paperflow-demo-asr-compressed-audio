@@ -29,6 +29,18 @@ A poster over the study is in [`posters/time-compression/`](posters/time-compres
 
 Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions of the paper in [`papers/`](papers/) and came after these verdicts. They are exploratory: they answer no question and test no hypothesis, so they do not change the table above.
 
+## What is new (not judged yet)
+
+Three innovations are drafted in [`innovations/`](innovations/), added after the verdicts with a search of existing work. Nobody has judged yet whether they have been done, so none is established and `paperflow validate` reports `W-INNOVATION-OPEN` for each.
+
+| Innovation | Proposed contribution | Closest work found |
+| --- | --- | --- |
+| I-001 (H-001) | WER against official transcripts at several speeds, with intervals, together with the total processing time | Accuracy against speed has been measured before (S-005, S-006, S-007); none of these reports the total time |
+| I-002 (H-002) | Time saved and WER change when segments change tempo in parallel and are joined | Parallel segment processing is ordinary practice; no measurement of its effect on WER was found |
+| I-003 (H-003) | Time saved and WER change from time compression under chunked batched decoding | WhisperX (S-016) batches chunks without changing the tempo |
+
+The search was not exhaustive: OpenAlex refused the queries (rate limit), so did some arXiv and Semantic Scholar queries, and citing works were not followed.
+
 ## Rebuilding
 
 - `tools/score.py`, `tools/score_followup.py`, `tools/score_revision.py` and `tools/score_diag.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).

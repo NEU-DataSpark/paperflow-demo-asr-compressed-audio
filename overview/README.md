@@ -10,8 +10,9 @@ Measure how much faster and cheaper automatic speech recognition becomes when th
 
 | Kind | Count |
 | --- | --- |
-| Source | 13 |
+| Source | 15 |
 | Hypothesis | 3 |
+| Innovation | 3 |
 | Question | 5 |
 | Dataset | 14 |
 | Rule | 2 |
@@ -29,6 +30,14 @@ The complete graph of every reference, including rules and report links, is in [
 | H-001 | ASR accuracy holds up to a knee speed factor, then drops sharply | refuted | S-001, S-002, S-004, S-005, S-006, S-007, S-008, S-009 | Q-001, Q-002 | P-001 |
 | H-002 | Splitting the audio and changing its tempo in parallel cuts the time-compression step without changing WER | refuted | S-009, S-013 | Q-003, Q-004 | P-003 |
 | H-003 | With chunked batched decoding, time compression saves at least 30% of the total time at 2.0x | refuted | S-002, S-014 | Q-005 | P-004 |
+
+## Innovations
+
+| ID | Hypothesis | Type | What is new | Prior work | Assessed as |
+| --- | --- | --- | --- | --- | --- |
+| I-001 | H-001 | advance | For one Whisper model on long recordings with official transcripts, the relative WER increase at several time-compression factors, with 95% intervals, is measured together with the total processing time, not only the accuracy or the billed audio length. That error grows with speed is already reported by others. | S-004, S-005, S-006, S-007, S-015 | - |
+| I-002 | H-002 | new | Splitting a recording, changing the tempo of the parts in parallel and joining them is measured both for the time it saves and for whether the joins change WER. Processing segments in parallel is ordinary practice; what is new is the measurement of its effect on recognition. | S-013 | - |
+| I-003 | H-003 | advance | Under chunked batched decoding, the total time saved and the WER change from time-compressing the input are measured, to see whether compression still pays once decoding is batched. | S-016 | - |
 
 ## Questions
 
@@ -103,6 +112,8 @@ The complete graph of every reference, including rules and report links, is in [
 | S-012 | Oral argument in United States v. Miller, No. 23-824 | other | unverified | - |
 | S-013 | FFmpeg Changelog, version 7.0 | web | verified | H-002 |
 | S-014 | distil-whisper/distil-large-v3 model card | web | verified | H-003 |
+| S-015 | AIx Speed: Playback Speed Optimization Using Listening Comprehension of Speech Recognition Models | paper | unverified | - |
+| S-016 | WhisperX: Time-Accurate Speech Transcription of Long-Form Audio | paper | unverified | - |
 
 ## Report sections
 

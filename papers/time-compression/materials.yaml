@@ -45,3 +45,8 @@ items:
   - {ref: asr:D-012, role: method, note: "Temperature fallback counted and timed against greedy decoding, added after the verdicts"}
   - {ref: asr:S-013, role: dropped, note: "Baseline source added to H-002 after the verdicts; not cited in the paper"}
   - {ref: asr:S-014, role: dropped, note: "Counterexample source added to H-003 after the verdicts; not cited in the paper"}
+  - {ref: asr:I-001, role: background, note: "Drafted innovation, awaiting judgment; the paper claims nothing from it yet"}
+  - {ref: asr:I-002, role: background, note: "Drafted innovation, awaiting judgment"}
+  - {ref: asr:I-003, role: background, note: "Drafted innovation, awaiting judgment"}
+  - {ref: asr:S-015, role: background, note: "Closest work for I-001; not cited in the text"}
+  - {ref: asr:S-016, role: background, note: "Closest work for I-003; not cited in the text"}

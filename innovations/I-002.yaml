@@ -1,0 +1,15 @@
+id: I-002
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Parallel segmented time compression and its effect on WER"
+statement: "Splitting a recording, changing the tempo of the parts in parallel and joining them is measured both for the time it saves and for whether the joins change WER. Processing segments in parallel is ordinary practice; what is new is the measurement of its effect on recognition."
+hypothesis: H-002
+type: new
+status: active
+search:
+  - {where: "web search", query: "parallel ffmpeg atempo split audio into segments concatenate speedup processing time, boundary effect on transcription accuracy", date: 2026-12-24, by: kun-yu, result: "Engineering notes on parallel segment processing and joins (audible artifacts, sample counts); none measures WER."}
+  - {where: "web search", query: "parallel atempo processing split audio chunks then time-stretch, does it affect transcription WER", date: 2026-12-24, by: kun-yu, result: "No study of this setup."}
+  - {where: "Semantic Scholar", query: "parallel time-scale modification speech recognition segments", date: 2026-12-24, by: kun-yu, result: "Refused (rate limit); not searched there."}
+prior_work:
+  - {source: S-013, done: "FFmpeg 7.0 runs the stages of one ffmpeg process in parallel.", difference: "Splits the input into several processes and measures the time saved and the WER change."}

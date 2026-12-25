@@ -1,0 +1,21 @@
+id: S-015
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "AIx Speed: Playback Speed Optimization Using Listening Comprehension of Speech Recognition Models"
+  author:
+    - {family: Kawamura, given: Kazuki}
+    - {family: Rekimoto, given: Jun}
+  container-title: "Augmented Humans 2023"
+  issued: {date-parts: [[2023]]}
+url: https://arxiv.org/abs/2403.02938
+accessed: 2026-12-24
+license_note: "Authors hold the copyright; the arXiv page was read through a web fetch tool and no copy is stored (link-only)"
+verified:
+  status: unverified
+  by: kun-yu
+  date: 2026-12-24
+  method: quote-check
+tags: [playback-speed, prior-work]
