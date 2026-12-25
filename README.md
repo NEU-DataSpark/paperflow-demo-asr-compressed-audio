@@ -31,7 +31,7 @@ Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions
 
 ## What is new
 
-Three innovations are recorded in [`innovations/`](innovations/) with the searches of existing work and the closest works. On 2026-12-24, after the verdicts, `kun-yu` judged each as not done, so they are established. The searches came after the research: they do not show that existing work was surveyed before it started. The paper does not state these contributions yet.
+Three innovations are recorded in [`innovations/`](innovations/) with the searches of existing work and the closest works. On 2026-12-24, after the verdicts, `kun-yu` judged each as not done, so they are established. The searches came after the research: they do not show that existing work was surveyed before it started. The paper states these three contributions in its Contribution section (`papers/time-compression/text.md`).
 
 | Innovation | Proposed contribution | Closest work found |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Two rounds of search found no work that covers any of the three as stated. This 
 ## Rebuilding
 
 - `tools/score.py`, `tools/score_followup.py`, `tools/score_revision.py` and `tools/score_diag.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
-- `python3 tools/build_products.py` rebuilds products P-001 to P-004, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `tools/revision_products.py` rebuilds the exploratory products P-005 to P-015. `paperflow seal P-00N` fills in their hashes.
+- `python3 tools/build_products.py` rebuilds products P-001 to P-004, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`data/D-00N/derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `tools/revision_products.py` rebuilds the exploratory products P-005 to P-015. `paperflow seal P-00N` fills in their hashes.
 - `paperflow validate` and `paperflow readme --out-dir overview --check` check the study. `paperflow graph --format gantt --out overview/schedule.mmd --check` checks the schedule chart.
 
 ## Team and schedule
