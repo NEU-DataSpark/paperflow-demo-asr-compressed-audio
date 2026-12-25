@@ -45,13 +45,13 @@ items:
   - {ref: asr:D-012, role: method, note: "Temperature fallback counted and timed against greedy decoding, added after the verdicts"}
   - {ref: asr:S-013, role: dropped, note: "Baseline source added to H-002 after the verdicts; not cited in the paper"}
   - {ref: asr:S-014, role: dropped, note: "Counterexample source added to H-003 after the verdicts; not cited in the paper"}
-  - {ref: asr:I-001, role: background, note: "Established innovation, judged after the verdicts; the paper text does not state it yet"}
-  - {ref: asr:I-002, role: background, note: "Established innovation, judged after the verdicts; the paper text does not state it yet"}
-  - {ref: asr:I-003, role: background, note: "Established innovation, judged after the verdicts; the paper text does not state it yet"}
-  - {ref: asr:S-015, role: background, note: "Closest work for I-001; not cited in the text"}
-  - {ref: asr:S-016, role: background, note: "Closest work for I-003; not cited in the text"}
-  - {ref: asr:S-017, role: background, note: "Closest work for I-001; not cited in the text"}
-  - {ref: asr:S-018, role: background, note: "Closest work for I-001; not cited in the text"}
-  - {ref: asr:S-019, role: background, note: "Closest work for I-003; not cited in the text"}
-  - {ref: asr:S-020, role: background, note: "Closest work for I-002; not cited in the text"}
-  - {ref: asr:S-021, role: background, note: "Closest work for I-002; not cited in the text"}
+  - {ref: asr:I-001, role: claim, note: "Contribution stated in Related work; judged not done after the experiments"}
+  - {ref: asr:I-002, role: claim, note: "Contribution stated in Related work; judged not done after the experiments"}
+  - {ref: asr:I-003, role: claim, note: "Contribution stated in Related work; judged not done after the experiments"}
+  - {ref: asr:S-015, role: background, note: "Closest work for I-001"}
+  - {ref: asr:S-016, role: background, note: "Closest work for I-003"}
+  - {ref: asr:S-017, role: background, note: "Closest work for I-001"}
+  - {ref: asr:S-018, role: background, note: "Closest work for I-001"}
+  - {ref: asr:S-019, role: background, note: "Closest work for I-003"}
+  - {ref: asr:S-020, role: background, note: "Closest work for I-002"}
+  - {ref: asr:S-021, role: background, note: "Closest work for I-002"}

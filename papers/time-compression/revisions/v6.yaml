@@ -5,8 +5,7 @@ items:
   - id: A-1
     comments: []
     reason: Added three innovations (I-001 to I-003), judged not done, and seven
-      closest works (S-015 to S-021) after the verdicts. The paper text does not
-      change and does not state the innovations yet.
+      closest works (S-015 to S-021) after the verdicts.
     visibility: internal
     status: done
     changes:
@@ -20,4 +19,18 @@ items:
       - asr:S-019
       - asr:S-020
       - asr:S-021
+    owner: kun-yu
+  - id: A-2
+    comments: []
+    reason: Added a Related work and contribution section that states the three
+      narrow contributions, moved the related work out of the Introduction into
+      it, cited the newly found works in the Discussion, and said in the
+      Limitations that the search was made after the experiments.
+    visibility: internal
+    status: done
+    changes:
+      - PS-11
+      - PS-2
+      - PS-7
+      - PS-8
     owner: kun-yu
